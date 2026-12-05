@@ -29,10 +29,47 @@ sequenceDiagram
 | 步骤 | 源码阅读入口 | 此时成立的事实 |
 | --- | --- | --- |
 | 1–3 | [useFloorPlanEntry](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/composables/useFloorPlanEntry.ts#L11) · [原生准备](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/pages/floor_plan_editor/index.vue#L92) | 目标页已核验路由和准备范围。恢复生图草稿会沿用保存的项目和来源。 |
-| 4–7 | [refresh_editor_url](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/floor_plans/api.py#L156) · [prepare_editor_entry](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/floor_plans/editor_entry.py#L182) | 供应商探测通过，最终平台权限与配置仍一致。 |
+| 4–7 | [refresh_editor_url](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/floor_plans/api.py#L156) · [prepare_editor_entry](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/floor_plans/editor_entry.py#L183) | 供应商探测通过，最终平台权限与配置仍一致。 |
 | 8 | [floorPlanHandoff](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/services/floorPlanHandoff.ts#L8) · [markLoaded](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/pages/floor_plan_editor/index.vue#L161) | 页面绑定可信且未过期的地址。付费提交需后续用户操作。 |
 
 仅新开的“AI找我家”、设计灵感和同城店铺会尝试原生定位。授权页说明坐标经平台发送给三维家以匹配城市，也允许直接手动选城。定位拒绝或失败后仍可在 H5 手选。上传户型、普通生图和全国店铺跳过设备定位。由灵感案例进入生图时可以携带经过校验的公开城市信息。源码见 [discoveryUsesLocation](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/floorPlanPage.ts#L6) 和 [微信定位用途](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/manifest.json)。
+
+## H5 场景加载与视觉退出 {#h5-scene-loading}
+
+绑定可信 WebView 地址后，H5 编辑器还有自己的加载边界。原生 URL 准备完成不代表供应商场景已经可操作。桥接跟踪 `entryLoading` 和真实 `sceneLoads` 数量。打开已保存户型时，需要等待详情、异步场景打开事件和待完成的 top-view 工作；单房材质及 camera-view 工作也通过 `loadScene`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant C as 编辑器调用方
+  participant B as H5 加载桥接
+  participant S as 供应商场景操作
+  participant V as 视觉遮罩与输入屏蔽
+  C->>B: 用真实操作调用 loadScene
+  B->>V: 增加待完成计数并屏蔽输入
+  B->>S: 执行操作
+  S-->>B: 成功或失败
+  B->>V: 减少计数 全部就绪时安排释放
+  B-->>C: 返回 SDK promise 结果 不等待绘制
+  V->>V: 两帧后重查入口与待完成工作
+  V->>V: 仍就绪才解除屏蔽并启动视觉退出
+```
+
+| 步骤 | 源码阅读入口 | 核对内容 |
+| --- | --- | --- |
+| 1–3 | [入口与场景补丁](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/patches.json#L84) · [loadScene](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/bridge.js#L532) | 包围真实工作，入口和场景任务共用一个遮罩。 |
+| 4–6 | [loadScene finally](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/bridge.js#L532) | 成功和失败都会减少计数；SDK 完成不等待 `requestAnimationFrame`，后台页面可能暂停它。 |
+| 7–8 | [syncSceneLoading](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/bridge.js#L496) · [输入屏蔽](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/bridge.js#L1096) | 两帧后重查待完成任务才解除输入限制，迟到释放回调不能解锁新一轮加载；视觉退出另行进行。 |
+
+场景的不定进度表示仍有工作，并非测得的完成百分比。屏蔽期间，桥接也消费加载前已经开始的 renderer 手势的移动／结束事件，避免误选物体。入口失败会结束真正的加载任务，再显示可关闭提示。可读 [后台绘制与手势测试](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/browser/test_floor_plan_mobile_usability_browser.py#L319)、[已保存户型入口测试](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/browser/test_floor_plan_mobile_usability_browser.py#L455)。
+
+## 保存期间进入渲染设置 {#h5-render-save}
+
+工具栏先采集当前户型和图像，再打开设置。设置出现时，上传、户型保存及分组登记可能仍在进行。提交按钮依次显示保存中、保存成功，再恢复普通价格／套餐文案；付费提交等待完整保存，同时保留原生 disabled 限制和服务端准入。
+
+明确失败提供“重试保存”。结果不确定时使用“检查保存结果”：只有户型已确认、剩余分组结果不确定，才可读取作品详情确认；旧户型 ID 不能证明不确定的内容更新已经成功。请保留当前页，按提示到“我的方案→编辑中”检查并重新打开保存的作品。保存错误可使用现有“分享诊断”入口。详见[完整保存链与恢复表](/zh/backend/floor-plans#render-entry-save)。
+
+保存未完成时关闭，会出现“继续等待”或“离开页面”。离开不能保证保存完成，也不代表供应商写入已被取消。这个 H5 提示与原生准备页隐藏／卸载时让尚未完成的 URL 准备失效分别独立。七项生图编辑器仍使用自己的[本地草稿恢复](/zh/reference/flows/three-vjia-image-flow#image-draft)。
 
 ## 四种标识符分别由谁拥有
 
@@ -51,7 +88,7 @@ sequenceDiagram
 
 后端保存本地归属和项目关联，标题、封面、户型元数据实时读取供应商。它应用项目／Workflow 可读规则，并在外部读取结束后再次校验。企业所有者或受指派人可读作品，并不自动获得作者专属的编辑器、重命名、删除权限。页面应尊重返回权限与只读结果路由。项目改派改变当前访问权限，不改写原始提交者身份。
 
-源码：[floorPlanRepository](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlan.ts#L78) · [useFloorPlanWorks](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/composables/useFloorPlanWorks.ts#L35) · [finalize_work_views](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/floor_plans/group_works.py#L401)。
+源码：[floorPlanRepository](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlan.ts#L78) · [useFloorPlanWorks](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/composables/useFloorPlanWorks.ts#L35) · [finalize_work_views](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/floor_plans/group_works.py#L410)。
 
 ## 可信接力与返回行为
 
@@ -65,7 +102,7 @@ sequenceDiagram
 
 删除只有收到 204 才完成。202 仍保留删除中的条目和阶段；`supplier_unknown` 表示原删除可能已发出，`supplier_unconfirmed` 表示到达截止时间后停止自动轮询。手动确认沿用原声明并执行读取，不再发送一条供应商删除。超时不能成为本地移除条目或重放远程写入的依据，见[删除链路](/zh/reference/flows/floor-plan-flow#delete-work)。
 
-源码：[floorPlanManagement](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlanManagement.ts#L34) · [moveFloorPlanWork](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlanMove.ts#L3) · [deletion_view](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/floor_plans/group_works.py#L760)。
+源码：[floorPlanManagement](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlanManagement.ts#L34) · [moveFloorPlanWork](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlanMove.ts#L3) · [deletion_view](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/floor_plans/group_works.py#L769)。
 
 ## 在真实环境中验证
 

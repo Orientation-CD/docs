@@ -24,6 +24,10 @@ A completed archive receipt is not an accepted task. If later Feature/quota/fund
 
 Borrowed ACTIVE inputs and already accepted execution pins are not rewritten. Result reuse creates an independent temporary input via `/v1/assets/{source_asset_id}/design-input-copies`, then the new request owns its own archive/activation lifecycle. A new report cannot consume another Job's owned append upload.
 
+### Fewer round trips with the same input proof
+
+Image admission reads the Image inventory and UploadIntent in one joined query. For an eligible S3 image destination up to 1 MiB, the exact-version GET and digest calculation stay in one storage worker. Both paths retain owner, role, expiry, version, ETag, size and digest checks before final activation. Read the [optimized archive boundary](/reference/flows/asset-upload-flow#input-archive) alongside [S3Storage.read_version_digest](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/storage.py#L1623).
+
 ## Retention, cleanup and repair
 
 | Object family | Retention authority |
@@ -51,8 +55,12 @@ Use the target environment's existing credentials/settings. The command neither 
 
 Business Asset inputs/results stay private. The owned ThreeVjia H5 publication uses the same configured ObjectStorage bucket under the explicit `3vjia/h5/` prefix and an aligned public root/CDN. Versioned release files retain immutable caching; stable bootstrap/index/catalog files use an explicit `no-cache` override. This is publication of owned application files, not public exposure of business Assets. Retirement deletes only validated manifest keys/versions; follow [deployment](/deploy/sae-deployment).
 
-[_log_storage_failure](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/storage.py) adds bounded `object_storage_failure` records with request ID, operation, reason, allowlisted error codes/status and exception-class chain. It does not log raw SDK bodies, object keys, signed URLs or credentials. Use request correlation to distinguish signing, exact-version read/copy and deletion failures; do not weaken version checks to make an upload pass.
+[_log_storage_failure](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/storage.py) adds bounded `object_storage_failure` records with request ID, operation, reason, allowlisted error codes/status and exception-class chain. It does not log raw SDK bodies, object keys, signed URLs or credentials. Use request correlation to distinguish signing, exact-version read/copy and deletion failures; do not weaken version checks to make an upload pass.
+
+## Private diagnostic objects
+
+Trace chunks, private ZIPs, Job diagnostics and pressure evidence retain their own original observation clocks. SQL metadata owns transfer, immutable object versions and cleanup; Redis retains capture authority. `f129c4d6e830` transfers metric-object cleanup ownership before retiring metric-specific storage. Follow [the data model](/reference/data-model) and [trace chain](/reference/flows/trace-capture-flow) for publication, retention and recovery. See [DiagnosticArchive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/diagnostic_archive.py#L27) and [PerformanceRetention](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_archive_retention.py#L40).
 
 ---
 
-Source evidence · backend `749e82df`: [app/assets/asset_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py) · [app/assets/asset_completion.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_completion.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py) · [documents/ASSET_STORAGE_OPERATIONS.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/documents/ASSET_STORAGE_OPERATIONS.md).
+Source evidence · backend `9f0b9376`: [app/assets/asset_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py) · [app/assets/asset_completion.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_completion.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py) · [documents/ASSET_STORAGE_OPERATIONS.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/documents/ASSET_STORAGE_OPERATIONS.md).

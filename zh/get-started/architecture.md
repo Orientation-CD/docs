@@ -53,4 +53,8 @@ flowchart LR
 
 ## 源码依据
 
-核对版本：前端 `7f1a3169`、后端 `f34b8a4d`（2026-11-14）。[前端请求层](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/request.ts) · [后端应用装配](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/main.py) · [本地运行手册](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/runbook.md)。
+核对版本：前端 `7f1a3169`、后端 `9f0b9376`（2026-12-05）。[前端请求层](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/request.ts) · [后端应用装配](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/main.py) · [本地运行手册](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md)。
+
+## 原生指标与私有追踪
+
+API 与 worker 将原生耗时指标经 OpenTelemetry／Collector 送入 Prometheus。Redis 保留队列、限流及采集协调，SQL 和私有对象保留诊断元数据与证据。先看[观测链](/zh/backend/observability)，再按需进入[采集控制](/zh/reference/flows/trace-capture-flow)。

@@ -50,6 +50,16 @@
 
 保留脱敏发布记录、change order、AppId/容量、候选/当前/恢复 digest、迁移状态、备份和外部活动回执。响应不明确先只读对账，不重复 stop/start/deploy。检查点取消可能触发恢复并启动 API，同时保留当前云端 Envs；手工配置协调期间保持会话打开，不能假设取消会撤销已暂存开关。
 
+临时 runner 清理有自己的回执和结果。pending 清理警告不改变原发布退出码。保留 `.local/sae-cleanup/` 回执，先协调迁移/激活/生命周期的不确定状态，再使用精确身份匹配的清理重试。不要为删除一个 runner 重跑整个发布。见[runner 清理流程](/zh/deploy/sae-deployment#runner-cleanup)。
+
+## 视频 spool 恢复与回滚 {#video-spool-recovery}
+
+对于带新标记的视频目录，rollout 或回滚期间要阻止旧 writer 使用进行中目录。当前 submit worker 只有证明本地工作区已终态、排除存活 writer 后才回收。`confirmation_pending` 和已有暂存结果的恢复仍需保留数据，租约过期或名称像终态都不够。清理错误保留业务结果，不授权再次付费渲染。
+
+历史非空无标记目录、不同 boot/PID namespace 标记和归属不明文件继续保留。单独获准离线清理前，先排空/停止已识别的所属 worker，证明没有供应商进程或可恢复 operation 需要该精确目录，并在不跟随链接的前提下检查归属和路径证据。不能删除其他会话卷或按年龄认领文件。代码回滚会停止自动清理，却不能恢复已删除的原始媒体/剧本/JSON；权威输入 Asset 与发布输出不受影响。[实现与诊断](/zh/backend/video#local-spool) · [运维边界](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/documents/ASSET_STORAGE_OPERATIONS.md#L554)。
+
+以上是 spool 恢复规则，不能代替独立的视频费率 schema 混跑或维护窗口决定；后者仍[待后端/发布负责人确认](/zh/deploy/sae-deployment)。
+
 ## 定点输入恢复 {#input-recovery}
 
 新任务在接受前耐久归档自有输入。已有已完成任务的历史输入可能需要明确指定目标的修复；常规部署不会自动扫描、重写全部输入。
@@ -62,7 +72,7 @@ python -m app.assets.input_asset_repair --job-id '<job-uuid>' --asset-id '<asset
 
 默认 dry-run，`--apply` 是针对同一已核验对象对的运维写操作。CLI 不发现目标、不启动服务、不建 schema；已执行物理 pins、任务状态、收费及原始内容身份不变。`INPUT_REPAIR_AMBIGUOUS_OWNER` 需要归属决策，不能挑第一个消费者。复制回执不确定时保留 receipt／lease，按恢复契约处理，不删除元数据绕过。
 
-记录打包的 Alembic heads、`alembic current --check-heads`、`alembic check`，不要永久写死一个“最新 revision”。新增输入／视频／额度 schema 不替代原有停机和兼容要求。写操作前阅读[修复实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/input_asset_repair.py)及[归档实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py)。
+记录打包的 Alembic heads、`alembic current --check-heads`、`alembic check`，不要永久写死一个“最新 revision”。新增输入／视频／额度 schema 不替代原有停机和兼容要求。写操作前阅读[修复实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/input_asset_repair.py)及[归档实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py)。
 
 ## 销售阶段增加持久化激活边界
 
@@ -74,13 +84,13 @@ python -m app.assets.input_asset_repair --job-id '<job-uuid>' --asset-id '<asset
 
 存在 `enabled_at` 后，即使没有任何项目，也拒绝关闭模式或选择没有兼容标记的恢复镜像。`BOOTSTRAP_PRE_ACTIVATION_ONLY` 只记录前驱，不授权激活后重新启动它。初始化结果不确定时保持停栈，先只读协调，再按兼容前进修复；不能删除标记、盲重试云写或降级 schema。普通 dry-run 不执行新的数据库探针，不能当作激活证明。
 
-源码：[deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md) · [deploy/sae/lib/migration.sh](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/lib/migration.sh) · [deploy/sae/lib/preflight.sh](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/lib/preflight.sh)。
+源码：[deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md) · [deploy/sae/lib/migration.sh](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/lib/migration.sh) · [deploy/sae/lib/preflight.sh](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/lib/preflight.sh)。
 
 ## 源码依据
 
 已按[本文档记录的源码版本](/zh/reference/source-revisions)核对；实际运行配置与云端启用状态需要单独确认。
 
-- [生产、成败与活动运行流程](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md)
-- [受保护发布实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/deploy.sh)
-- [活动修复操作器](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/project_activity_operator.py)
-- [活动兼容 marker](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/PROJECT_ACTIVITY_COMPATIBILITY_V1)
+- [生产、成败与活动运行流程](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md)
+- [受保护发布实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/deploy.sh)
+- [活动修复操作器](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/project_activity_operator.py)
+- [活动兼容 marker](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/PROJECT_ACTIVITY_COMPATIBILITY_V1)

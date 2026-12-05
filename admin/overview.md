@@ -13,7 +13,7 @@ Studio Control is the server-rendered administration website at the API origin's
 | [Performance](/admin/performance) / [Jobs](/admin/design-jobs) | Runtime pressure, task families, diagnostics and bounded interventions |
 | [Assets](/admin/assets) / [Legal Documents](/admin/legal-documents) | Authorized file discovery and immutable legal publication |
 | [Prompts](/admin/prompts) | Editable instructions, variables and complete-library import/export |
-| [ThreeVjia SDK](/admin/providers) | Immutable SDK releases, account credentials and activation generations |
+| [ThreeVjia management](/admin/three-vjia) | Connection, immutable releases, activation generations and process loading evidence |
 | [Model Providers](/admin/providers) / [Workflows](/admin/workflows) | Protocol connections, model modalities and per-Workflow node selection |
 
 ## Bring a product online
@@ -22,12 +22,14 @@ Configure its provider connection and model, declare compatible input/output typ
 
 Most forms update the affected portion of the page and report success/conflict without losing the current list context. Reload on a configuration-version conflict before reapplying a change. Do not repeatedly submit a non-idempotent adjustment after an uncertain response without inspecting the resulting balance/ledger.
 
+In [Billing & Tokens](/admin/billing), use the five tabs for Feature pricing, Memberships & access, Token packages, Payment history and Payment channels. Price editors show yuan while submitting integer fen. Save product changes and plan access separately; payment search and reconciliation are also separate actions. Follow the tutorial to distinguish an edited browser value from a confirmed save.
+
 English/Chinese selection uses the `admin_language` browser cookie. There is no current Report Templates editor; see the [migration note](/admin/report-templates). Start with [administrator setup](/admin/getting-started).
 
 ## Choose the execution configuration family
 
-Ordinary model-backed Workflows use provider connections and node model selection. Floor-plan rendering and shared ThreeVjia image features instead use the separate `/admin/three-vjia-sdk` page and SDK configuration IDs. Activate a verified uploaded release and the bound supplier account before enabling these Features; a legacy ThreeVjia provider row does not activate the current SDK path. Video uses its dedicated billing configuration, not an ordinary fixed Feature price. See [SDK configuration](/admin/providers) and [billing](/admin/billing).
+Ordinary model-backed Workflows use provider connections and node model selection. Floor-plan rendering and shared ThreeVjia image features use **ThreeVjia management** at `/admin/three-vjia-sdk` and SDK configuration IDs. Activate a verified uploaded release and its bound supplier account before enabling these Features. The connection, release and loading tabs retain one revision-checked form; saving connection settings keeps the current active release, while first activation can select the latest published release. Loading evidence describes the current process, with fleet synchronization explicitly unknown. See [ThreeVjia management](/admin/three-vjia). Video uses dedicated [billing rules](/admin/billing), rather than an ordinary fixed Feature price.
 
 ---
 
-Source evidence · backend `749e82df`: [app/templates/admin/base.html](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/templates/admin/base.html) · [app/admin/__init__.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/__init__.py).
+Source evidence · backend `9f0b9376`: [app/templates/admin/base.html](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/templates/admin/base.html) · [app/admin/__init__.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/__init__.py).

@@ -45,7 +45,7 @@ Use the selected `ui-integration` snapshot's package scripts for type, design-sy
 
 Frontend `pnpm test` now includes `test:package-budget`; WeChat quality gates include artifact/Babel checks. Package budgets are project policy, not a quoted platform maximum. The floor-plan fixture gate proves its recorded source contract; this audit separately follows actual backend main implementation, and neither proves a configured deployment.
 
-For an authorized backend deployed-baseline upgrade, `run_deployed_upgrade_gate.sh` preserves one ownership-verified disposable database through migration and selected MinIO/OSS gates. After that stack's product configuration was prepared, pass `--preconfigured` to affected smoke/E2E runners to avoid replacing it with an older cloud snapshot. This is distinct from docs validation. See [test/storage policy](/testing/storage-environments) and the [source runbook](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/runbook.md).
+For an authorized backend deployed-baseline upgrade, `run_deployed_upgrade_gate.sh` preserves one ownership-verified disposable database through migration and selected MinIO/OSS gates. After that stack's product configuration was prepared, pass `--preconfigured` to affected smoke/E2E runners to avoid replacing it with an older cloud snapshot. This is distinct from docs validation. See [test/storage policy](/testing/storage-environments) and the [source runbook](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md).
 
 A video image rebuild fetches private upstream default-branch code. Record the actual supplier commit and image digest even when the backend commit is unchanged; do not describe every rebuild as supplier-reproducible from the backend SHA alone.
 
@@ -55,13 +55,17 @@ The normative production sequence is retained focused/risk/exact-candidate revie
 
 `python3.12 scripts/run_regression_groups.py --with-integration --port "$DEV_TEST_PORT"` uses four local lanes: each portable group runs two pytest workers, then its paired resource shard starts in that lane with serial files. The whole run keeps an actual-worker budget of eight; it does not launch every shard at once. Fixture-owned resources, collection plans, cleanup receipts and performance observations stay source-bound. Missing, cancelled or uncollected work cannot become PASS. A full-regression pass does not absorb separate browser/SDK or real-provider obligations.
 
-Read [tests/documents/TEST_STRATEGY.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/tests/documents/TEST_STRATEGY.md) · [scripts/run_regression_groups.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/run_regression_groups.py) for the current native-platform boundary and report semantics. No product stack or gate is required merely to update these docs.
+Read [tests/documents/TEST_STRATEGY.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/documents/TEST_STRATEGY.md) · [scripts/run_regression_groups.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/run_regression_groups.py) for the current native-platform boundary and report semantics. No product stack or gate is required merely to update these docs.
+
+The standard complete-regression timing budget is **≤1200 seconds (20 minutes)**. Host timing includes local preparation; native CI timing begins at the workflow event and includes queue/cache/setup, tests and cleanup. Both aggregate against the same budget. Functional `status=PASS` can coexist with `performance_status=NOT_MET`; functional failure cannot report timing MET. Preserve historical failures and their original 420-second threshold rather than rewriting them under a new budget. [Policy](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/documents/TEST_STRATEGY.md#L964) · [host budget](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/run_regression_groups.py#L25) · [native aggregation](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/regression_ci.py#L161).
+
+Before reusing an image or passing phase receipt, verify its actual consumed application/test/build/mount inputs and original candidate. Reuse healthy owned infrastructure and dependency caches; rebuild changed executable targets through the existing runner. Standard local OSS endurance is now **70 users plus one admin for 300 seconds**. Comparison-specific profiles and the time-limited #918/#925 deferral remain separate; see [test environments](/testing/storage-environments).
 
 ## Source evidence
 
 Verified against the [documented source revisions](/reference/source-revisions). Runtime values and cloud activation must be checked separately.
 
-- [Backend documentation workflow](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/.github/workflows/sdd-docs.yml)
-- [Daily runtime workflow](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/.github/workflows/daily-endurance.yml)
-- [Normative test policy](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/tests/documents/TEST_STRATEGY.md)
+- [Backend documentation workflow](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/.github/workflows/sdd-docs.yml)
+- [Daily runtime workflow](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/.github/workflows/daily-endurance.yml)
+- [Normative test policy](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/documents/TEST_STRATEGY.md)
 - [Frontend scripts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/package.json)

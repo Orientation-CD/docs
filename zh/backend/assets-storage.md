@@ -24,6 +24,10 @@ Asset UUID 标识已核验的内容。对象 key、精确版本、ETag、SHA-256
 
 借用的ACTIVE输入、已接受的执行pin不会被重写。结果复用通过 `/v1/assets/{source_asset_id}/design-input-copies` 创建独立临时输入，再由新请求完成自己的归档/激活。新报告不能再次消费其他Job已经拥有的追加PPTX。
 
+### 减少往返并保留输入证明
+
+图片准入用一次 joined 查询加载 Image inventory 和 UploadIntent。符合条件且不超过 1 MiB 的 S3 图片目标，在同一个存储 worker 中读取精确版本并计算摘要。两条路径在最终激活前仍检查归属、角色、过期时间、版本、ETag、大小和摘要。结合[优化后的归档边界](/zh/reference/flows/asset-upload-flow#input-archive)与 [S3Storage.read_version_digest](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/storage.py#L1623) 阅读。
+
 ## 保留、清理与修复
 
 | 对象族 | 保留依据 |
@@ -51,8 +55,12 @@ python -m app.assets.input_asset_repair --job-id <job-uuid> --asset-id <asset-uu
 
 业务 Asset 输入／结果保持私有。自有三维家 H5 发布使用同一个 ObjectStorage 配置桶中的明确 `3vjia/h5/` 前缀，并要求公共根地址／CDN 对齐。带版本发布文件保持不可变缓存，稳定 bootstrap／index／catalog 使用显式 `no-cache` 覆盖。这是自有应用文件发布，不是公开业务 Asset。退役仅删除已核验清单中的键和版本，见[部署](/zh/deploy/sae-deployment)。
 
-[_log_storage_failure](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/storage.py) 新增受限 `object_storage_failure` 记录，包含请求 ID、操作、原因、白名单错误码／状态及异常类型链，不记录原始 SDK 正文、对象键、签名 URL 或凭据。用请求关联区分签名、精确版本读取／复制和删除故障，不要通过放松版本校验让上传通过。
+[_log_storage_failure](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/storage.py) 新增受限 `object_storage_failure` 记录，包含请求 ID、操作、原因、白名单错误码／状态及异常类型链，不记录原始 SDK 正文、对象键、签名 URL 或凭据。用请求关联区分签名、精确版本读取／复制和删除故障，不要通过放松版本校验让上传通过。
+
+## 私有诊断对象
+
+Trace 块、私有 ZIP、任务诊断和压力证据按自己的原始观测时钟留存。SQL 元数据持有传输、不可变对象版本和清理归属；Redis 保留采集权限。`f129c4d6e830` 退役指标专用存储前先转移清理所有权。沿[数据模型](/zh/reference/data-model)与 [Trace 链路](/zh/reference/flows/trace-capture-flow)读取 publication、保留期及恢复。源码见 [DiagnosticArchive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/diagnostic_archive.py#L27) 与 [PerformanceRetention](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_archive_retention.py#L40)。
 
 ---
 
-源码依据 · backend `749e82df`: [app/assets/asset_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py) · [app/assets/asset_completion.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_completion.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py) · [documents/ASSET_STORAGE_OPERATIONS.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/documents/ASSET_STORAGE_OPERATIONS.md).
+源码依据 · backend `9f0b9376`: [app/assets/asset_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py) · [app/assets/asset_completion.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_completion.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py) · [documents/ASSET_STORAGE_OPERATIONS.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/documents/ASSET_STORAGE_OPERATIONS.md).

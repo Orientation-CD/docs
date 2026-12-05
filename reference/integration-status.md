@@ -1,6 +1,6 @@
 # What this frontend/backend pair implements
 
-This page describes the [audited source pair](/reference/source-revisions), not deployment acceptance. Frontend `ui-integration@7f1a3169` and backend `main@f34b8a4d` now both contain professional floor-plan integration. Effective configuration, platform domains, supplier credentials and entitlement determine whether an environment can execute it.
+This page describes the [audited source pair](/reference/source-revisions), not deployment acceptance. Frontend `ui-integration@7f1a3169` and backend `main@9f0b9376` now both contain professional floor-plan integration. Effective configuration, platform domains, supplier credentials and entitlement determine whether an environment can execute it.
 
 ## Capability map
 
@@ -13,7 +13,7 @@ This page describes the [audited source pair](/reference/source-revisions), not 
 | Inspiration/shopping | Native discovery entry requests a prepared H5 URL | Scoped context/entry and gateway reads to pinned service origins | [Floor plans](/backend/floor-plans) |
 | Enterprise collaboration | Member overview, quota editing/self-read, member read-only detail, assignment and stage controls | Current-assignee authorization, immutable submitter history, stage evidence and sales metrics | [Projects](/frontend/projects), [quota](/reference/flows/member-quota-flow) |
 | Enterprise daily reports | Member entry on Projects and owner entry under Members | All nine member/owner routes have mini-program callers | [Daily reports](/reference/flows/daily-report-flow) |
-| Diagnostics | Bounded/redacted client exports and authenticated Studio Control | Runtime/build evidence, safe stage diagnostics, Redis history and recovery | [Runtime debugging](/reference/flows/runtime-debugging) |
+| Diagnostics | Bounded/redacted client exports and authenticated Studio Control | Native metric windows, safe stages, scoped capture, private export and recovery | [Runtime debugging](/reference/flows/runtime-debugging) |
 
 The colored-floor-plan image Feature and professional Group/Work/editor system are separate products. Supplier Group IDs are opaque strings, not platform UUIDs. A public Workflow ID is a Job ID; a local Work, SDK configuration, release and provider attempt have distinct identities.
 
@@ -32,4 +32,4 @@ Existing standard-image/voice/video wrappers still use supported `/v1/design-job
 
 Collections hide other authors' private inputs; an authorized by-ID detail can return typed inputs to the current enterprise owner or current assignee. This grants no mutation. Writes still require action-specific author/responsibility checks and current server permissions; see [history](/reference/flows/workflow-history-flow).
 
-Sources: [src/services/useFeatureLauncher.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/useFeatureLauncher.ts) · [app/api/__init__.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/api/__init__.py) · [app/workflows/read_access.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/read_access.py) · [app/workspaces/daily_report_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/daily_report_api.py)
+Sources: [src/services/useFeatureLauncher.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/useFeatureLauncher.ts) · [app/api/__init__.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/api/__init__.py) · [app/workflows/read_access.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/read_access.py) · [app/workspaces/daily_report_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/daily_report_api.py)

@@ -64,6 +64,10 @@
       "action": "rewrite"
     },
     {
+      "path": "admin/three-vjia.md",
+      "action": "add"
+    },
+    {
       "path": "admin/users.md",
       "action": "rewrite"
     },
@@ -308,6 +312,10 @@
       "action": "add"
     },
     {
+      "path": "reference/flows/trace-capture-flow.md",
+      "action": "add"
+    },
+    {
       "path": "reference/flows/video-billing-flow.md",
       "action": "add"
     },
@@ -419,6 +427,10 @@
     {
       "path": "zh/admin/tech-stack.md",
       "action": "rewrite"
+    },
+    {
+      "path": "zh/admin/three-vjia.md",
+      "action": "add"
     },
     {
       "path": "zh/admin/users.md",
@@ -662,6 +674,10 @@
     },
     {
       "path": "zh/reference/flows/three-vjia-image-flow.md",
+      "action": "add"
+    },
+    {
+      "path": "zh/reference/flows/trace-capture-flow.md",
       "action": "add"
     },
     {

@@ -34,8 +34,11 @@
 | `REQUEST_SLOW_LOG_SECONDS` | `float` | `2` | `2` |
 | `REQUEST_TRACE_SAMPLE_RATE` | `float` | `0.001` | `0.001` |
 | `REQUEST_TRACE_LOG_BUDGET_PER_MINUTE` | `int` | `30` | `30` |
+| `PROMETHEUS_URL` | `str \| None` | `null` | — |
 | `PERFORMANCE_METRICS_FLUSH_SECONDS` | `float` | `10` | `10` |
 | `PERFORMANCE_METRICS_STREAM_MAX_ENTRIES` | `int` | `5000` | `5000` |
+| `WORKFLOW_TRACE_WRITE_ENABLED` | `bool` | `false` | — |
+| `PERFORMANCE_TRACE_CAPTURE_LIMITS` | `TraceCaptureLimits \| None` | `null` | — |
 | `DESIGN_JOB_QUEUE_SLOW_LOG_SECONDS` | `float` | `30` | `30` |
 | `DESIGN_PROMPT_FIELD_MAX_LENGTH` | `int` | `4000` | `4000` |
 | `PROMPT_SYSTEM_MAX_LENGTH` | `int` | `25000` | `25000` |
@@ -44,6 +47,7 @@
 | `API_4XX_ACCESS_LOGS` | `Literal['enabled', 'disabled']` | `disabled` | `disabled` |
 | `WORKER_VERBOSE_LOGS` | `bool` | `false` | `false` |
 | `ADMIN_REPORT_CACHE_SECONDS` | `float` | `10` | `10` |
+| `PERFORMANCE_ARCHIVE_ENABLED` | `bool` | `false` | — |
 | `JWT_SECRET` | `SecretStr` | `<secret; see source>` | `<secret example redacted>` |
 | `JWT_ALGORITHM` | `Literal['HS256', 'HS384', 'HS512']` | `HS256` | — |
 | `ACCESS_TOKEN_SECONDS` | `int` | `900` | `900` |

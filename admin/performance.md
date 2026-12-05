@@ -1,60 +1,46 @@
-# Performance investigations
+# Investigate a slow endpoint or Workflow
 
-`/admin/performance` is an authenticated operational dashboard. It now combines priority investigations, outcome-separated historical durations, current runtime pressure and bounded recent Job evidence. It is not a permanent audit store and does not authorize retries, worker restarts or capacity changes.
+Open `/admin/performance` with a dedicated administrator account. The page shows live pressure, HTTP or Workflow latency trends, sustained slowdowns, stage details and private evidence controls. A browser login replaces that administrator's previous active session, so an observer of a measured workload needs a separate account from the load administrator.
 
-## Start with one measurable question
+## Choose a population before opening details
 
-Select a history family/measurement, then a complete UTC24h or7d window. Compare to the preceding equal window. Current partial minute/day is provisional; it is visible but excluded from change. Filter route/workflow/configuration/build/execution/outcome before judging a change.
+Select **HTTP total latency** or **Workflow end-to-end latency**. Available windows are 1h, 6h, 12h, 24h and 7d. HTTP defaults to successful `2xx` responses; Workflow defaults to `completed`. Select a different result, or all results, explicitly. Choose one registered endpoint or Workflow type to inspect its stages. See [_dashboard_selection](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/performance.py#L101) and [app/templates/admin/performance.html](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/templates/admin/performance.html).
 
-| Measurement | Answers | Does not mean |
-| --- | --- | --- |
-| HTTP total/admission/handler | Where user-visible HTTP elapsed accumulates | AI generation time or CPU utilization |
-| Job generation/total age | A generation's execution vs lifetime | Unique completed Job count |
-| Operation execution/dependency/enqueue wait | Running vs waiting for dependencies vs delivery delay | Three additive percentiles |
-| Provider-related elapsed | Request through observed result, including transport/poll delay | Pure inference or confirmed supplier acceptance |
-| Platform stage | Correctly paired start/end of a named boundary | Every unpaired start completed or never ran |
+The trend reads native Prometheus recording rules. P50/P95 curves are histogram estimates over the selected population. Counts may be fractional because native `increase` extrapolates cumulative counters. The displayed UTC cutoff and source warnings show which complete windows contributed. Compare matching outcomes, builds and coverage. See [measurement semantics](/backend/observability).
 
-Rank within the selected measurement by cumulative observed time or estimated p95/p99. Cumulative time is not recoverable savings; parallel/overlapping phases and percentiles cannot be added. Fast failures do not prove successful responses improved. Expand a candidate for count, average, bucket range, previous values and matching cohort details; HTTP phase detail is loaded when expanded.
-
-## Read coverage before reading arrows
-
-| Indicator | Reading rule |
+| Page element | How to use it |
 | --- | --- |
-| p95/p99 | Need at least20/100 samples; estimates are bucket ranges |
-| Overflow | No fabricated finite upper bound |
-| Missing/unmeasured | Do not replace with zero |
-| Partial/reset/incompatible/capped history | Keep available values, suppress improvement direction |
-| Unknown deployment membership | Scope is observed producers, not guaranteed all replicas |
-| Build label | Set `APP_VERSION` to the deployed release/commit |
+| Live metrics | Compare incoming demand, handled throughput, in-flight work, errors and admission waiters. Expand queue ages, loop lag and PostgreSQL pressure when investigating a bottleneck. |
+| Trend and shaded intervals | Follow changes over the selected window. A shaded interval marks a sustained slowdown supported by conservative bucket evidence. |
+| Covered endpoint ranking | Start from the ranked observed HTTP endpoints, then inspect the endpoint's time interval and stage detail. |
+| Root and stage detail | Read the root estimate and each stage's mean/count separately. Retain its sampling cohort and build. |
+| Trace controls and export | Inspect recorded coverage, choose an approved scope, and prepare retained private evidence. |
 
-History keeps bounded Redis minute buckets48h and daily buckets14d, flushed replay-safely in the background. Redis loss affects recent operational history, not SQL financial/business facts. Terminal totals use a separate rolling24h default, Job-ID deduplication and deletion-safe indexes for25h. Partial totals are last-recorded, incomplete and possibly stale; they do not establish a failure rate. Separate completed and failed throughput.
+The sustained-slowdown detector requires at least 20 weighted samples in a five-minute bucket, twelve valid baseline buckets and three consecutive qualifying buckets. It uses conservative bucket bounds against the baseline. The curve's display estimate and the detector's evidence have different roles in the investigation. See [detect_latency_anomalies](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_anomalies.py#L54).
 
-## Use evidence to choose the next boundary
+## Read the stage tree
 
-Current pressure shows incoming/handled RPS, in-flight/admission waiters, admission/poll queue depth and oldest age, maximum observed event-loop lag, PostgreSQL lock waiters and longest transactions. Pair it with infrastructure CPU/memory/restarts, connections and storage errors.
+Selecting one endpoint or Workflow asks `native_stages` for native stage statistics. Its means come from each stage's sum/count and policy cohort. Fixed sampling and temporary scoped capture can produce different cohorts. A missing stage, reset, expired source or stage-series overflow stays visible in the report. Parent/child or parallel stages can overlap. Use source functions to explain the observed order before interpreting cumulative stage time. See [native_stages](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/native_performance.py#L96) and [app/core/native_stage_distribution.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_stage_distribution.py).
 
-Recent evidence lists up to ten matching oldest active/recent Jobs. These are investigation entry points, not exact histogram exemplars. Deleted Jobs or missing/truncated diagnostic chunks remain explicitly unavailable. Follow a concrete request/Job/workflow/operation/invocation/generation through [runtime tracing](/reference/flows/runtime-debugging). An absent stage end is a clue, not proof that a paid supplier action did not happen.
+The **temporarily boost endpoint sampling** control applies to subsequent selected stages. Changes are versioned and propagate to observed processes. A displayed acknowledgement describes those observed producers. Keep unconfirmed propagation and incomplete chains visible. The exact capture/export walkthrough is in [Trace capture](/reference/flows/trace-capture-flow).
 
-## Refresh and implementation map
+## Refresh, health and missing data
 
-Detail refresh is60s; live/active Job refresh is10s. Both pause in hidden tabs and preserve filters, expanded details and chart scroll. `/admin/performance/refresh` returns authenticated report HTML; `/admin/performance/live` returns bounded pressure JSON. Unsupported history selection returns422 `PERFORMANCE_HISTORY_SELECTION_INVALID`.
+Detail refresh runs every 60 seconds; live pressure refresh runs every 10 seconds. Hidden tabs pause these refreshes, and the page preserves filters, details and chart position. `/admin/performance/refresh` returns authenticated HTML and `/admin/performance/live` returns authenticated pressure JSON. Invalid history selections return `422 PERFORMANCE_HISTORY_SELECTION_INVALID`. See [app/static/admin.js](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/admin.js) and [app/admin/performance.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/performance.py).
+
+Workflow health also shows SQL active status and last-recorded unique terminal totals. Duration metric weights, generation outcomes and unique Job totals answer different questions. Partial terminal totals retain their incomplete/stale warning and suppress a trustworthy failure-rate interpretation. Live pressure remains an observed-process view. Infrastructure CPU, memory, restarts and storage monitoring provide additional evidence.
+
+When Prometheus, trace coordination or storage is unavailable, keep the page's explicit unavailable/partial state. An empty trend cannot establish zero traffic. Private archive publication can lag business execution. Follow request/Job/run/Operation/Submission/generation in [runtime debugging](/reference/flows/runtime-debugging), and read the recovery disposition before a retry.
+
+## Implementation and retained evidence
 
 | Source | Responsibility |
 | --- | --- |
-| `app/admin/performance.py::_performance_page_context` | Build bounded history, health and matching evidence; cache by selection |
-| `app/core/performance_reports.py::build_history_performance_report` | Complete equal windows and comparability rules |
-| `app/core/performance_history.py::PerformanceHistory` | Bounded process aggregation and replay-safe Redis batches |
-| `app/core/execution_performance.py::observe_on_commit` | Publish committed operation/Job outcomes |
-| `app/core/request_stages.py::request_stage` | Paired request-stage observation and safe correlation |
+| [_performance_page_context](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/performance.py#L211) | Build bounded native history, health and matching Job evidence |
+| [app/core/native_performance_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_performance_reports.py) | Native window aggregation, display estimates and coverage |
+| [NativeMetricsReader](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics_reader.py#L26) | Controlled PromQL reads with time/byte limits |
+| [native_stages](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/native_performance.py#L96) | Stage statistics and matching private capture scope |
+| [DiagnosticArchive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/diagnostic_archive.py#L27) | Durable metadata and immutable private evidence |
+| [app/core/performance_retention.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_retention.py) | Original observation clocks and retained diagnostic boundaries |
 
-See [observability semantics](/backend/observability) before exporting or interpreting the measurements. Read persisted retry classification before any paid recovery action.
-
-## Correlate video runtime and client evidence
-
-Video diagnostics retain a reported `runtime_version` when available, including failure paths after configuration starts. Correlate it with backend `APP_VERSION`, task/generation, image digest and private supplier source. A missing value is unknown. Client-exported diagnostics carry bounded request/response evidence with credentials/signed URLs removed and special project-field redaction for protected reads. A user-shared diagnostic file is not a durable financial or provider-acceptance receipt.
-
-Source: [runtime_version](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/conversion/video_jinqiu_adapter.py#L46) · [diagnosticPayload](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/diagnosticPayload.ts#L25) · [src/services/diagnosticExport.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/diagnosticExport.ts).
-
----
-
-Source evidence · backend `749e82df`: [app/admin/performance.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/performance.py) · [app/core/performance_history.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/performance_history.py) · [app/core/performance_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/performance_reports.py) · [app/templates/admin/performance.html](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/templates/admin/performance.html).
+For video, retain the reported `runtime_version` with backend build, image digest, task and generation. Missing runtime provenance stays unknown. Client diagnostic exports redact credentials/signed URLs and protected customer fields. These files help connect observations to a build. Business acceptance and wallet effects remain in their normal server records. See [app/conversion/video_jinqiu_adapter.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/conversion/video_jinqiu_adapter.py) and [diagnostic reading](/reference/flows/runtime-debugging).

@@ -309,6 +309,10 @@
       {
         "path": "app/floor_plans/works.py",
         "symbol": "authenticate_editor_context"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -330,6 +334,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -351,6 +359,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -372,6 +384,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -393,6 +409,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -414,6 +434,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -435,6 +459,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -456,6 +484,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -477,6 +509,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],
@@ -498,6 +534,10 @@
       {
         "path": "app/floor_plans/sdk_binding.py",
         "symbol": "selected_contract"
+      },
+      {
+        "path": "app/floor_plans/gateway.py",
+        "symbol": "gateway_client"
       }
     ],
     "frontend": [],

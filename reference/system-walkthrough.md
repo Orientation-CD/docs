@@ -65,9 +65,9 @@ Read a function in this order:
 Example starting points:
 
 - [src/services/request.ts → request](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/request.ts#L370)
-- [app/workflows/api.py → create_workflow](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/api.py#L1229)
-- [app/workflows/workflow_admission.py → admit_workflow_job](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_admission.py#L3301)
-- [app/worker.py → execute_workflow_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/worker.py#L269)
+- [app/workflows/api.py → create_workflow](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/api.py#L1234)
+- [app/workflows/workflow_admission.py → admit_workflow_job](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py#L3308)
+- [app/worker.py → execute_workflow_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/worker.py#L398)
 
 Do not infer the running path from a filename alone. The current API accepts canonical `/v1/workflows`, while some shipped image/audio/video forms still deliberately post to the compatibility `/v1/design-jobs` adapter. The [product route matrix](/reference/flows/workflow-products-flow#frontend-routing) states the actual caller for each branch.
 
@@ -120,3 +120,5 @@ If you cannot name a concrete function or stored identity for a step, return to 
 ## Continue across the new boundaries
 
 Follow [SDK editor/Works/panorama](/reference/flows/floor-plan-flow), [ThreeVjia images/discovery](/reference/flows/three-vjia-image-flow), [video fee confirmation](/reference/flows/video-billing-flow), [project handoff](/reference/flows/project-assignment-flow), [stage evidence](/reference/flows/project-stages-flow) and [daily reports](/reference/flows/daily-report-flow). For each, retain the actual identity: Group is opaque supplier identity, assignee is current responsibility, submitter is immutable history, report membership is a specific membership period. A successful H5 save, accepted platform Job, completed output and settled wallet are separate checkpoints.
+
+For performance investigations, continue through [native metrics](/backend/observability) into [scoped capture and private export](/reference/flows/trace-capture-flow). Retain sampling policy, build and generation, and check source coverage and object retention.

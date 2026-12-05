@@ -65,9 +65,9 @@ sequenceDiagram
 可以从这些真实入口开始：
 
 - [src/services/request.ts → request](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/request.ts#L370)
-- [app/workflows/api.py → create_workflow](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/api.py#L1229)
-- [app/workflows/workflow_admission.py → admit_workflow_job](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_admission.py#L3301)
-- [app/worker.py → execute_workflow_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/worker.py#L269)
+- [app/workflows/api.py → create_workflow](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/api.py#L1234)
+- [app/workflows/workflow_admission.py → admit_workflow_job](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py#L3308)
+- [app/worker.py → execute_workflow_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/worker.py#L398)
 
 不能仅凭文件名推测实际路径。当前 API 支持主入口 `/v1/workflows`，但已交付的部分图片、语音、视频表单仍明确走 `/v1/design-jobs` 兼容适配器。[产品路由矩阵](/zh/reference/flows/workflow-products-flow#frontend-routing)逐项列出真实调用者。
 
@@ -120,3 +120,5 @@ erDiagram
 ## 继续跨越新的边界
 
 继续追[SDK 编辑器／作品／全景](/zh/reference/flows/floor-plan-flow)、[三维家图片／发现](/zh/reference/flows/three-vjia-image-flow)、[视频费用确认](/zh/reference/flows/video-billing-flow)、[项目交接](/zh/reference/flows/project-assignment-flow)、[阶段证据](/zh/reference/flows/project-stages-flow)与[日报](/zh/reference/flows/daily-report-flow)。始终保留真实身份：Group 是不透明供应商身份，负责人代表当前责任，提交者是不可变历史，日报成员身份属于具体成员期间。H5 保存成功、平台 Job 接受、产物完成、钱包结算是不同检查点。
+
+性能调查继续沿[原生指标](/zh/backend/observability)进入[限时采集与私有导出](/zh/reference/flows/trace-capture-flow)。保留采样策略、构建和代次，并核对来源覆盖与对象保留期。

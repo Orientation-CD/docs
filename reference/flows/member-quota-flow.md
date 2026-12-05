@@ -39,8 +39,8 @@ Only exact missing-route 404 hides optional self quota; permission failures, pre
 
 **Endpoint:** `PUT /v1/workspaces/{workspace_id}/member-token-limit`. Bearer authentication and current OWNER membership of an active enterprise are required. The body is an object: `{"limit":50000}` for a finite cap or `{"limit":null}` for unlimited; bare JSON null is invalid. Accepted finite values are strict integers1..10,000,000; zero, missing, string, boolean, float and unknown fields fail422.
 
-1. [app/workspaces/workspace_api.py → update_member_token_default](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/workspace_api.py#L258) passes the authenticated actor and explicit workspace UUID to `set_enterprise_member_token_limit`; saved selection is not permission.
-2. [app/billing/member_token_quotas.py → set_enterprise_member_token_limit](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py#L198) calls `_locked_owner_enterprise`, checks accessible active Enterprise/current OWNER and locks enterprise authority before override rows.
+1. [app/workspaces/workspace_api.py → update_member_token_default](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/workspace_api.py#L258) passes the authenticated actor and explicit workspace UUID to `set_enterprise_member_token_limit`; saved selection is not permission.
+2. [app/billing/member_token_quotas.py → set_enterprise_member_token_limit](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py#L198) calls `_locked_owner_enterprise`, checks accessible active Enterprise/current OWNER and locks enterprise authority before override rows.
 3. It counts current nonowners, writes `Enterprise.member_monthly_token_limit`, stamps configured-at and **deletes every override**, including departed members' retained overrides. This happens even for the same value or null.
 4. It appends `EnterpriseMemberTokenLimitAudit` with old/new/source, affected count and cleared override count. The route commits configuration+audit together; no financial ledger event is created.
 5. Returns **200** with `{"limit":50000,"affected_members":3}`. This count means current nonowners, not deleted override rows. Refresh owner overview after success.
@@ -51,8 +51,8 @@ A global save is not a patch that preserves individual exceptions. Integrators m
 
 **Endpoint:** `PUT /v1/workspaces/{workspace_id}/members/{user_id}/token-limit`. Current OWNER only. The required `limit` is null or strict integer0..10,000,000. Individual0 deliberately pauses new reservations; it is not the global limit's validation range.
 
-1. [app/workspaces/workspace_api.py → update_member_token_limit](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/workspace_api.py#L275) forwards actor/workspace/target/limit to `set_member_token_limit`.
-2. [app/billing/member_token_quotas.py → set_member_token_limit](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py#L250) takes current enterprise owner authority, then validates the target's current membership. Missing/former target is404 `MEMBER_NOT_FOUND`; owner target is409 `WORKSPACE_OWNER_TOKEN_LIMIT_FORBIDDEN`.
+1. [app/workspaces/workspace_api.py → update_member_token_limit](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/workspace_api.py#L275) forwards actor/workspace/target/limit to `set_member_token_limit`.
+2. [app/billing/member_token_quotas.py → set_member_token_limit](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py#L250) takes current enterprise owner authority, then validates the target's current membership. Missing/former target is404 `MEMBER_NOT_FOUND`; owner target is409 `WORKSPACE_OWNER_TOKEN_LIMIT_FORBIDDEN`.
 3. It creates/updates the member's `EnterpriseMemberTokenLimit` row and appends the config audit. Every individual save produces `source:"custom"`, including null or a value equal to global default.
 4. It calls `read_member_token_quota`, and the route commits. Example200: `{"limit":0,"used":120,"reserved":20,"source":"custom","month":"2026-11"}`. Refresh the selected quota/overview.
 
@@ -62,10 +62,10 @@ The override survives leaving/rejoining unless a later global save clears it. Ze
 
 **Endpoint:** `GET /v1/workspaces/{workspace_id}/me/token-quota`. Current member or owner of an active enterprise; no target-member parameter or request body. This does not change selected workspace.
 
-1. [app/workspaces/workspace_api.py → get_own_member_token_quota](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/workspace_api.py#L292) resolves current accessible workspace/membership; personal space fails422 `ENTERPRISE_WORKSPACE_REQUIRED`.
-2. [app/billing/member_token_quotas.py → read_member_token_quota](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py#L157) captures one current clock, loads that member's optional override and calls `enterprise_member_token_usage`.
-3. [app/billing/member_token_quotas.py → member_token_quota](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py#L140) chooses owner→unlimited/source owner, explicit row→custom, otherwise Enterprise default. Null is unlimited, not zero or a missing value.
-4. [app/billing/member_token_quotas.py → enterprise_member_token_usage](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py#L57) aggregates immutable ledger generation identities.200 returns `limit`, `used`, `reserved`, `source`, `month`.
+1. [app/workspaces/workspace_api.py → get_own_member_token_quota](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/workspace_api.py#L292) resolves current accessible workspace/membership; personal space fails422 `ENTERPRISE_WORKSPACE_REQUIRED`.
+2. [app/billing/member_token_quotas.py → read_member_token_quota](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py#L157) captures one current clock, loads that member's optional override and calls `enterprise_member_token_usage`.
+3. [app/billing/member_token_quotas.py → member_token_quota](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py#L140) chooses owner→unlimited/source owner, explicit row→custom, otherwise Enterprise default. Null is unlimited, not zero or a missing value.
+4. [app/billing/member_token_quotas.py → enterprise_member_token_usage](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py#L57) aggregates immutable ledger generation identities.200 returns `limit`, `used`, `reserved`, `source`, `month`.
 
 | Example field | Meaning |
 | --- | --- |
@@ -85,7 +85,7 @@ Ledger idempotency identities survive cleared Job FKs, so Job deletion does not 
 
 ## The later create/retry transaction
 
-[app/workflows/workflow_admission.py → _reserve_feature_workflow_tokens](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_admission.py#L2617) first checks enterprise spendable balance (`remaining_tokens - reserved_tokens`). `TOKEN_SHORTAGE_WORKSPACE` retains priority. With sufficient funds, [app/billing/member_token_quotas.py → member_token_limit_violation](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py#L302) reads the current member role/override/ledger under the caller's enterprise account lock and requires `used + required <= limit`. Owner/unlimited bypass this cap.
+[app/workflows/workflow_admission.py → _reserve_feature_workflow_tokens](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py#L2622) first checks enterprise spendable balance (`remaining_tokens - reserved_tokens`). `TOKEN_SHORTAGE_WORKSPACE` retains priority. With sufficient funds, [app/billing/member_token_quotas.py → member_token_limit_violation](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py#L302) reads the current member role/override/ledger under the caller's enterprise account lock and requires `used + required <= limit`. Owner/unlimited bypass this cap.
 
 A failed check is402:
 

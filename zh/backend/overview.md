@@ -18,7 +18,7 @@ FastAPI 管理身份、工作区、客户项目、AI Workflows、私有 Asset �
 
 ## 持久化边界
 
-PostgreSQL 保存权限、余额、Job 状态、冻结执行及恢复证据。Redis 承担队列、限流、接力缓存和有界性能观测。对象存储保存已核验的精确版本字节。API、Submit worker、Poll worker 共享镜像，但分别运行。
+PostgreSQL 保存权限、余额、Job 状态、冻结执行及恢复证据。Redis 承担队列、限流、接力缓存、采集协调与实时压力。OpenTelemetry 和 Prometheus 管理原生耗时指标，私有诊断归档保留独立 SQL／对象归属。对象存储保存已核验的精确版本字节。API、Submit worker、Poll worker 共享镜像，但分别运行。
 
 输入准备在最终准入前提交可恢复的存储凭据；接受后，自有输入才变为无过期 ACTIVE。最终准入原子创建执行 pin、冻结商业证据、预留及 outbox。企业先检查共享钱包，再检查提交成员的月额度。视频预览不产生预留。
 
@@ -26,4 +26,4 @@ PostgreSQL 保存权限、余额、Job 状态、冻结执行及恢复证据。Re
 
 从[本地入门](/zh/backend/getting-started)、[架构](/zh/backend/architecture)和[工作流生命周期](/zh/backend/workflows)开始，再读[户型](/zh/backend/floor-plans)、[视频计费](/zh/reference/flows/video-billing-flow)或[日报](/zh/reference/flows/daily-report-flow)。[对齐表](/zh/reference/integration-status)区分源码支持、客户端调用者与部署验收。
 
-源码: [app/api/__init__.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/api/__init__.py) · [app/workflows/workflow_admission.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_admission.py) · [app/workflows/read_access.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/read_access.py) · [app/workflows/workflow_sdk_execution.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_sdk_execution.py)
+源码: [app/api/__init__.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/api/__init__.py) · [app/workflows/workflow_admission.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py) · [app/workflows/read_access.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/read_access.py) · [app/workflows/workflow_sdk_execution.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_sdk_execution.py)

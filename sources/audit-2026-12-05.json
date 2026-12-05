@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-05",
+  "docsBaseCommit": "5e6f8437d487b50becc4f45cdf170905630a2e5c",
+  "commits": {
+    "frontend": "7f1a3169338c10bd4139c24318f7a35caf86310c",
+    "backend": "9f0b937649e0b6ad342680f9326e414e85204b48"
+  },
+  "method": "Incremental fixed-source review of native metrics and private tracing, Admin workflows, asynchronous H5 save, Workflow input admission, video spool ownership and release/test tooling. Related pages checked for changed implementation/citations, with unchanged source topics retained. Links relocated only by proven source mapping. Documentation validation is separate from application, device, migration and supplier acceptance.",
+  "pages": [
+    {
+      "path": "admin/assets.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/billing.md",
+      "action": "rewrite"
+    },
+    {
+      "path": "admin/campaigns.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/dashboard.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/design-jobs.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/finance.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/getting-started.md",
+      "action": "refresh"
+    },
+    {
+      "path": "admin/legal-documents.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/marketing.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/overview.md",
+      "action": "refresh"
+    },
+    {
+      "path": "admin/performance.md",
+      "action": "rewrite"
+    },
+    {
+      "path": "admin/prompts.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/providers.md",
+      "action": "refresh"
+    },
+    {
+      "path": "admin/report-templates.md",
+      "action": "migration"
+    },
+    {
+      "path": "admin/tech-stack.md",
+      "action": "refresh"
+    },
+    {
+      "path": "admin/three-vjia.md",
+      "action": "add"
+    },
+    {
+      "path": "admin/users.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/workflows.md",
+      "action": "review"
+    },
+    {
+      "path": "admin/workspaces.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/architecture.md",
+      "action": "refresh"
+    },
+    {
+      "path": "backend/assets-storage.md",
+      "action": "refresh"
+    },
+    {
+      "path": "backend/authentication.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/billing-tokens.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/copywriting.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/design-jobs.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/floor-plans.md",
+      "action": "refresh"
+    },
+    {
+      "path": "backend/getting-started.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/observability.md",
+      "action": "rewrite"
+    },
+    {
+      "path": "backend/overview.md",
+      "action": "refresh"
+    },
+    {
+      "path": "backend/projects.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/reports.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/video.md",
+      "action": "refresh"
+    },
+    {
+      "path": "backend/voice.md",
+      "action": "review"
+    },
+    {
+      "path": "backend/workflows.md",
+      "action": "refresh"
+    },
+    {
+      "path": "backend/workspaces-orgs.md",
+      "action": "review"
+    },
+    {
+      "path": "deploy/ci-cd.md",
+      "action": "refresh"
+    },
+    {
+      "path": "deploy/cloud-architecture.md",
+      "action": "refresh"
+    },
+    {
+      "path": "deploy/local-stack.md",
+      "action": "refresh"
+    },
+    {
+      "path": "deploy/production.md",
+      "action": "refresh"
+    },
+    {
+      "path": "deploy/sae-deployment.md",
+      "action": "refresh"
+    },
+    {
+      "path": "frontend/architecture.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/data-source-modes.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/design-system.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/floor-plans.md",
+      "action": "refresh"
+    },
+    {
+      "path": "frontend/getting-started.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/key-flows.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/overview.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/platforms.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/projects.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/testing.md",
+      "action": "review"
+    },
+    {
+      "path": "frontend/workflows.md",
+      "action": "review"
+    },
+    {
+      "path": "get-started/architecture.md",
+      "action": "refresh"
+    },
+    {
+      "path": "get-started/faq.md",
+      "action": "review"
+    },
+    {
+      "path": "get-started/glossary.md",
+      "action": "review"
+    },
+    {
+      "path": "get-started/introduction.md",
+      "action": "review"
+    },
+    {
+      "path": "get-started/macos-setup.md",
+      "action": "review"
+    },
+    {
+      "path": "get-started/quickstart.md",
+      "action": "review"
+    },
+    {
+      "path": "index.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/compatibility.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/configuration.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/data-model.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/douyin-payment.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/asset-upload-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/flows/daily-report-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/design-job-lifecycle.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/flows/discovery-prompts-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/floor-plan-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/flows/member-quota-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/payment-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/flows/project-assignment-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/project-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/project-stages-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/referral-rewards-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/refund-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/report-view-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/runtime-debugging.md",
+      "action": "rewrite"
+    },
+    {
+      "path": "reference/flows/three-vjia-image-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/trace-capture-flow.md",
+      "action": "add"
+    },
+    {
+      "path": "reference/flows/video-billing-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/flows/voice-upload-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/wechat-login-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/workflow-history-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/flows/workflow-products-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/flows/workspace-membership-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/integration-status.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/maintenance.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/openapi.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/rest-api.md",
+      "action": "review"
+    },
+    {
+      "path": "reference/source-revisions.md",
+      "action": "refresh"
+    },
+    {
+      "path": "reference/system-walkthrough.md",
+      "action": "refresh"
+    },
+    {
+      "path": "testing/storage-environments.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/admin/assets.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/billing.md",
+      "action": "rewrite"
+    },
+    {
+      "path": "zh/admin/campaigns.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/dashboard.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/design-jobs.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/finance.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/getting-started.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/admin/legal-documents.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/marketing.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/overview.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/admin/performance.md",
+      "action": "rewrite"
+    },
+    {
+      "path": "zh/admin/prompts.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/providers.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/admin/report-templates.md",
+      "action": "migration"
+    },
+    {
+      "path": "zh/admin/tech-stack.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/admin/three-vjia.md",
+      "action": "add"
+    },
+    {
+      "path": "zh/admin/users.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/workflows.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/admin/workspaces.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/architecture.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/backend/assets-storage.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/backend/authentication.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/billing-tokens.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/copywriting.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/design-jobs.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/floor-plans.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/backend/getting-started.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/observability.md",
+      "action": "rewrite"
+    },
+    {
+      "path": "zh/backend/overview.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/backend/projects.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/reports.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/video.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/backend/voice.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/backend/workflows.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/backend/workspaces-orgs.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/deploy/ci-cd.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/deploy/cloud-architecture.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/deploy/local-stack.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/deploy/production.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/deploy/sae-deployment.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/frontend/architecture.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/data-source-modes.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/design-system.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/floor-plans.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/frontend/getting-started.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/key-flows.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/overview.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/platforms.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/projects.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/testing.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/frontend/workflows.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/get-started/architecture.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/get-started/faq.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/get-started/glossary.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/get-started/introduction.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/get-started/macos-setup.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/get-started/quickstart.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/index.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/compatibility.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/configuration.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/data-model.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/douyin-payment.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/asset-upload-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/flows/daily-report-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/design-job-lifecycle.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/flows/discovery-prompts-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/floor-plan-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/flows/member-quota-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/payment-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/flows/project-assignment-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/project-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/project-stages-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/referral-rewards-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/refund-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/report-view-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/runtime-debugging.md",
+      "action": "rewrite"
+    },
+    {
+      "path": "zh/reference/flows/three-vjia-image-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/trace-capture-flow.md",
+      "action": "add"
+    },
+    {
+      "path": "zh/reference/flows/video-billing-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/flows/voice-upload-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/wechat-login-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/workflow-history-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/flows/workflow-products-flow.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/flows/workspace-membership-flow.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/integration-status.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/maintenance.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/openapi.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/rest-api.md",
+      "action": "review"
+    },
+    {
+      "path": "zh/reference/source-revisions.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/reference/system-walkthrough.md",
+      "action": "refresh"
+    },
+    {
+      "path": "zh/testing/storage-environments.md",
+      "action": "refresh"
+    }
+  ]
+}

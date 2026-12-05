@@ -1,43 +1,71 @@
-# Observe the system without changing it
+# Observe HTTP, Workflows and their stages
 
-Three evidence surfaces answer different questions: bounded aggregate history finds patterns, current pressure shows the live environment, and a Job's diagnostics connect a specific execution to source code. None is permission to repeat an uncertain paid operation.
+Start with a slow request or completed Workflow. End-to-end metrics show its population over time, sampled stages locate expensive boundaries, and a private trace explains one observed execution. The Performance page connects these views to the selected endpoint or Workflow and its coverage evidence.
 
-## Signals and retention
+## From a committed outcome to a chart
 
-| Surface | Evidence | Boundary |
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as API or worker
+  participant M as OpenTelemetry MeterProvider
+  participant C as OTLP Collector
+  participant P as Prometheus
+  participant D as Performance dashboard
+  A->>M: Record HTTP elapsed or committed Workflow outcome
+  M->>C: Periodically export cumulative histograms
+  C->>P: Forward native metric points
+  P->>P: Evaluate UTC window recording rules
+  D->>P: Read bounded fixed or rolling windows
+  P-->>D: Buckets count sum and coverage
+  D->>D: Render estimates and conservative anomaly evidence
+```
+
+| Message | Source to read | Checkpoint |
 | --- | --- | --- |
-| HTTP/stage/Job/Operation/provider history | Same-cohort averages, cumulative elapsed and estimated tails | Redis minute buckets48h and daily buckets14d; bounded series and producer coverage |
-| Unique terminal totals | Completed/failed Job throughput | Job-ID deduplication, deletion-safe indexes retained25h; generation samples are not Job counts |
-| Live pressure | Incoming/handled RPS, in-flight/admission waiters, queue depth/age, loop lag, DB lock/transaction pressure | Observed process/environment, missing is not zero |
-| Job diagnostics/chunks | Workflow/Operation/Submission/generation and safe stage evidence | Private authenticated admin access, finite retained chunks; missing/deleted remains unavailable |
+| 1 | [NativeCoreMetrics.observe](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics.py#L146) · [observe_on_commit](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/execution_performance.py#L78) | HTTP total and Workflow terminal age have separate identities and outcomes. Committed outcomes are observed after transaction success. |
+| 2–3 | [NativeCoreMetrics](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics.py#L93) · [deploy/observability/collector.yml](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/observability/collector.yml) | The official SDK/exporter owns aggregation and periodic export. The Collector forwards to Prometheus with bounded persistent sending queues. |
+| 4 | [source_expressions](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metric_windows.py#L70) · [deploy/observability/metric-windows.rules.yml](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/observability/metric-windows.rules.yml) | Recording rules produce guarded window evidence from native cumulative histograms. |
+| 5–7 | [NativeMetricsReader](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics_reader.py#L26) · [app/core/native_performance_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_performance_reports.py) | The dashboard reads bounded native evidence, estimates latency and retains gaps, reset and producer warnings. |
 
-History compares a complete UTC24h or seven complete UTC days to the immediately prior equal window. Current partial minute/day is provisional and excluded from change. p95 needs20 samples; p99 needs100. Bucket bounds are estimates, and overflow has no finite invented upper bound. Partial/missing/reset/incompatible/capped data can retain measured values while suppressing improvement directions. Set `APP_VERSION` to the release commit to identify builds.
+`NativeCoreMetrics` installs explicit histogram buckets for HTTP total, Workflow duration and stage duration. Its resources identify service role, build, instance and environment. Metrics use controlled method/route/Workflow/outcome labels. Request IDs, Job IDs, private payloads and object URLs belong outside these metric dimensions. Set `APP_VERSION` to the deployed commit so build-scoped investigation remains possible. See [app/core/native_metrics.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics.py).
 
-## Measurement semantics
+## Windows and measurement meanings
 
-HTTP total includes admission/handler phases; Operation execution excludes dependency waiting. Enqueue/due→worker delay is separate from dependency delay. Provider-related elapsed includes transport and observed polling delay, not pure inference time or guaranteed supplier acceptance. Cumulative observed time is not CPU consumption or recoverable savings. Do not add overlapping phases or percentiles.
+| Evidence | Meaning and reading rule |
+| --- | --- |
+| HTTP total | Elapsed request handling, including admission and handler phases, separated by HTTP outcome |
+| Workflow terminal age | Elapsed Workflow lifecycle at a committed completed/failed outcome |
+| Stage duration | An ended authorized stage Span, with its own execution count and sampling cohort |
+| Live pressure | Current observed demand, handled RPS, in-flight work, queue depth/age, loop lag and DB contention |
+| Private trace | Retained sampled execution detail with explicit completeness and export-loss evidence |
 
-A fast failure cannot prove successful work became faster. Compare matching route, workflow, configuration, build, execution kind and outcome. Unknown deployment membership is disclosed as observed scope, not all-replica coverage.
+Prometheus owns the seven-day metric retention. Rolling windows cover the preceding five minutes at minute resolution. Fixed windows are disjoint five-minute intervals. Rules execute at staggered times and allow 120 seconds for metric delivery before sealing a UTC-aligned window. The displayed cutoff identifies the last completed observation. Missing current slots remain gaps. Late arrivals do not silently rewrite an already recorded result. Read the [native-window runbook](/deploy/local-stack) alongside [app/core/native_metric_windows.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metric_windows.py) and [deploy/observability/prometheus.yml](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/observability/prometheus.yml).
 
-## Trace one request
+Window deltas use standard Prometheus `increase`. Extrapolation can produce fractional counts and bucket weights. Keep those values through aggregation, averages and quantiles. The displayed count measures native metric weight, while business records and financial ledgers retain their own identities. Summary curves combine compatible buckets/count/sum and use native `histogram_quantile` for P50/P95 estimates. Never average endpoint percentiles to obtain a global percentile. See [app/core/native_performance_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_performance_reports.py).
 
-`request_stages.py::request_stage` records paired platform stages. The `request_id` is linked to Job identity at admission or read. Workers correlate Workflow run, Operation, Submission, invocation and generation. `performance stage=... event=start|end|failure elapsed_ms=...` uses existing safe logging; no new instrumentation flag/profile is required. An unmatched start is the last observed position, not proof an external action never happened.
+Source coverage, complete bucket edges, instance continuity and counter-reset evidence determine whether windows can be compared. A missing optional display quantile leaves a curve gap while other valid evidence can remain visible. Incompatible, stale, overflowed or partial sources retain their warnings. New metric records use the ordinary-increase algorithm. A metric algorithm cutover requires its own authorized dataset procedure. The runbook's history backfill operates on owned Prometheus storage. See [scripts/runbook.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md).
 
-High-volume duration observations remain process-local and flush compact replay-safe batches in the background. There is no per-request Redis/SQL telemetry write. `execution_performance.py::observe_on_commit` publishes committed outcomes; rolled-back transitions must not become success samples. Payloads, prompts, signed URLs, credentials and personal data are excluded from telemetry labels/logs.
+## Find a sustained slowdown
+
+The dashboard's detector evaluates closed five-minute P95 bucket evidence. It requires at least 20 weighted samples and twelve valid preceding buckets. A candidate's conservative lower bound must reach or exceed the larger of baseline median × 1.25 or baseline median + 50 ms. Three consecutive qualifying buckets form a sustained slowdown. Successful HTTP cohorts and completed/failed Workflow cohorts retain separate identities. Inspect the bounds and comparable coverage before treating the marked interval as an improvement or regression. See [detect_latency_anomalies](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_anomalies.py#L54) and [anomaly_identity](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_anomalies.py#L82).
+
+Stages answer a second question. Their mean uses each stage's own count and matching sampling cohort. Parallel children, parent/child stages and percentiles can overlap. Use the root elapsed and stage mean together when locating a boundary. Stages are read from native metric sum/count evidence. Raw trace archives provide execution detail for inspection. See [native_stages](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/native_performance.py#L96) and [stage_statistics](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_stage_distribution.py#L30).
+
+## Sampling and durable private evidence
+
+The API creates an owned trace root and safe stage context. Internal carriers link API and worker execution. Fixed HTTP and Workflow sampling policies are independently configurable through the authenticated Performance page. Scoped capture temporarily records selected stages for subsequent matching work. Work already in progress can drain to a bounded hard deadline. Follow [capture and export](/reference/flows/trace-capture-flow) for the complete control chain.
+
+SQL archive metadata and immutable object versions preserve private traces, diagnostic chunks, exports and pressure evidence when enabled. The native metric pipeline writes to Prometheus. The retired metric-specific SQL/objects have their own migration and cleanup ownership. Diagnostic retention uses the original observation clock and a seven-day boundary. Upload or discovery time cannot extend it. See [DiagnosticArchive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/diagnostic_archive.py#L27), [app/core/performance_retention.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_retention.py) and [storage ownership](/reference/data-model).
+
+Runtime startup constructs diagnostic retention and its SQL metadata independently of the optional collector/chunk archive flag. Deadline-cancelled telemetry work uses a separate database pool with two retained connections and zero overflow per process. Read [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/main.py) and [telemetry_database](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/database.py#L90) when estimating connection capacity.
 
 ## Operational reading order
 
-1. Open [Performance](/admin/performance), choose a measurement and outcome, then inspect priority candidates and cohort/coverage warnings.
-2. Check live queue age, DB pressure and process CPU/memory; keep infrastructure monitoring alongside the application view.
-3. Open a matching recent Job and align stage evidence with [the runtime tracing guide](/reference/flows/runtime-debugging).
-4. Read the persisted retry disposition before deciding recovery. `UNKNOWN` paid acceptance requires reconciliation, not automatic rerender.
+1. Open [Performance](/admin/performance), select HTTP or Workflow, the time window and outcome.
+2. Inspect the trend, source coverage and sustained-slowdown interval. Compare live pressure with infrastructure CPU, memory, restarts and storage health.
+3. Select an endpoint or Workflow to read stage means and root timing. Retain the selected build and sampling cohort.
+4. Open a retained Job or prepare a private trace export. Align request, run, Operation, Submission and generation.
+5. Read the persisted recovery classification before taking action. Provider `UNKNOWN` uses the [bounded recovery chain](/backend/workflows#unknown-recovery).
 
-Liveness proves this process responds. Readiness proves bounded DB/Redis access; neither proves worker readiness, supplier credits, storage publication or functional AI output. See [deployment recovery](/deploy/production) for authorized actions.
-
----
-
-Source evidence · backend `749e82df`: [app/core/request_stages.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/request_stages.py) · [app/core/execution_performance.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/execution_performance.py) · [app/core/performance_history.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/performance_history.py) · [app/core/performance_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/performance_reports.py) · [app/core/terminal_performance.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/terminal_performance.py) · [app/core/workflow_diagnostics.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/workflow_diagnostics.py).
-
-## Recovery evidence added to the trace
-
-Provider uncertainty now has persisted start/deadline/next-query/count fields. Read them alongside the generation and acceptance disposition; [UNKNOWN recovery](/backend/workflows#unknown-recovery) is bounded and cannot resend a paid request. SDK traces additionally name the frozen configuration/release, whereas client diagnostics and worker runtime-package evidence identify different processes. Export only the bounded/redacted evidence shown by [diagnostics](/admin/performance).
+Liveness proves that the HTTP process responds. Readiness checks bounded DB/Redis access. Worker, supplier and output-publication checkpoints remain separate evidence in [runtime debugging](/reference/flows/runtime-debugging).
