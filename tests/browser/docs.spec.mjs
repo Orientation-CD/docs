@@ -4,6 +4,17 @@ const cases = [
   { prefix: '', title: 'Workflows', queries: ['workflow', 'PowerPoint', 'same-style', 'quota', '/v1/workflows', 'PROJECT_OUTCOMES_ENABLED'] },
   { prefix: 'zh/', title: '工作流', queries: ['工作流', '设计报告', '文案', '抖音支付', '同款视频', '成员额度', '输入归档', '户型', '/v1/workflows', 'PROJECT_OUTCOMES_ENABLED'] },
 ]
+async function openSearch(page, prefix) {
+  const locale = prefix ? 'zh' : 'root'
+  const indexResponse = page.waitForResponse(response =>
+    response.url().includes(`/@localSearchIndex${locale}.`), { timeout: 20_000 })
+  await page.locator('.DocSearch-Button').click()
+  const response = await indexResponse
+  expect(response.ok()).toBeTruthy()
+  await response.finished()
+  await expect(page.locator('#localsearch-input')).toBeVisible()
+}
+
 for (const { prefix, title, queries } of cases) {
   test(`${prefix || 'en/'} search, keyboard, results and deep-link reload`, async ({ page }) => {
     const failures = []
@@ -13,7 +24,7 @@ for (const { prefix, title, queries } of cases) {
     await page.goto(`${prefix}backend/workflows`)
     await expect(page.locator('h1')).toContainText(title)
     await expect(page.locator('.VPSidebar')).toBeVisible()
-    await page.locator('.DocSearch-Button').click()
+    await openSearch(page, prefix)
     const input = page.locator('#localsearch-input')
     for (const query of queries) {
       await input.fill(query)
@@ -63,7 +74,7 @@ for (const { prefix, title, queries } of cases) {
     await expect(page.locator('.VPNavScreen')).toBeVisible()
     await page.locator('.VPNavScreen a').filter({ hasText: prefix ? '入门' : 'Get started' }).first().click()
     await expect(page).toHaveURL(new RegExp(`/docs/${prefix}get-started/introduction$`))
-    await page.locator('.DocSearch-Button').click()
+    await openSearch(page, prefix)
     await page.locator('#localsearch-input').fill(prefix ? '项目' : 'project')
     await expect(page.locator('.VPLocalSearchBox .result').first()).toBeVisible()
     await page.locator('.VPLocalSearchBox .result').first().click()
