@@ -29,10 +29,47 @@ sequenceDiagram
 | Steps | Source to read | What has become true |
 | --- | --- | --- |
 | 1–3 | [useFloorPlanEntry](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/composables/useFloorPlanEntry.ts#L11) · [native preparation](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/pages/floor_plan_editor/index.vue#L92) | The destination has checked its route and entry scope. Restoring an image draft keeps its saved project and source. |
-| 4–7 | [refresh_editor_url](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/floor_plans/api.py#L156) · [prepare_editor_entry](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/floor_plans/editor_entry.py#L182) | The supplier probe succeeded and the final platform authority and configuration still match. |
+| 4–7 | [refresh_editor_url](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/floor_plans/api.py#L156) · [prepare_editor_entry](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/floor_plans/editor_entry.py#L183) | The supplier probe succeeded and the final platform authority and configuration still match. |
 | 8 | [floorPlanHandoff](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/services/floorPlanHandoff.ts#L8) · [markLoaded](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/pages/floor_plan_editor/index.vue#L161) | The page binds a trusted, unexpired source. A paid submission is a later user action. |
 
 Only a new house-catalog entry, design inspiration or same-city shops attempt native location. The consent page explains that coordinates go through the platform to ThreeVjia to match a city. The user can choose a city manually from that screen or in H5 after location is denied or fails. Upload, ordinary image design and nationwide shops skip device location. Inspiration can pass a validated public city when opening an image design from a case. See [discoveryUsesLocation](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/floorPlanPage.ts#L6) and the [WeChat location purpose](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/manifest.json).
+
+## H5 scene loading and visual release {#h5-scene-loading}
+
+Once the trusted WebView source is bound, the H5 editor has its own loading boundary. Native URL preparation finishing does not mean the supplier scene is usable. The bridge tracks `entryLoading` and the number of real `sceneLoads`. Opening a saved layout waits for its detail, asynchronous scene-open event and pending top-view work. Single-room material and camera-view work also enter `loadScene`.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant C as Editor caller
+  participant B as H5 loading bridge
+  participant S as Supplier scene operation
+  participant V as Visual overlay and input shield
+  C->>B: loadScene with real operation
+  B->>V: Increment pending count and shield input
+  B->>S: Run operation
+  S-->>B: Resolve or reject
+  B->>V: Decrement count and schedule release if all ready
+  B-->>C: Settle SDK promise without waiting for paint
+  V->>V: After two frames recheck entry and pending work
+  V->>V: If still ready release shield and start visual exit
+```
+
+| Steps | Source to read | What to check |
+| --- | --- | --- |
+| 1–3 | [entry and scene patches](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/patches.json#L84) · [loadScene](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/bridge.js#L532) | The gate wraps real work; entry and scene tasks share one overlay. |
+| 4–6 | [loadScene finally](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/bridge.js#L532) | Success and failure both decrement the count. SDK completion does not wait for `requestAnimationFrame`, which can pause in a background page. |
+| 7–8 | [syncSceneLoading](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/bridge.js#L496) · [input shield](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/3vjia/h5/bridge.js#L1096) | Recheck pending work after two frames before releasing input; a late release callback must not unlock a new load. Visual exit runs separately. |
+
+The indeterminate scene progress means work is pending, not a measured percentage. While shielded, the bridge also consumes renderer move/release gestures that began before loading, preventing accidental object selection. Entry errors release the real loading task and show a dismissible notice. See the [background-paint and gesture tests](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/browser/test_floor_plan_mobile_usability_browser.py#L319) and [saved-layout entry test](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/browser/test_floor_plan_mobile_usability_browser.py#L455).
+
+## Enter render settings while saving {#h5-render-save}
+
+The toolbar captures the current layout and images before opening settings. Settings can appear while upload, layout save and group registration are still running. The submit button shows saving, then saved, then the ordinary price/member caption; paid submission waits for the full save and remains subject to native disabled rules and server admission.
+
+A definite failure offers Retry save. Check save result is used for an uncertain result: only a confirmed layout with an uncertain remaining group can be checked by reading Work detail. An old layout ID cannot confirm an uncertain content update. Keep that page, inspect Plans → Editing and reopen the saved Work when directed. Save errors offer the existing Share diagnostics entry. Read [the complete save chain and recovery table](/backend/floor-plans#render-entry-save).
+
+Closing during the pending save offers Continue waiting or Leave page. Leaving does not promise that saving completes or cancels a supplier write. This H5 notice is separate from invalidating unfinished native URL preparation when its page hides or unloads. The seven image editors keep their own [local draft recovery](/reference/flows/three-vjia-image-flow#image-draft).
 
 ## Four identifiers with different owners
 
@@ -51,7 +88,7 @@ Only a new house-catalog entry, design inspiration or same-city shops attempt na
 
 The server stores local ownership and project association, then obtains title, cover and layout metadata from the supplier. It applies readable-project/Workflow rules and revalidates after external reads. An enterprise owner or assignee who may read a Work does not thereby receive author-only editor/rename/delete permission. Respect returned permission fields and read-only result routing. Project reassignment changes current access without rewriting the original submitter identity.
 
-Sources: [floorPlanRepository](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlan.ts#L78) · [useFloorPlanWorks](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/composables/useFloorPlanWorks.ts#L35) · [finalize_work_views](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/floor_plans/group_works.py#L401).
+Sources: [floorPlanRepository](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlan.ts#L78) · [useFloorPlanWorks](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/composables/useFloorPlanWorks.ts#L35) · [finalize_work_views](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/floor_plans/group_works.py#L410).
 
 ## Trusted handoff and return behavior
 
@@ -65,7 +102,7 @@ Hiding or unloading the preparation page invalidates pending location and entry 
 
 Delete is complete only on 204. A 202 keeps a visible deleting item and phase; `supplier_unknown` means the original removal may have been sent, while `supplier_unconfirmed` stops automatic polling after its deadline. Manual confirmation reuses that claim and performs a read; it is not a fresh supplier removal. A timeout is not permission to drop the item locally or replay a remote write. See [the deletion chain](/reference/flows/floor-plan-flow#delete-work).
 
-Sources: [floorPlanManagement](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlanManagement.ts#L34) · [moveFloorPlanWork](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlanMove.ts#L3) · [deletion_view](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/floor_plans/group_works.py#L760).
+Sources: [floorPlanManagement](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlanManagement.ts#L34) · [moveFloorPlanWork](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/repositories/floorPlanMove.ts#L3) · [deletion_view](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/floor_plans/group_works.py#L769).
 
 ## Verify a real environment
 

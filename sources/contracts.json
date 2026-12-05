@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "commits": {
     "frontend": "7f1a3169338c10bd4139c24318f7a35caf86310c",
-    "backend": "f34b8a4d6307c83c6f7bbc905485a4f586d59a99"
+    "backend": "9f0b937649e0b6ad342680f9326e414e85204b48"
   },
   "api": [
     {
@@ -102,11 +102,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/assets/asset_api.py",
-      "line": 561,
+      "line": 563,
       "handler": {
         "source": "app/assets/asset_api.py",
         "symbol": "list_assets_route",
-        "line": 573
+        "line": 575
       }
     },
     {
@@ -115,11 +115,11 @@
       "status": 201,
       "deprecated": false,
       "source": "app/assets/asset_api.py",
-      "line": 377,
+      "line": 378,
       "handler": {
         "source": "app/assets/asset_api.py",
         "symbol": "create_asset_upload_intent",
-        "line": 402
+        "line": 403
       }
     },
     {
@@ -128,11 +128,11 @@
       "status": 204,
       "deprecated": false,
       "source": "app/assets/asset_api.py",
-      "line": 643,
+      "line": 645,
       "handler": {
         "source": "app/assets/asset_api.py",
         "symbol": "delete_asset_route",
-        "line": 654
+        "line": 656
       }
     },
     {
@@ -141,11 +141,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/assets/asset_api.py",
-      "line": 606,
+      "line": 608,
       "handler": {
         "source": "app/assets/asset_api.py",
         "symbol": "get_asset_route",
-        "line": 618
+        "line": 620
       }
     },
     {
@@ -154,11 +154,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/assets/asset_api.py",
-      "line": 501,
+      "line": 502,
       "handler": {
         "source": "app/assets/asset_api.py",
         "symbol": "complete_asset_upload_route",
-        "line": 519
+        "line": 520
       }
     },
     {
@@ -167,11 +167,11 @@
       "status": 201,
       "deprecated": false,
       "source": "app/assets/asset_api.py",
-      "line": 455,
+      "line": 456,
       "handler": {
         "source": "app/assets/asset_api.py",
         "symbol": "copy_design_result_to_input_route",
-        "line": 472
+        "line": 473
       }
     },
     {
@@ -184,7 +184,7 @@
       "handler": {
         "source": "app/identity/api.py",
         "symbol": "douyin_login",
-        "line": 474
+        "line": 483
       }
     },
     {
@@ -210,7 +210,7 @@
       "handler": {
         "source": "app/identity/api.py",
         "symbol": "login_user",
-        "line": 243
+        "line": 244
       }
     },
     {
@@ -223,7 +223,7 @@
       "handler": {
         "source": "app/identity/api.py",
         "symbol": "logout_user",
-        "line": 703
+        "line": 712
       }
     },
     {
@@ -249,7 +249,7 @@
       "handler": {
         "source": "app/identity/api.py",
         "symbol": "refresh_user_token",
-        "line": 650
+        "line": 659
       }
     },
     {
@@ -262,7 +262,7 @@
       "handler": {
         "source": "app/identity/api.py",
         "symbol": "register_user",
-        "line": 134
+        "line": 135
       }
     },
     {
@@ -275,7 +275,7 @@
       "handler": {
         "source": "app/identity/api.py",
         "symbol": "wechat_login",
-        "line": 313
+        "line": 314
       }
     },
     {
@@ -297,11 +297,11 @@
       "status": 200,
       "deprecated": true,
       "source": "app/billing/billing_api.py",
-      "line": 282,
+      "line": 303,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "billing_catalog",
-        "line": 288
+        "line": 309
       }
     },
     {
@@ -310,11 +310,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 277,
+      "line": 298,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "billing_catalog",
-        "line": 288
+        "line": 309
       }
     },
     {
@@ -340,7 +340,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "list_design_jobs",
-        "line": 1497
+        "line": 1503
       }
     },
     {
@@ -353,7 +353,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "create_design_job",
-        "line": 1105
+        "line": 1109
       }
     },
     {
@@ -366,7 +366,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "delete_design_job",
-        "line": 1328
+        "line": 1334
       }
     },
     {
@@ -379,7 +379,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "get_design_job",
-        "line": 1469
+        "line": 1475
       }
     },
     {
@@ -392,7 +392,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "move_design_job_route",
-        "line": 1574
+        "line": 1580
       }
     },
     {
@@ -405,7 +405,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "download_design_presentation",
-        "line": 1366
+        "line": 1372
       }
     },
     {
@@ -418,7 +418,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "view_design_report",
-        "line": 1405
+        "line": 1411
       }
     },
     {
@@ -431,7 +431,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "download_design_result",
-        "line": 1674
+        "line": 1680
       }
     },
     {
@@ -444,7 +444,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "retry_failed_design_job",
-        "line": 1264
+        "line": 1269
       }
     },
     {
@@ -453,11 +453,11 @@
       "status": 200,
       "deprecated": true,
       "source": "app/billing/billing_api.py",
-      "line": 271,
+      "line": 292,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "billing_catalog",
-        "line": 288
+        "line": 309
       }
     },
     {
@@ -505,11 +505,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -518,11 +518,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -531,11 +531,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -544,11 +544,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -557,11 +557,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -570,11 +570,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -583,11 +583,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -596,11 +596,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -609,11 +609,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 262,
+      "line": 277,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "relay",
-        "line": 263
+        "line": 278
       }
     },
     {
@@ -635,11 +635,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/gateway.py",
-      "line": 793,
+      "line": 812,
       "handler": {
         "source": "app/floor_plans/gateway.py",
         "symbol": "upload",
-        "line": 794
+        "line": 813
       }
     },
     {
@@ -648,11 +648,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/group_works.py",
-      "line": 293,
+      "line": 294,
       "handler": {
         "source": "app/floor_plans/group_works.py",
         "symbol": "list_works",
-        "line": 294
+        "line": 295
       }
     },
     {
@@ -661,11 +661,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/group_works.py",
-      "line": 552,
+      "line": 561,
       "handler": {
         "source": "app/floor_plans/group_works.py",
         "symbol": "get_work",
-        "line": 553
+        "line": 562
       }
     },
     {
@@ -674,11 +674,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/group_works.py",
-      "line": 633,
+      "line": 642,
       "handler": {
         "source": "app/floor_plans/group_works.py",
         "symbol": "work_workflows",
-        "line": 634
+        "line": 643
       }
     },
     {
@@ -687,11 +687,11 @@
       "status": 202,
       "deprecated": false,
       "source": "app/floor_plans/group_works.py",
-      "line": 815,
+      "line": 824,
       "handler": {
         "source": "app/floor_plans/group_works.py",
         "symbol": "delete_work",
-        "line": 821
+        "line": 830
       }
     },
     {
@@ -700,11 +700,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/group_works.py",
-      "line": 580,
+      "line": 589,
       "handler": {
         "source": "app/floor_plans/group_works.py",
         "symbol": "rename_work",
-        "line": 581
+        "line": 590
       }
     },
     {
@@ -713,11 +713,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/group_works.py",
-      "line": 798,
+      "line": 807,
       "handler": {
         "source": "app/floor_plans/group_works.py",
         "symbol": "work_deletion_status",
-        "line": 803
+        "line": 812
       }
     },
     {
@@ -726,11 +726,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/floor_plans/group_works.py",
-      "line": 720,
+      "line": 729,
       "handler": {
         "source": "app/floor_plans/group_works.py",
         "symbol": "move_work",
-        "line": 721
+        "line": 730
       }
     },
     {
@@ -769,7 +769,7 @@
       "handler": {
         "source": "app/identity/api.py",
         "symbol": "get_user_profile",
-        "line": 731
+        "line": 740
       }
     },
     {
@@ -782,7 +782,7 @@
       "handler": {
         "source": "app/identity/api.py",
         "symbol": "update_user_profile",
-        "line": 742
+        "line": 751
       }
     },
     {
@@ -843,11 +843,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 892,
+      "line": 915,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "payment_history",
-        "line": 893
+        "line": 916
       }
     },
     {
@@ -856,11 +856,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 749,
+      "line": 772,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "payment_detail",
-        "line": 753
+        "line": 776
       }
     },
     {
@@ -869,11 +869,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 851,
+      "line": 874,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "close_owned_payment",
-        "line": 855
+        "line": 878
       }
     },
     {
@@ -882,11 +882,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 774,
+      "line": 797,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "resume_owned_payment",
-        "line": 778
+        "line": 801
       }
     },
     {
@@ -908,11 +908,11 @@
       "status": 201,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 915,
+      "line": 938,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "request_payment_refund",
-        "line": 920
+        "line": 943
       }
     },
     {
@@ -1051,11 +1051,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 970,
+      "line": 993,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "refund_history",
-        "line": 971
+        "line": 994
       }
     },
     {
@@ -1129,11 +1129,11 @@
       "status": 201,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 453,
+      "line": 474,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "create_subscription",
-        "line": 458
+        "line": 479
       }
     },
     {
@@ -1142,11 +1142,11 @@
       "status": 201,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 596,
+      "line": 620,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "create_token_purchase",
-        "line": 601
+        "line": 625
       }
     },
     {
@@ -1233,11 +1233,11 @@
       "status": 204,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1391,
+      "line": 1438,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "wechat_pay_notification",
-        "line": 1393
+        "line": 1440
       }
     },
     {
@@ -1246,11 +1246,11 @@
       "status": 204,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1392,
+      "line": 1439,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "wechat_pay_notification",
-        "line": 1393
+        "line": 1440
       }
     },
     {
@@ -1263,7 +1263,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "list_design_jobs",
-        "line": 1497
+        "line": 1503
       }
     },
     {
@@ -1276,7 +1276,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "create_workflow",
-        "line": 1229
+        "line": 1234
       }
     },
     {
@@ -1289,7 +1289,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "delete_design_job",
-        "line": 1328
+        "line": 1334
       }
     },
     {
@@ -1302,7 +1302,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "move_design_job_route",
-        "line": 1574
+        "line": 1580
       }
     },
     {
@@ -1315,7 +1315,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "download_design_presentation",
-        "line": 1366
+        "line": 1372
       }
     },
     {
@@ -1328,7 +1328,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "view_design_report",
-        "line": 1405
+        "line": 1411
       }
     },
     {
@@ -1341,7 +1341,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "download_design_result",
-        "line": 1674
+        "line": 1680
       }
     },
     {
@@ -1354,7 +1354,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "retry_failed_design_job",
-        "line": 1264
+        "line": 1269
       }
     },
     {
@@ -1367,7 +1367,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "get_workflow",
-        "line": 1484
+        "line": 1490
       }
     },
     {
@@ -1376,11 +1376,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1140,
+      "line": 1163,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "current_workspace_management",
-        "line": 1141
+        "line": 1164
       }
     },
     {
@@ -1393,7 +1393,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "list_workspace_design_jobs",
-        "line": 1591
+        "line": 1597
       }
     },
     {
@@ -1402,11 +1402,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1051,
+      "line": 1074,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "received_workspace_invitations",
-        "line": 1055
+        "line": 1078
       }
     },
     {
@@ -1415,11 +1415,11 @@
       "status": 201,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1021,
+      "line": 1044,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "invite_workspace_member",
-        "line": 1026
+        "line": 1049
       }
     },
     {
@@ -1428,11 +1428,11 @@
       "status": 204,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1120,
+      "line": 1143,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "revoke_outgoing_invitation",
-        "line": 1124
+        "line": 1147
       }
     },
     {
@@ -1441,11 +1441,11 @@
       "status": 200,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1078,
+      "line": 1101,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "accept_invitation_by_id",
-        "line": 1082
+        "line": 1105
       }
     },
     {
@@ -1454,11 +1454,11 @@
       "status": 204,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1100,
+      "line": 1123,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "decline_invitation_by_id",
-        "line": 1104
+        "line": 1127
       }
     },
     {
@@ -1467,11 +1467,11 @@
       "status": 204,
       "deprecated": false,
       "source": "app/billing/billing_api.py",
-      "line": 1196,
+      "line": 1219,
       "handler": {
         "source": "app/billing/billing_api.py",
         "symbol": "remove_member",
-        "line": 1200
+        "line": 1223
       }
     },
     {
@@ -1484,7 +1484,7 @@
       "handler": {
         "source": "app/workflows/api.py",
         "symbol": "list_workspace_design_jobs",
-        "line": 1591
+        "line": 1597
       }
     },
     {
@@ -2055,7 +2055,7 @@
       "type": "str",
       "default": "Floorplan Design API",
       "secret": false,
-      "line": 36,
+      "line": 49,
       "example": null
     },
     {
@@ -2065,7 +2065,7 @@
       "type": "str",
       "default": "development",
       "secret": false,
-      "line": 37,
+      "line": 50,
       "example": "development"
     },
     {
@@ -2075,7 +2075,7 @@
       "type": "Literal['development', 'test', 'staging', 'production']",
       "default": "development",
       "secret": false,
-      "line": 38,
+      "line": 51,
       "example": "development"
     },
     {
@@ -2085,7 +2085,7 @@
       "type": "str",
       "default": "postgresql+asyncpg://floorplan:floorplan@localhost:5432/floorplan",
       "secret": false,
-      "line": 39,
+      "line": 52,
       "example": "postgresql+asyncpg://floorplan:floorplan@db:5432/floorplan"
     },
     {
@@ -2095,7 +2095,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 40,
+      "line": 53,
       "example": null
     },
     {
@@ -2105,7 +2105,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 41,
+      "line": 54,
       "example": null
     },
     {
@@ -2115,7 +2115,7 @@
       "type": "Literal['subprocess', 'docker']",
       "default": "subprocess",
       "secret": false,
-      "line": 42,
+      "line": 55,
       "example": null
     },
     {
@@ -2125,7 +2125,7 @@
       "type": "str",
       "default": "/opt/yuanzhu/pptx/chromium-seccomp.json",
       "secret": false,
-      "line": 43,
+      "line": 56,
       "example": null
     },
     {
@@ -2135,7 +2135,7 @@
       "type": "str",
       "default": "/usr/local/bin/docker",
       "secret": false,
-      "line": 44,
+      "line": 57,
       "example": null
     },
     {
@@ -2145,7 +2145,7 @@
       "type": "int",
       "default": 120,
       "secret": false,
-      "line": 45,
+      "line": 58,
       "example": null
     },
     {
@@ -2155,7 +2155,7 @@
       "type": "int",
       "default": 120,
       "secret": false,
-      "line": 46,
+      "line": 59,
       "example": null
     },
     {
@@ -2165,7 +2165,7 @@
       "type": "int",
       "default": 600,
       "secret": false,
-      "line": 47,
+      "line": 60,
       "example": "600"
     },
     {
@@ -2175,7 +2175,7 @@
       "type": "int",
       "default": 360,
       "secret": false,
-      "line": 48,
+      "line": 61,
       "example": "360"
     },
     {
@@ -2185,7 +2185,7 @@
       "type": "str",
       "default": "/tmp/yuanzhu-video-spool",
       "secret": false,
-      "line": 49,
+      "line": 62,
       "example": "/tmp/yuanzhu-video-spool"
     },
     {
@@ -2195,7 +2195,7 @@
       "type": "int",
       "default": 2147483648,
       "secret": false,
-      "line": 50,
+      "line": 63,
       "example": "2147483648"
     },
     {
@@ -2205,7 +2205,7 @@
       "type": "int",
       "default": 900,
       "secret": false,
-      "line": 53,
+      "line": 66,
       "example": "900"
     },
     {
@@ -2215,7 +2215,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 57,
+      "line": 70,
       "example": "false"
     },
     {
@@ -2225,7 +2225,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 58,
+      "line": 71,
       "example": "false"
     },
     {
@@ -2235,7 +2235,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 59,
+      "line": 72,
       "example": null
     },
     {
@@ -2245,7 +2245,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 60,
+      "line": 73,
       "example": "false"
     },
     {
@@ -2255,7 +2255,7 @@
       "type": "int",
       "default": 10,
       "secret": false,
-      "line": 61,
+      "line": 74,
       "example": "10"
     },
     {
@@ -2265,7 +2265,7 @@
       "type": "int",
       "default": 20,
       "secret": false,
-      "line": 62,
+      "line": 75,
       "example": "5"
     },
     {
@@ -2275,7 +2275,7 @@
       "type": "float",
       "default": 30,
       "secret": false,
-      "line": 63,
+      "line": 76,
       "example": "30"
     },
     {
@@ -2285,7 +2285,7 @@
       "type": "int",
       "default": 100,
       "secret": false,
-      "line": 64,
+      "line": 77,
       "example": "100"
     },
     {
@@ -2295,7 +2295,7 @@
       "type": "int",
       "default": 20,
       "secret": false,
-      "line": 65,
+      "line": 78,
       "example": "20"
     },
     {
@@ -2305,7 +2305,7 @@
       "type": "float",
       "default": 2,
       "secret": false,
-      "line": 70,
+      "line": 83,
       "example": "2"
     },
     {
@@ -2315,7 +2315,7 @@
       "type": "float",
       "default": 0.001,
       "secret": false,
-      "line": 71,
+      "line": 84,
       "example": "0.001"
     },
     {
@@ -2325,8 +2325,18 @@
       "type": "int",
       "default": 30,
       "secret": false,
-      "line": 72,
+      "line": 85,
       "example": "30"
+    },
+    {
+      "name": "prometheus_url",
+      "env": "PROMETHEUS_URL",
+      "aliases": [],
+      "type": "str | None",
+      "default": null,
+      "secret": false,
+      "line": 86,
+      "example": null
     },
     {
       "name": "performance_metrics_flush_seconds",
@@ -2335,7 +2345,7 @@
       "type": "float",
       "default": 10,
       "secret": false,
-      "line": 73,
+      "line": 87,
       "example": "10"
     },
     {
@@ -2345,8 +2355,28 @@
       "type": "int",
       "default": 5000,
       "secret": false,
-      "line": 74,
+      "line": 88,
       "example": "5000"
+    },
+    {
+      "name": "workflow_trace_write_enabled",
+      "env": "WORKFLOW_TRACE_WRITE_ENABLED",
+      "aliases": [],
+      "type": "bool",
+      "default": false,
+      "secret": false,
+      "line": 93,
+      "example": null
+    },
+    {
+      "name": "performance_trace_capture_limits",
+      "env": "PERFORMANCE_TRACE_CAPTURE_LIMITS",
+      "aliases": [],
+      "type": "TraceCaptureLimits | None",
+      "default": null,
+      "secret": false,
+      "line": 94,
+      "example": null
     },
     {
       "name": "design_job_queue_slow_log_seconds",
@@ -2355,7 +2385,7 @@
       "type": "float",
       "default": 30,
       "secret": false,
-      "line": 79,
+      "line": 95,
       "example": "30"
     },
     {
@@ -2365,7 +2395,7 @@
       "type": "int",
       "default": 4000,
       "secret": false,
-      "line": 80,
+      "line": 96,
       "example": "4000"
     },
     {
@@ -2375,7 +2405,7 @@
       "type": "int",
       "default": 25000,
       "secret": false,
-      "line": 81,
+      "line": 97,
       "example": "25000"
     },
     {
@@ -2385,7 +2415,7 @@
       "type": "float",
       "default": 120,
       "secret": false,
-      "line": 82,
+      "line": 98,
       "example": "120"
     },
     {
@@ -2395,7 +2425,7 @@
       "type": "int",
       "default": 20,
       "secret": false,
-      "line": 83,
+      "line": 99,
       "example": "20"
     },
     {
@@ -2405,7 +2435,7 @@
       "type": "Literal['enabled', 'disabled']",
       "default": "disabled",
       "secret": false,
-      "line": 88,
+      "line": 104,
       "example": "disabled"
     },
     {
@@ -2415,7 +2445,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 89,
+      "line": 105,
       "example": "false"
     },
     {
@@ -2425,8 +2455,18 @@
       "type": "float",
       "default": 10,
       "secret": false,
-      "line": 90,
+      "line": 106,
       "example": "10"
+    },
+    {
+      "name": "performance_archive_enabled",
+      "env": "PERFORMANCE_ARCHIVE_ENABLED",
+      "aliases": [],
+      "type": "bool",
+      "default": false,
+      "secret": false,
+      "line": 107,
+      "example": null
     },
     {
       "name": "jwt_secret",
@@ -2435,7 +2475,7 @@
       "type": "SecretStr",
       "default": "<secret; see source>",
       "secret": true,
-      "line": 92,
+      "line": 109,
       "example": "<secret example redacted>"
     },
     {
@@ -2445,7 +2485,7 @@
       "type": "Literal['HS256', 'HS384', 'HS512']",
       "default": "HS256",
       "secret": false,
-      "line": 93,
+      "line": 110,
       "example": null
     },
     {
@@ -2455,7 +2495,7 @@
       "type": "int",
       "default": 900,
       "secret": false,
-      "line": 94,
+      "line": 111,
       "example": "900"
     },
     {
@@ -2465,7 +2505,7 @@
       "type": "int",
       "default": 2592000,
       "secret": false,
-      "line": 95,
+      "line": 112,
       "example": "2592000"
     },
     {
@@ -2475,7 +2515,7 @@
       "type": "int",
       "default": 300,
       "secret": false,
-      "line": 96,
+      "line": 113,
       "example": "300"
     },
     {
@@ -2485,7 +2525,7 @@
       "type": "int",
       "default": 10,
       "secret": false,
-      "line": 97,
+      "line": 114,
       "example": "10"
     },
     {
@@ -2495,7 +2535,7 @@
       "type": "int",
       "default": 300,
       "secret": false,
-      "line": 98,
+      "line": 115,
       "example": "300"
     },
     {
@@ -2505,7 +2545,7 @@
       "type": "int",
       "default": 7,
       "secret": false,
-      "line": 99,
+      "line": 116,
       "example": "7"
     },
     {
@@ -2515,7 +2555,7 @@
       "type": "int",
       "default": 20,
       "secret": false,
-      "line": 100,
+      "line": 117,
       "example": "20"
     },
     {
@@ -2525,7 +2565,7 @@
       "type": "int",
       "default": 3600,
       "secret": false,
-      "line": 101,
+      "line": 118,
       "example": "3600"
     },
     {
@@ -2535,7 +2575,7 @@
       "type": "int",
       "default": 60,
       "secret": false,
-      "line": 106,
+      "line": 123,
       "example": "60"
     },
     {
@@ -2545,7 +2585,7 @@
       "type": "int",
       "default": 3600,
       "secret": false,
-      "line": 107,
+      "line": 124,
       "example": "3600"
     },
     {
@@ -2555,7 +2595,7 @@
       "type": "int",
       "default": 120,
       "secret": false,
-      "line": 112,
+      "line": 129,
       "example": "120"
     },
     {
@@ -2565,7 +2605,7 @@
       "type": "int",
       "default": 3600,
       "secret": false,
-      "line": 117,
+      "line": 134,
       "example": "3600"
     },
     {
@@ -2575,7 +2615,7 @@
       "type": "int",
       "default": 259200,
       "secret": false,
-      "line": 122,
+      "line": 139,
       "example": "259200"
     },
     {
@@ -2585,7 +2625,7 @@
       "type": "int",
       "default": 0,
       "secret": false,
-      "line": 127,
+      "line": 144,
       "example": "0"
     },
     {
@@ -2595,7 +2635,7 @@
       "type": "int",
       "default": 100,
       "secret": false,
-      "line": 128,
+      "line": 145,
       "example": "100"
     },
     {
@@ -2605,7 +2645,7 @@
       "type": "int",
       "default": 10,
       "secret": false,
-      "line": 129,
+      "line": 146,
       "example": "10"
     },
     {
@@ -2615,7 +2655,7 @@
       "type": "int",
       "default": 5,
       "secret": false,
-      "line": 130,
+      "line": 147,
       "example": "5"
     },
     {
@@ -2625,7 +2665,7 @@
       "type": "int",
       "default": 3,
       "secret": false,
-      "line": 131,
+      "line": 148,
       "example": null
     },
     {
@@ -2635,7 +2675,7 @@
       "type": "int",
       "default": 120,
       "secret": false,
-      "line": 132,
+      "line": 149,
       "example": "120"
     },
     {
@@ -2645,7 +2685,7 @@
       "type": "int",
       "default": 5,
       "secret": false,
-      "line": 133,
+      "line": 150,
       "example": "5"
     },
     {
@@ -2655,7 +2695,7 @@
       "type": "int",
       "default": 200,
       "secret": false,
-      "line": 134,
+      "line": 151,
       "example": "200"
     },
     {
@@ -2665,7 +2705,7 @@
       "type": "int",
       "default": 30,
       "secret": false,
-      "line": 135,
+      "line": 152,
       "example": "30"
     },
     {
@@ -2675,7 +2715,7 @@
       "type": "int",
       "default": 180,
       "secret": false,
-      "line": 138,
+      "line": 155,
       "example": null
     },
     {
@@ -2685,7 +2725,7 @@
       "type": "int",
       "default": 200,
       "secret": false,
-      "line": 139,
+      "line": 156,
       "example": null
     },
     {
@@ -2695,7 +2735,7 @@
       "type": "int",
       "default": 300,
       "secret": false,
-      "line": 140,
+      "line": 157,
       "example": null
     },
     {
@@ -2705,7 +2745,7 @@
       "type": "int",
       "default": 7200,
       "secret": false,
-      "line": 141,
+      "line": 158,
       "example": null
     },
     {
@@ -2715,7 +2755,7 @@
       "type": "int",
       "default": 1000,
       "secret": false,
-      "line": 142,
+      "line": 159,
       "example": "1000"
     },
     {
@@ -2725,7 +2765,7 @@
       "type": "int",
       "default": 1,
       "secret": false,
-      "line": 143,
+      "line": 160,
       "example": "2"
     },
     {
@@ -2735,7 +2775,7 @@
       "type": "int",
       "default": 72,
       "secret": false,
-      "line": 144,
+      "line": 161,
       "example": "72"
     },
     {
@@ -2745,7 +2785,7 @@
       "type": "int",
       "default": 60,
       "secret": false,
-      "line": 145,
+      "line": 162,
       "example": "60"
     },
     {
@@ -2755,7 +2795,7 @@
       "type": "int",
       "default": 30,
       "secret": false,
-      "line": 146,
+      "line": 163,
       "example": "30"
     },
     {
@@ -2765,7 +2805,7 @@
       "type": "int",
       "default": 300,
       "secret": false,
-      "line": 147,
+      "line": 164,
       "example": "300"
     },
     {
@@ -2775,7 +2815,7 @@
       "type": "str",
       "default": "REFERRAL_FIRST_PURCHASE",
       "secret": false,
-      "line": 148,
+      "line": 165,
       "example": "REFERRAL_FIRST_PURCHASE"
     },
     {
@@ -2785,7 +2825,7 @@
       "type": "int",
       "default": 1,
       "secret": false,
-      "line": 154,
+      "line": 171,
       "example": "1"
     },
     {
@@ -2795,7 +2835,7 @@
       "type": "bool",
       "default": true,
       "secret": false,
-      "line": 155,
+      "line": 172,
       "example": "true"
     },
     {
@@ -2805,7 +2845,7 @@
       "type": "int",
       "default": 1000,
       "secret": false,
-      "line": 156,
+      "line": 173,
       "example": "1000"
     },
     {
@@ -2815,7 +2855,7 @@
       "type": "int",
       "default": 10000,
       "secret": false,
-      "line": 157,
+      "line": 174,
       "example": "10000"
     },
     {
@@ -2825,7 +2865,7 @@
       "type": "int",
       "default": 990,
       "secret": false,
-      "line": 158,
+      "line": 175,
       "example": "990"
     },
     {
@@ -2835,7 +2875,7 @@
       "type": "int",
       "default": 2592000,
       "secret": false,
-      "line": 159,
+      "line": 176,
       "example": "2592000"
     },
     {
@@ -2845,7 +2885,7 @@
       "type": "int",
       "default": 31536000,
       "secret": false,
-      "line": 164,
+      "line": 181,
       "example": "31536000"
     },
     {
@@ -2855,7 +2895,7 @@
       "type": "int",
       "default": 604800,
       "secret": false,
-      "line": 169,
+      "line": 186,
       "example": "604800"
     },
     {
@@ -2865,7 +2905,7 @@
       "type": "int",
       "default": 604800,
       "secret": false,
-      "line": 174,
+      "line": 191,
       "example": "604800"
     },
     {
@@ -2875,7 +2915,7 @@
       "type": "int",
       "default": 30,
       "secret": false,
-      "line": 179,
+      "line": 196,
       "example": "30"
     },
     {
@@ -2885,7 +2925,7 @@
       "type": "int",
       "default": 300,
       "secret": false,
-      "line": 180,
+      "line": 197,
       "example": "300"
     },
     {
@@ -2895,7 +2935,7 @@
       "type": "str",
       "default": "zh-CN",
       "secret": false,
-      "line": 181,
+      "line": 198,
       "example": "zh-CN"
     },
     {
@@ -2905,7 +2945,7 @@
       "type": "bool",
       "default": true,
       "secret": false,
-      "line": 187,
+      "line": 204,
       "example": "true"
     },
     {
@@ -2915,7 +2955,7 @@
       "type": "AnyHttpUrl | None",
       "default": null,
       "secret": false,
-      "line": 188,
+      "line": 205,
       "example": null
     },
     {
@@ -2925,7 +2965,7 @@
       "type": "AnyHttpUrl | None",
       "default": null,
       "secret": false,
-      "line": 189,
+      "line": 206,
       "example": null
     },
     {
@@ -2938,7 +2978,7 @@
       "type": "AnyHttpUrl | None",
       "default": null,
       "secret": false,
-      "line": 190,
+      "line": 207,
       "example": null
     },
     {
@@ -2948,7 +2988,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 194,
+      "line": 211,
       "example": null
     },
     {
@@ -2958,7 +2998,7 @@
       "type": "int",
       "default": 60,
       "secret": false,
-      "line": 195,
+      "line": 212,
       "example": null
     },
     {
@@ -2968,7 +3008,7 @@
       "type": "Path",
       "default": "Path('/tmp/yuanzhu-3vjia-maintenance.lock')",
       "secret": false,
-      "line": 196,
+      "line": 213,
       "example": null
     },
     {
@@ -2978,7 +3018,7 @@
       "type": "bool",
       "default": true,
       "secret": false,
-      "line": 197,
+      "line": 214,
       "example": "true"
     },
     {
@@ -2988,7 +3028,7 @@
       "type": "int",
       "default": 1800,
       "secret": false,
-      "line": 198,
+      "line": 215,
       "example": "1800"
     },
     {
@@ -2998,7 +3038,7 @@
       "type": "int",
       "default": 86400,
       "secret": false,
-      "line": 199,
+      "line": 216,
       "example": "86400"
     },
     {
@@ -3008,7 +3048,7 @@
       "type": "int",
       "default": 60,
       "secret": false,
-      "line": 204,
+      "line": 221,
       "example": "60"
     },
     {
@@ -3018,7 +3058,7 @@
       "type": "bool",
       "default": true,
       "secret": false,
-      "line": 205,
+      "line": 222,
       "example": "true"
     },
     {
@@ -3028,7 +3068,7 @@
       "type": "int",
       "default": 20,
       "secret": false,
-      "line": 206,
+      "line": 223,
       "example": "20"
     },
     {
@@ -3038,7 +3078,7 @@
       "type": "int",
       "default": 300,
       "secret": false,
-      "line": 207,
+      "line": 224,
       "example": "300"
     },
     {
@@ -3048,7 +3088,7 @@
       "type": "int",
       "default": 60,
       "secret": false,
-      "line": 208,
+      "line": 225,
       "example": "60"
     },
     {
@@ -3058,7 +3098,7 @@
       "type": "int",
       "default": 300,
       "secret": false,
-      "line": 209,
+      "line": 226,
       "example": "300"
     },
     {
@@ -3068,7 +3108,7 @@
       "type": "int",
       "default": 16384,
       "secret": false,
-      "line": 210,
+      "line": 227,
       "example": "16384"
     },
     {
@@ -3078,7 +3118,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 211,
+      "line": 228,
       "example": "true"
     },
     {
@@ -3088,7 +3128,7 @@
       "type": "SecretStr",
       "default": "<secret; see source>",
       "secret": true,
-      "line": 212,
+      "line": 229,
       "example": "<secret example redacted>"
     },
     {
@@ -3098,7 +3138,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 213,
+      "line": 230,
       "example": "false"
     },
     {
@@ -3108,7 +3148,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 214,
+      "line": 231,
       "example": "+8613812345678"
     },
     {
@@ -3118,7 +3158,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 215,
+      "line": 232,
       "example": "<secret example redacted>"
     },
     {
@@ -3128,7 +3168,7 @@
       "type": "str",
       "default": "Administrator",
       "secret": false,
-      "line": 216,
+      "line": 233,
       "example": "Administrator"
     },
     {
@@ -3138,7 +3178,7 @@
       "type": "SecretStr",
       "default": "<secret; see source>",
       "secret": true,
-      "line": 217,
+      "line": 234,
       "example": "<secret example redacted>"
     },
     {
@@ -3148,7 +3188,7 @@
       "type": "str",
       "default": "redis://localhost:6379/0",
       "secret": false,
-      "line": 219,
+      "line": 236,
       "example": "redis://redis:6379/0"
     },
     {
@@ -3158,7 +3198,7 @@
       "type": "int",
       "default": 86400,
       "secret": false,
-      "line": 220,
+      "line": 237,
       "example": "86400"
     },
     {
@@ -3168,7 +3208,7 @@
       "type": "int",
       "default": 270,
       "secret": false,
-      "line": 221,
+      "line": 238,
       "example": "270"
     },
     {
@@ -3178,7 +3218,7 @@
       "type": "int",
       "default": 20971520,
       "secret": false,
-      "line": 222,
+      "line": 239,
       "example": "20971520"
     },
     {
@@ -3188,7 +3228,7 @@
       "type": "int",
       "default": 23068672,
       "secret": false,
-      "line": 223,
+      "line": 240,
       "example": "23068672"
     },
     {
@@ -3198,7 +3238,7 @@
       "type": "int",
       "default": 40000000,
       "secret": false,
-      "line": 224,
+      "line": 241,
       "example": "40000000"
     },
     {
@@ -3208,7 +3248,7 @@
       "type": "Literal['mock_async', 'seedream', 'doubao_text', 'gpt_image']",
       "default": "mock_async",
       "secret": false,
-      "line": 225,
+      "line": 242,
       "example": "mock_async"
     },
     {
@@ -3218,7 +3258,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 226,
+      "line": 243,
       "example": ""
     },
     {
@@ -3228,7 +3268,7 @@
       "type": "str",
       "default": "1.5K",
       "secret": false,
-      "line": 231,
+      "line": 248,
       "example": "1.5K"
     },
     {
@@ -3238,7 +3278,7 @@
       "type": "Literal['jpeg', 'png']",
       "default": "jpeg",
       "secret": false,
-      "line": 237,
+      "line": 254,
       "example": "jpeg"
     },
     {
@@ -3248,7 +3288,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 238,
+      "line": 255,
       "example": "false"
     },
     {
@@ -3258,7 +3298,7 @@
       "type": "AnyHttpUrl",
       "default": "https://image-provider.example.com",
       "secret": false,
-      "line": 239,
+      "line": 256,
       "example": "http://mock-image-provider:8082"
     },
     {
@@ -3268,7 +3308,7 @@
       "type": "str",
       "default": "/v1/renders",
       "secret": false,
-      "line": 240,
+      "line": 257,
       "example": "/v1/renders"
     },
     {
@@ -3278,7 +3318,7 @@
       "type": "str",
       "default": "/v1/renders/{job_id}",
       "secret": false,
-      "line": 241,
+      "line": 258,
       "example": "/v1/renders/{job_id}"
     },
     {
@@ -3288,7 +3328,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 242,
+      "line": 259,
       "example": "<secret example redacted>"
     },
     {
@@ -3298,7 +3338,7 @@
       "type": "str",
       "default": "Authorization",
       "secret": false,
-      "line": 243,
+      "line": 260,
       "example": null
     },
     {
@@ -3308,7 +3348,7 @@
       "type": "str",
       "default": "Bearer",
       "secret": false,
-      "line": 244,
+      "line": 261,
       "example": null
     },
     {
@@ -3318,7 +3358,7 @@
       "type": "list[str]",
       "default": "<required or default factory; see source>",
       "secret": false,
-      "line": 245,
+      "line": 262,
       "example": "[\"object-storage.example.com\"]"
     },
     {
@@ -3328,7 +3368,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 246,
+      "line": 263,
       "example": "true"
     },
     {
@@ -3338,7 +3378,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 247,
+      "line": 264,
       "example": null
     },
     {
@@ -3348,7 +3388,7 @@
       "type": "float",
       "default": 10,
       "secret": false,
-      "line": 248,
+      "line": 265,
       "example": "10"
     },
     {
@@ -3358,7 +3398,7 @@
       "type": "float",
       "default": 900,
       "secret": false,
-      "line": 249,
+      "line": 266,
       "example": "900"
     },
     {
@@ -3368,7 +3408,7 @@
       "type": "int",
       "default": 4,
       "secret": false,
-      "line": 250,
+      "line": 267,
       "example": "4"
     },
     {
@@ -3378,7 +3418,7 @@
       "type": "int",
       "default": 52428800,
       "secret": false,
-      "line": 251,
+      "line": 268,
       "example": null
     },
     {
@@ -3388,7 +3428,7 @@
       "type": "int",
       "default": 259200,
       "secret": false,
-      "line": 252,
+      "line": 269,
       "example": "259200"
     },
     {
@@ -3398,7 +3438,7 @@
       "type": "int",
       "default": 100,
       "secret": false,
-      "line": 257,
+      "line": 274,
       "example": "100"
     },
     {
@@ -3408,7 +3448,7 @@
       "type": "int",
       "default": 20,
       "secret": false,
-      "line": 258,
+      "line": 275,
       "example": "20"
     },
     {
@@ -3418,7 +3458,7 @@
       "type": "int",
       "default": 10,
       "secret": false,
-      "line": 259,
+      "line": 276,
       "example": "10"
     },
     {
@@ -3428,7 +3468,7 @@
       "type": "float",
       "default": 30,
       "secret": false,
-      "line": 260,
+      "line": 277,
       "example": "30"
     },
     {
@@ -3438,7 +3478,7 @@
       "type": "str",
       "default": "mockimageprovider",
       "secret": false,
-      "line": 261,
+      "line": 278,
       "example": "replace-with-private-cloud-bucket"
     },
     {
@@ -3448,7 +3488,7 @@
       "type": "str",
       "default": "rendered_floorplan.jpeg",
       "secret": false,
-      "line": 262,
+      "line": 279,
       "example": "mock-provider/rendered_floorplan.jpeg"
     },
     {
@@ -3458,7 +3498,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 263,
+      "line": 280,
       "example": null
     },
     {
@@ -3468,7 +3508,7 @@
       "type": "Path",
       "default": "Path('/service/app/assets/rendered_floorplan.jpeg')",
       "secret": false,
-      "line": 264,
+      "line": 281,
       "example": null
     },
     {
@@ -3478,7 +3518,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 265,
+      "line": 282,
       "example": "false"
     },
     {
@@ -3488,7 +3528,7 @@
       "type": "Literal['disabled', 'mock', 'live']",
       "default": "mock",
       "secret": false,
-      "line": 268,
+      "line": 285,
       "example": "mock"
     },
     {
@@ -3498,7 +3538,7 @@
       "type": "int",
       "default": 1800,
       "secret": false,
-      "line": 269,
+      "line": 286,
       "example": "1800"
     },
     {
@@ -3508,7 +3548,7 @@
       "type": "int",
       "default": 10,
       "secret": false,
-      "line": 270,
+      "line": 287,
       "example": "10"
     },
     {
@@ -3518,7 +3558,7 @@
       "type": "int",
       "default": 3,
       "secret": false,
-      "line": 271,
+      "line": 288,
       "example": "3"
     },
     {
@@ -3528,7 +3568,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 272,
+      "line": 289,
       "example": "true"
     },
     {
@@ -3538,7 +3578,7 @@
       "type": "AnyHttpUrl",
       "default": "http://mock-payment-provider:8081/mock/wechat-pay",
       "secret": false,
-      "line": 273,
+      "line": 290,
       "example": "http://mock-payment-provider:8081/mock/wechat-pay"
     },
     {
@@ -3548,7 +3588,7 @@
       "type": "float",
       "default": 30,
       "secret": false,
-      "line": 274,
+      "line": 291,
       "example": null
     },
     {
@@ -3558,7 +3598,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 275,
+      "line": 292,
       "example": "true"
     },
     {
@@ -3568,7 +3608,7 @@
       "type": "AnyHttpUrl",
       "default": "https://api.weixin.qq.com/sns/jscode2session",
       "secret": false,
-      "line": 276,
+      "line": 293,
       "example": "http://mock-wechat-identity-provider:8083/sns/jscode2session"
     },
     {
@@ -3578,7 +3618,7 @@
       "type": "AnyHttpUrl",
       "default": "https://api.weixin.qq.com/cgi-bin/stable_token",
       "secret": false,
-      "line": 277,
+      "line": 294,
       "example": "http://mock-wechat-identity-provider:8083/cgi-bin/stable_token"
     },
     {
@@ -3588,7 +3628,7 @@
       "type": "AnyHttpUrl",
       "default": "https://api.weixin.qq.com/wxa/business/getuserphonenumber",
       "secret": false,
-      "line": 278,
+      "line": 295,
       "example": "http://mock-wechat-identity-provider:8083/wxa/business/getuserphonenumber"
     },
     {
@@ -3598,7 +3638,7 @@
       "type": "float",
       "default": 30,
       "secret": false,
-      "line": 281,
+      "line": 298,
       "example": "30"
     },
     {
@@ -3608,7 +3648,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 282,
+      "line": 299,
       "example": "wxmocknativeapp0001"
     },
     {
@@ -3618,7 +3658,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 283,
+      "line": 300,
       "example": "<secret example redacted>"
     },
     {
@@ -3628,7 +3668,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 284,
+      "line": 301,
       "example": ""
     },
     {
@@ -3638,7 +3678,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 285,
+      "line": 302,
       "example": "<secret example redacted>"
     },
     {
@@ -3648,7 +3688,7 @@
       "type": "AnyHttpUrl",
       "default": "https://developer.toutiao.com/api/apps/v2/jscode2session",
       "secret": false,
-      "line": 286,
+      "line": 303,
       "example": "https://developer.toutiao.com/api/apps/v2/jscode2session"
     },
     {
@@ -3658,7 +3698,7 @@
       "type": "AnyHttpUrl",
       "default": "https://open.douyin.com/oauth/client_token/",
       "secret": false,
-      "line": 289,
+      "line": 306,
       "example": "https://open.douyin.com/oauth/client_token/"
     },
     {
@@ -3668,7 +3708,7 @@
       "type": "AnyHttpUrl",
       "default": "https://open.douyin.com/api/apps/v1/get_phonenumber_info/",
       "secret": false,
-      "line": 290,
+      "line": 307,
       "example": "https://open.douyin.com/api/apps/v1/get_phonenumber_info/"
     },
     {
@@ -3678,7 +3718,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 293,
+      "line": 310,
       "example": "<secret example redacted>"
     },
     {
@@ -3688,7 +3728,7 @@
       "type": "Path | None",
       "default": null,
       "secret": true,
-      "line": 294,
+      "line": 311,
       "example": "<secret example redacted>"
     },
     {
@@ -3698,7 +3738,7 @@
       "type": "Literal['mock', 'live']",
       "default": "mock",
       "secret": false,
-      "line": 295,
+      "line": 312,
       "example": "mock"
     },
     {
@@ -3708,7 +3748,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 296,
+      "line": 313,
       "example": ""
     },
     {
@@ -3718,7 +3758,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 297,
+      "line": 314,
       "example": ""
     },
     {
@@ -3728,7 +3768,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 298,
+      "line": 315,
       "example": "<secret example redacted>"
     },
     {
@@ -3738,7 +3778,7 @@
       "type": "Path | None",
       "default": null,
       "secret": false,
-      "line": 299,
+      "line": 316,
       "example": ""
     },
     {
@@ -3748,7 +3788,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 300,
+      "line": 317,
       "example": ""
     },
     {
@@ -3758,7 +3798,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 301,
+      "line": 318,
       "example": ""
     },
     {
@@ -3768,7 +3808,7 @@
       "type": "bool",
       "default": false,
       "secret": false,
-      "line": 302,
+      "line": 319,
       "example": "false"
     },
     {
@@ -3778,7 +3818,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 303,
+      "line": 320,
       "example": ""
     },
     {
@@ -3788,7 +3828,7 @@
       "type": "float",
       "default": 30,
       "secret": false,
-      "line": 304,
+      "line": 321,
       "example": "30"
     },
     {
@@ -3798,7 +3838,7 @@
       "type": "float",
       "default": 30,
       "secret": false,
-      "line": 330,
+      "line": 347,
       "example": "30"
     },
     {
@@ -3808,7 +3848,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 339,
+      "line": 356,
       "example": "1900000109"
     },
     {
@@ -3818,7 +3858,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 340,
+      "line": 357,
       "example": "<secret example redacted>"
     },
     {
@@ -3828,7 +3868,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 341,
+      "line": 358,
       "example": "MOCK_MERCHANT_CERT_SERIAL"
     },
     {
@@ -3838,7 +3878,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 342,
+      "line": 359,
       "example": "<secret example redacted>"
     },
     {
@@ -3848,7 +3888,7 @@
       "type": "Path | None",
       "default": null,
       "secret": true,
-      "line": 343,
+      "line": 360,
       "example": "<secret example redacted>"
     },
     {
@@ -3858,7 +3898,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 344,
+      "line": 361,
       "example": "PUB_KEY_ID_MOCK_001"
     },
     {
@@ -3868,7 +3908,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 345,
+      "line": 362,
       "example": "<secret example redacted>"
     },
     {
@@ -3878,7 +3918,7 @@
       "type": "Path | None",
       "default": null,
       "secret": false,
-      "line": 346,
+      "line": 363,
       "example": "tests/resources/keys/mock_wechat_public_key.pem"
     },
     {
@@ -3888,7 +3928,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 347,
+      "line": 364,
       "example": ""
     },
     {
@@ -3898,7 +3938,7 @@
       "type": "Literal['local', 's3']",
       "default": "local",
       "secret": false,
-      "line": 351,
+      "line": 368,
       "example": "s3"
     },
     {
@@ -3908,7 +3948,7 @@
       "type": "Path",
       "default": "Path('/tmp/floorplan-designer')",
       "secret": false,
-      "line": 352,
+      "line": 369,
       "example": "/data"
     },
     {
@@ -3918,7 +3958,7 @@
       "type": "str",
       "default": "backend",
       "secret": false,
-      "line": 356,
+      "line": 373,
       "example": "replace-with-private-cloud-bucket"
     },
     {
@@ -3928,7 +3968,7 @@
       "type": "str",
       "default": "us-east-1",
       "secret": false,
-      "line": 357,
+      "line": 374,
       "example": "cn-chengdu"
     },
     {
@@ -3941,7 +3981,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 358,
+      "line": 375,
       "example": "https://s3.oss-cn-chengdu-internal.aliyuncs.com"
     },
     {
@@ -3951,7 +3991,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 362,
+      "line": 379,
       "example": "https://s3.oss-cn-chengdu.aliyuncs.com"
     },
     {
@@ -3964,7 +4004,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 363,
+      "line": 380,
       "example": "<secret example redacted>"
     },
     {
@@ -3977,7 +4017,7 @@
       "type": "SecretStr | None",
       "default": null,
       "secret": true,
-      "line": 367,
+      "line": 384,
       "example": "<secret example redacted>"
     },
     {
@@ -3987,7 +4027,7 @@
       "type": "Literal['s3', 's3v4']",
       "default": "s3v4",
       "secret": false,
-      "line": 371,
+      "line": 388,
       "example": "s3"
     },
     {
@@ -3997,7 +4037,7 @@
       "type": "int",
       "default": 3600,
       "secret": false,
-      "line": 372,
+      "line": 389,
       "example": "3600"
     },
     {
@@ -4007,7 +4047,7 @@
       "type": "int",
       "default": 900,
       "secret": false,
-      "line": 373,
+      "line": 390,
       "example": "900"
     },
     {
@@ -4017,7 +4057,7 @@
       "type": "str | None",
       "default": null,
       "secret": false,
-      "line": 374,
+      "line": 391,
       "example": "AES256"
     },
     {
@@ -4027,7 +4067,7 @@
       "type": "bool",
       "default": true,
       "secret": false,
-      "line": 375,
+      "line": 392,
       "example": "false"
     },
     {
@@ -4037,7 +4077,7 @@
       "type": "int",
       "default": 8388608,
       "secret": false,
-      "line": 376,
+      "line": 393,
       "example": "8388608"
     },
     {
@@ -4047,7 +4087,7 @@
       "type": "int",
       "default": 8388608,
       "secret": false,
-      "line": 381,
+      "line": 398,
       "example": "8388608"
     }
   ],
@@ -6287,8 +6327,13 @@
       ".github/spec-driven-delivery/archive/enterprise-daily-reports-905.md",
       ".github/spec-driven-delivery/archive/enterprise-project-assignment-843.md",
       ".github/spec-driven-delivery/archive/enterprise-sales-metrics-876-pr2.md",
+      ".github/spec-driven-delivery/archive/issue-1006-async-render-save.md",
+      ".github/spec-driven-delivery/archive/issue-1061-workflow-submit-latency.md",
+      ".github/spec-driven-delivery/archive/issue-1065-standard-increase.md",
+      ".github/spec-driven-delivery/archive/issue-583-video-spool-cleanup.md",
       ".github/spec-driven-delivery/archive/issue-825-isolated-integration-regression.md",
       ".github/spec-driven-delivery/archive/issue-871-regression-performance-reports.md",
+      ".github/spec-driven-delivery/archive/issue-929-unified-runtime-tracing.md",
       ".github/spec-driven-delivery/archive/issue-979-three-vjia-image-drafts.md",
       ".github/spec-driven-delivery/archive/local-recovery-569.md",
       ".github/spec-driven-delivery/archive/owner-member-inputs-774.md",
@@ -6343,11 +6388,14 @@
       "app/admin/enterprise_overview.py",
       "app/admin/enterprise_sales_metrics.py",
       "app/admin/marketing.py",
+      "app/admin/native_performance.py",
       "app/admin/overview.py",
       "app/admin/performance.py",
+      "app/admin/performance_charts.py",
       "app/admin/prompts.py",
       "app/admin/providers.py",
       "app/admin/three_vjia_sdk.py",
+      "app/admin/trace_capture.py",
       "app/admin/users.py",
       "app/admin/video_billing.py",
       "app/admin/workflow_diagnostics.py",
@@ -6408,6 +6456,7 @@
       "app/conversion/pptx_worker.py",
       "app/conversion/video_jinqiu_adapter.py",
       "app/conversion/video_protocol.py",
+      "app/conversion/video_spool.py",
       "app/conversion/video_subprocess.py",
       "app/core/__init__.py",
       "app/core/config.py",
@@ -6418,22 +6467,43 @@
       "app/core/container_logging.py",
       "app/core/database.py",
       "app/core/design_request_models.py",
+      "app/core/diagnostic_archive.py",
       "app/core/execution_performance.py",
       "app/core/health_api.py",
       "app/core/http_errors.py",
       "app/core/http_safety.py",
       "app/core/models.py",
+      "app/core/native_metric_windows.py",
+      "app/core/native_metrics.py",
+      "app/core/native_metrics_reader.py",
+      "app/core/native_performance_reports.py",
+      "app/core/native_stage_distribution.py",
       "app/core/performance.py",
+      "app/core/performance_anomalies.py",
+      "app/core/performance_archive.py",
+      "app/core/performance_archive_collectors.py",
+      "app/core/performance_archive_retention.py",
       "app/core/performance_history.py",
+      "app/core/performance_pressure.py",
       "app/core/performance_reports.py",
+      "app/core/performance_retention.py",
       "app/core/public_urls.py",
       "app/core/queue_names.py",
       "app/core/rate_limit.py",
       "app/core/redis_pool.py",
       "app/core/request_models.py",
+      "app/core/request_stage_timeline.py",
       "app/core/request_stages.py",
+      "app/core/runtime_tracing.py",
       "app/core/terminal_performance.py",
+      "app/core/trace_capture_archive.py",
+      "app/core/trace_capture_context.py",
+      "app/core/trace_capture_control.py",
+      "app/core/trace_capture_export.py",
+      "app/core/trace_capture_policy.py",
+      "app/core/trace_capture_runtime.py",
       "app/core/workflow_diagnostics.py",
+      "app/core/workflow_trace_carrier.py",
       "app/discovery/__init__.py",
       "app/discovery/api.py",
       "app/floor_plans/__init__.py",
@@ -6524,26 +6594,37 @@
       "app/static/3vjia/h5/style.css",
       "app/static/3vjia/h5/vendor-loader.js",
       "app/static/3vjia/h5/viewer-bootstrap.js",
+      "app/static/admin-billing-payments.css",
+      "app/static/admin-billing-payments.js",
+      "app/static/admin-billing.css",
+      "app/static/admin-billing.js",
+      "app/static/admin-concept-bindings.css",
       "app/static/admin-douyin-trade.js",
       "app/static/admin-language.js",
+      "app/static/admin-three-vjia.css",
+      "app/static/admin-three-vjia.js",
       "app/static/admin.css",
       "app/static/admin.js",
       "app/static/voice-upload-validation.js",
       "app/static/voice-upload.css",
       "app/static/voice-upload.html",
       "app/static/voice-upload.js",
+      "app/templates/admin/_billing_form_contracts.html",
+      "app/templates/admin/_billing_payments.html",
       "app/templates/admin/_i18n.html",
       "app/templates/admin/_language_picker.html",
       "app/templates/admin/_overview_alerts.html",
       "app/templates/admin/_pagination.html",
+      "app/templates/admin/_performance_capture.html",
       "app/templates/admin/_performance_metrics.html",
-      "app/templates/admin/_performance_phase.html",
+      "app/templates/admin/_performance_stages.html",
       "app/templates/admin/_search.html",
       "app/templates/admin/_video_billing.html",
       "app/templates/admin/assets.html",
       "app/templates/admin/base.html",
       "app/templates/admin/billing.html",
       "app/templates/admin/campaigns.html",
+      "app/templates/admin/concept_base.html",
       "app/templates/admin/dashboard.html",
       "app/templates/admin/design_job_detail.html",
       "app/templates/admin/design_jobs.html",
@@ -6692,6 +6773,9 @@
       "deploy/kubernetes/migration-job.yaml",
       "deploy/kubernetes/secret.example.yaml",
       "deploy/kubernetes/workloads.yaml",
+      "deploy/observability/collector.yml",
+      "deploy/observability/metric-windows.rules.yml",
+      "deploy/observability/prometheus.yml",
       "deploy/sae/Dockerfile.deploy",
       "deploy/sae/FEATURE_DESIGN_REPORT_13_CONFIGURABLE_PROMPT.md",
       "deploy/sae/FEATURE_DESIGN_REPORT_17_CONFIGURABLE_PROMPT.md",
@@ -6710,6 +6794,7 @@
       "deploy/sae/SUBSCRIPTION_TIER_COMPATIBILITY_V1",
       "deploy/sae/build-image.sh",
       "deploy/sae/cdn_config.py",
+      "deploy/sae/cleanup-migration-runner.sh",
       "deploy/sae/configure-cdn.sh",
       "deploy/sae/configure-env.sh",
       "deploy/sae/configure-migration-db.sh",
@@ -6742,6 +6827,7 @@
       "deploy/sae/oss_config.py",
       "deploy/sae/registry_artifact.py",
       "deploy/sae/run-deploy-container.sh",
+      "deploy/sae/sae_delete_application.py",
       "deploy/sae/tests/maintenance_mode_smoke.sh",
       "deploy/sae/tests/protected_release_outage_smoke.sh",
       "deploy/sae/tests/provider_schema_compatibility_smoke.sh",
@@ -6814,6 +6900,7 @@
       "development_history/workflow-simplification-delivery-record.md",
       "development_history/workflow-submission-integration-delivery-record.md",
       "development_history/workflow-unification-257-delivery-record.md",
+      "docker-compose.observability.yml",
       "docker-compose.yml",
       "docs/experience.md",
       "documents/ASSET_STORAGE_OPERATIONS.md",
@@ -6882,6 +6969,7 @@
       "migrations/versions/a8c2e6f4b930_model_input_output_modalities.py",
       "migrations/versions/a8d4e6f1c230_add_seedream_provider_config.py",
       "migrations/versions/a8f1c6d4e203_add_app_finance_refunds_and_costs.py",
+      "migrations/versions/a8f3c1d9e620_merge_native_tracing_and_video_rate_.py",
       "migrations/versions/a9c3e1f7d520_type_token_ledger_events.py",
       "migrations/versions/a9c4e7f2b610_snapshot_payment_expiry_deadlines.py",
       "migrations/versions/a9f3c6e1d520_add_report_configuration.py",
@@ -6924,6 +7012,7 @@
       "migrations/versions/c6a9e2f4d810_reconcile_provider_legacy_snapshot.py",
       "migrations/versions/c6f4a2d9e810_index_design_job_performance_timestamps.py",
       "migrations/versions/c7a4e9d2f610_allow_pptx_upload_attachment_role.py",
+      "migrations/versions/c7a905e1d820_add_performance_archive.py",
       "migrations/versions/c7e54d9a21bf_retire_three_vjia_provider.py",
       "migrations/versions/c7e5a1d9b240_replace_report_template_version_with_scope.py",
       "migrations/versions/c8d1e6a4f250_derive_payment_expiry_from_created_at.py",
@@ -6956,6 +7045,7 @@
       "migrations/versions/d6e8b1a4c930_model_owned_provider_timeout.py",
       "migrations/versions/d7a4e9c1b620_soft_remove_billing_catalog_entries.py",
       "migrations/versions/d7e1f4a9c305_drop_video_rate_resolution_default.py",
+      "migrations/versions/d82f061ab930_add_workflow_archive.py",
       "migrations/versions/d8c4a1f2e930_snapshot_report_image_descriptions.py",
       "migrations/versions/d8e3a6b9f021_prepare_three_vjia_sdk_configuration.py",
       "migrations/versions/d9a3f6b1e482_chain_report_presentation.py",
@@ -6982,10 +7072,13 @@
       "migrations/versions/e7c4a1d9b230_add_asset_catalogs.py",
       "migrations/versions/e8a1c4f7d920_add_feature_foundation.py",
       "migrations/versions/e8b5c1a4d730_add_server_job_phase_timestamps.py",
+      "migrations/versions/e9061b2c740a_add_archive_read_indexes.py",
       "migrations/versions/e9b4c2a7d610_scope_report_config_to_enterprise.py",
       "migrations/versions/e9f4b7c0a132_sdk_remote_submission_execution.py",
       "migrations/versions/ed63b4eb60a6_merge_video_and_douyin_report_heads.py",
+      "migrations/versions/f018a3c5d720_add_performance_retention.py",
       "migrations/versions/f0c1d2e3a4b5_add_workflow_foundation.py",
+      "migrations/versions/f129c4d6e830_retire_legacy_performance_metrics.py",
       "migrations/versions/f1a52b7c903d_group_delete_recovery.py",
       "migrations/versions/f1a7d3b9c052_member_monthly_token_limits.py",
       "migrations/versions/f1a8c3d5e720_stage_image_workflow_foundation.py",
@@ -7051,6 +7144,7 @@
       "scripts/three_vjia_selector.py",
       "scripts/upgrade_gate_inputs.py",
       "scripts/upgrade_sdk_fingerprint.py",
+      "scripts/upgrade_snapshot.py",
       "smoke_tests/conftest.py",
       "smoke_tests/local_https_proxy.py",
       "smoke_tests/report_presentation_assertions.py",
@@ -7085,8 +7179,11 @@
       "tests/admin_form_helpers.py",
       "tests/admin_workflow_story.py",
       "tests/browser/Dockerfile",
+      "tests/browser/test_admin_billing_layout_browser.py",
       "tests/browser/test_admin_job_cards_browser.py",
+      "tests/browser/test_admin_payments_layout_browser.py",
       "tests/browser/test_admin_performance_browser.py",
+      "tests/browser/test_admin_sdk_layout_browser.py",
       "tests/browser/test_admin_workflow_diagnostics_browser.py",
       "tests/browser/test_douyin_trade_configuration_browser.py",
       "tests/browser/test_floor_plan_first_save_browser.py",
@@ -7119,12 +7216,15 @@
       "tests/e2e/__init__.py",
       "tests/e2e/align_local_admin.py",
       "tests/e2e/api_logging.py",
+      "tests/e2e/controlled_detection.py",
       "tests/e2e/daily_report_scenarios.py",
       "tests/e2e/e2e_admin_test.py",
       "tests/e2e/e2e_fixtures.py",
       "tests/e2e/e2e_simulation.py",
       "tests/e2e/e2e_users_test.py",
       "tests/e2e/fixtures/mock_3vjia_contract.json",
+      "tests/e2e/native_diagnostics.py",
+      "tests/e2e/native_telemetry.py",
       "tests/e2e/paired_runtime.py",
       "tests/e2e/paired_validation.py",
       "tests/e2e/prepare_copywriting.py",
@@ -7135,10 +7235,12 @@
       "tests/e2e/test_prompt_preset_integration.py",
       "tests/e2e/three_vjia.compose.yml",
       "tests/e2e/three_vjia_scenarios.py",
+      "tests/e2e/trace_comparison.py",
       "tests/e2e/video_provider/jinqiu_e2e/__init__.py",
       "tests/e2e/video_provider/jinqiu_e2e/config.py",
       "tests/e2e/video_provider/jinqiu_e2e/runner.py",
       "tests/e2e/video_worker.py",
+      "tests/e2e/workflow_submit_report.py",
       "tests/e2e/workflow_timing.py",
       "tests/finance_helpers.py",
       "tests/fixtures/video_duration_golden.json",
@@ -7150,6 +7252,9 @@
       "tests/migration_logging_helpers.py",
       "tests/minio/Dockerfile",
       "tests/minio/README.md",
+      "tests/native_metrics_fixtures.py",
+      "tests/native_performance_ui_fixtures.py",
+      "tests/native_trace_fixtures.py",
       "tests/performance/regression/2026-11-04-b7e8b019-macos-full.json",
       "tests/performance/regression/2026-11-04-b7e8b019-macos-full.md",
       "tests/performance/regression/2026-11-05-0492272f-four-pipeline-analysis.md",
@@ -7186,6 +7291,8 @@
       "tests/performance/regression/20261104T153105631651Z-d56add90-889eda77.md",
       "tests/performance/regression/20261105T033026003618Z-0492272f-eefce4a4.json",
       "tests/performance/regression/20261105T033026003618Z-0492272f-eefce4a4.md",
+      "tests/performance/regression/20261204T085110552595Z-cd566d29-3578e57c.json",
+      "tests/performance/regression/20261204T085110552595Z-cd566d29-3578e57c.md",
       "tests/performance/regression/README.md",
       "tests/postgres_revision_baselines.py",
       "tests/pptx_response_helpers.py",
@@ -7193,6 +7300,8 @@
       "tests/regression_timings.json",
       "tests/report_feature_state.py",
       "tests/report_logo_helpers.py",
+      "tests/resources/admin/performance-approved.html",
+      "tests/resources/admin/performance-independent-stages-approved.html",
       "tests/resources/design_report_pptx/live_v5/README.md",
       "tests/resources/design_report_pptx/live_v5/assets/colored_floor_plan.png",
       "tests/resources/design_report_pptx/live_v5/assets/floor_plan_std.png",
@@ -7205,6 +7314,11 @@
       "tests/resources/keys/mock_wechat_private_key.pem",
       "tests/resources/keys/mock_wechat_public_key.pem",
       "tests/resources/masked_image.jpeg",
+      "tests/resources/native-metrics/boundary.test.yml",
+      "tests/resources/native-metrics/clock.rules.yml",
+      "tests/resources/native-metrics/rolling-source.test.yml",
+      "tests/resources/native-metrics/source.test.yml",
+      "tests/resources/native-metrics/windows.test.yml",
       "tests/resources/pptx/append-source.pptx",
       "tests/resources/privacy.txt",
       "tests/resources/reference_image.jpeg",
@@ -7221,6 +7335,7 @@
       "tests/test_admin_job_cards.py",
       "tests/test_admin_localization.py",
       "tests/test_admin_operation_settings.py",
+      "tests/test_admin_session_source_logging.py",
       "tests/test_admin_sessions.py",
       "tests/test_admin_subscription_plan_tiers.py",
       "tests/test_admin_summary_preview.py",
@@ -7251,12 +7366,14 @@
       "tests/test_billing_coverage.py",
       "tests/test_browser_configuration.py",
       "tests/test_campaign_configuration.py",
+      "tests/test_committed_performance.py",
       "tests/test_completed_input_repair.py",
       "tests/test_completed_input_repair_publication.py",
       "tests/test_config_export.py",
       "tests/test_config_snapshot.py",
       "tests/test_config_sync.py",
       "tests/test_container_logging.py",
+      "tests/test_controlled_trace_detection.py",
       "tests/test_copied_input_admission.py",
       "tests/test_copywriting_admission.py",
       "tests/test_copywriting_api.py",
@@ -7298,6 +7415,8 @@
       "tests/test_design_report_prompt_migration.py",
       "tests/test_design_report_sources.py",
       "tests/test_design_report_workflow_smoke.py",
+      "tests/test_diagnostic_archive.py",
+      "tests/test_diagnostic_archive_postgres.py",
       "tests/test_doubao_multimodal_adapter_migration.py",
       "tests/test_doubao_multimodal_chat.py",
       "tests/test_douyin_auth.py",
@@ -7456,6 +7575,16 @@
       "tests/test_mock_wechat_identity_provider.py",
       "tests/test_model_modalities_migration.py",
       "tests/test_multimodal_provider.py",
+      "tests/test_native_core_metrics.py",
+      "tests/test_native_e2e_diagnostics.py",
+      "tests/test_native_metrics_configuration.py",
+      "tests/test_native_metrics_reader.py",
+      "tests/test_native_performance_admin.py",
+      "tests/test_native_performance_reports.py",
+      "tests/test_native_span_lifecycle.py",
+      "tests/test_native_stage_distribution.py",
+      "tests/test_native_telemetry_witness.py",
+      "tests/test_native_workflow_slice.py",
       "tests/test_overview.py",
       "tests/test_owned_append_inputs_migration.py",
       "tests/test_owned_input_terminal_admission.py",
@@ -7465,10 +7594,16 @@
       "tests/test_owner_workflow_detail.py",
       "tests/test_performance.py",
       "tests/test_performance_admin_ui.py",
+      "tests/test_performance_archive.py",
+      "tests/test_performance_archive_collectors.py",
+      "tests/test_performance_archive_postgres.py",
       "tests/test_performance_history.py",
       "tests/test_performance_history_redis.py",
       "tests/test_performance_http_observation.py",
       "tests/test_performance_reports.py",
+      "tests/test_performance_retention.py",
+      "tests/test_performance_retention_postgres.py",
+      "tests/test_performance_retirement_postgres.py",
       "tests/test_postgres_test_launcher.py",
       "tests/test_pptx_append.py",
       "tests/test_pptx_append_protocol.py",
@@ -7616,6 +7751,9 @@
       "tests/test_report_workspace_logo.py",
       "tests/test_request_stages.py",
       "tests/test_rest_api_documentation.py",
+      "tests/test_runtime_trace_comparison.py",
+      "tests/test_runtime_trace_migration_graph.py",
+      "tests/test_runtime_tracing.py",
       "tests/test_sae_activity_recovery.py",
       "tests/test_sae_cdn_config.py",
       "tests/test_sae_cleanup_runner.py",
@@ -7625,6 +7763,7 @@
       "tests/test_sae_project_ownership_count.py",
       "tests/test_sae_sales_stage_release.py",
       "tests/test_sae_sales_stage_release_postgresql.py",
+      "tests/test_sae_sdk_delete.py",
       "tests/test_schema_retirement_models.py",
       "tests/test_seedream_provider.py",
       "tests/test_settings_validation_coverage.py",
@@ -7632,6 +7771,7 @@
       "tests/test_smoke_prompt_management.py",
       "tests/test_stack_ports.py",
       "tests/test_standard_report_grant_migration.py",
+      "tests/test_standard_trace_sampling.py",
       "tests/test_storage.py",
       "tests/test_storage_request_correlation.py",
       "tests/test_storage_source_logging.py",
@@ -7693,9 +7833,13 @@
       "tests/test_three_vjia_sdk_workflow_configuration.py",
       "tests/test_three_vjia_sdk_workflow_configuration_postgres.py",
       "tests/test_thumbnail_report_candidates.py",
+      "tests/test_trace_capture.py",
+      "tests/test_trace_capture_archive.py",
+      "tests/test_trace_subtree_policy.py",
       "tests/test_upgrade_gate_inputs.py",
       "tests/test_upgrade_resume_integration.py",
       "tests/test_upgrade_sdk_fingerprint.py",
+      "tests/test_upgrade_snapshot.py",
       "tests/test_upgrade_stack_reuse.py",
       "tests/test_video_billing_admission.py",
       "tests/test_video_billing_admission_postgres.py",
@@ -7718,6 +7862,7 @@
       "tests/test_video_reference_bounds.py",
       "tests/test_video_reference_role_gate.py",
       "tests/test_video_same_style_contract.py",
+      "tests/test_video_spool.py",
       "tests/test_video_submission.py",
       "tests/test_video_validation.py",
       "tests/test_video_version_diagnostics.py",
@@ -7806,6 +7951,7 @@
       "tests/test_workflow_submission_scheduler.py",
       "tests/test_workflow_submission_terminal_schema.py",
       "tests/test_workflow_submission_worker.py",
+      "tests/test_workflow_submit_report.py",
       "tests/test_workflow_summary_diagnostics.py",
       "tests/test_workflow_summary_execution.py",
       "tests/test_workflow_terminal_event_generation.py",
@@ -10551,12 +10697,12 @@
         "sha256": "4c409f8554845774fd0e49fde8cde50b61bcacc25fab123759a544dd53b970d4"
       },
       ".github/workflows/daily-endurance.yml": {
-        "lines": 228,
-        "sha256": "2f2eaff18b6cb30de483af021c0b334263702a2ebbb042985b774c3e90a08215"
+        "lines": 230,
+        "sha256": "327782cf4402a5e29fb92436e3c4dfb49bb5082e37d2f44f57fc607552b119ef"
       },
       ".github/workflows/integration-regression.yml": {
         "lines": 347,
-        "sha256": "99fe1ddc4e426cb465f1eed800f557eef793767393ee47706d49c2347b26a980"
+        "sha256": "b8b757302b002e74253f4ebf03a56c663f2949764aa4a6c8e49e79f5aee852d5"
       },
       ".github/workflows/sdd-docs.yml": {
         "lines": 62,
@@ -10567,20 +10713,20 @@
         "sha256": "b8042d50125c27f72a77929f8462b12540b3bc08aec190d67ad6679557f65b7c"
       },
       "README.md": {
-        "lines": 1922,
-        "sha256": "df5fb439417c3ce09241f2359247107788575f3d1e3c303e9df05a9bc8dfe8dc"
+        "lines": 2242,
+        "sha256": "67ee714a1d7048eab94baed2dfd33d3ca3d6e0d5e09bbdad3bbd69c246a56452"
       },
       "app/__init__.py": {
         "lines": 1,
         "sha256": "2fa2dd3289edb8e408b2249caed9e6632a99d9e1b09abed00608b0845cfba337"
       },
       "app/admin/__init__.py": {
-        "lines": 194,
-        "sha256": "8343855d62801cd5c271acef52e51806077a3a749ec2c3dbcbb3b39785d1bb9e"
+        "lines": 214,
+        "sha256": "c5f7381fd1f24357b64abed32be39b0d616cbfe39a5507bc6a9d80a8108aa802"
       },
       "app/admin/admin_cache.py": {
-        "lines": 56,
-        "sha256": "56231e9b447d8ddd0cbad95a90b9213b6714d24d3d04bfa99fecc47239620cc7"
+        "lines": 84,
+        "sha256": "258611d1bdaa04510ba0899b2118b7b5db749335dc0023b712aba548bd307645"
       },
       "app/admin/assets.py": {
         "lines": 1113,
@@ -10596,11 +10742,11 @@
       },
       "app/admin/dashboard.py": {
         "lines": 70,
-        "sha256": "830a7a09e918d5dcacab3978df5d6a02e817f5339e69b8ab958e57a8d17b727c"
+        "sha256": "2780136fe770a9536926af940e88363609dc0f6cacaed2e64e2dc6878f48374c"
       },
       "app/admin/dependencies.py": {
-        "lines": 167,
-        "sha256": "98b329a02afa7c2cba0663b0db5375653668b95c8275bf6dd77507deabadf92e"
+        "lines": 193,
+        "sha256": "44b362c4c882e45419ea99b3dfb4bbc5ff9234f65ec80e10bde0a8c060832a34"
       },
       "app/admin/enterprise_overview.py": {
         "lines": 247,
@@ -10614,13 +10760,21 @@
         "lines": 238,
         "sha256": "68d42345740c5e0614d327aea1e7628f14016241f650f9dbc06602cc4871bc55"
       },
+      "app/admin/native_performance.py": {
+        "lines": 212,
+        "sha256": "87be235cbf63547d2dcaa1295db08dc95ea42538f24822d2a3ef0b2b7f7cfcc5"
+      },
       "app/admin/overview.py": {
         "lines": 415,
         "sha256": "0e47a1e82fa4a0ac679e48de0c04fa3498d575db3ed0b1bc09cc4e96be02290a"
       },
       "app/admin/performance.py": {
-        "lines": 370,
-        "sha256": "4befedb39ea4ec2ffec56ae0b6db57f6670bc94e0d92f3d186462b00f7cc91c1"
+        "lines": 618,
+        "sha256": "210901eb3ff6734374158bb7ab18cfe3218d1dda6fd21c6d461b2365dbb14c77"
+      },
+      "app/admin/performance_charts.py": {
+        "lines": 156,
+        "sha256": "f04aed38048c5c557eac860590be4efa70fe5098fe0ab94f1341b190240d39d4"
       },
       "app/admin/prompts.py": {
         "lines": 827,
@@ -10634,6 +10788,10 @@
         "lines": 272,
         "sha256": "3e76809699c16e6afb755a035e1fcc407828afdb5a2f268812810c05bd31b0fe"
       },
+      "app/admin/trace_capture.py": {
+        "lines": 440,
+        "sha256": "f8feeb773265081a2faae6aba4a026113f0a87d041273c6d40acaece9e5d6ea5"
+      },
       "app/admin/users.py": {
         "lines": 486,
         "sha256": "23e93db0f43ef1e8c0ea812ce0fcc2c36c9a56a7e07adba0ed22c64969c5e3b0"
@@ -10643,8 +10801,8 @@
         "sha256": "f715fbfaadc88c1c721effef5d4792d4c8425adaa67a958782a13c6c9e093bea"
       },
       "app/admin/workflow_diagnostics.py": {
-        "lines": 160,
-        "sha256": "a23bd2dba52b2c7027dcb12c30a43d13ae600559025064edcb0e66381004a28e"
+        "lines": 230,
+        "sha256": "8806c6d9b81089a00089e46085a0fffe4da404b6d44fb370380037f70f1e992b"
       },
       "app/admin/workflows.py": {
         "lines": 818,
@@ -10659,24 +10817,24 @@
         "sha256": "22018573a24c6f174e2618492736203b6631d61f83d76bc207b47418d459cfa5"
       },
       "app/assets/asset_api.py": {
-        "lines": 690,
-        "sha256": "ce5e78d416db3d44c0032a9cfa3c54aa14e76d8e85224b13db7c0a39be8ee357"
+        "lines": 692,
+        "sha256": "8d0a2b03424a4528926565282f650db990b1cf1fa088e94f2eca7f9a7381447f"
       },
       "app/assets/asset_cleanup.py": {
         "lines": 468,
         "sha256": "78cb409e99d80016a3df04edf769eb98fefc61044f7e7a18150a8ac1d76bfacc"
       },
       "app/assets/asset_completion.py": {
-        "lines": 570,
-        "sha256": "8b1897ba2744dfad2bb7404538805986d95727ad539e28504ed4cf022d1a1e61"
+        "lines": 585,
+        "sha256": "acb3ee837b09c2c1a95f575ef329735950ea67bdcef2687517d2adfc835785d9"
       },
       "app/assets/asset_copies.py": {
         "lines": 743,
         "sha256": "eaa8c6e369bdff50b24ed8d927fc49b26fab70862dbf2b0632386b252f6be30c"
       },
       "app/assets/asset_input_archival.py": {
-        "lines": 766,
-        "sha256": "e210b4ad088b75a31bf40ee1d15066b03d0316055225989d05769143a0f8e056"
+        "lines": 783,
+        "sha256": "9ada42a517e1430adf3915ac3313ba7b2d30cb66df1371f2c1a6db698172272f"
       },
       "app/assets/asset_loading.py": {
         "lines": 32,
@@ -10707,8 +10865,8 @@
         "sha256": "026ba1b54f2a975826cce032b169776f0fc58b2f8f122e96d3701c2aeca495c6"
       },
       "app/assets/storage.py": {
-        "lines": 1883,
-        "sha256": "355c2354c28bc5d41c11644cd3ce6cac86f89198f886e7a7efdd655d7b9fdc61"
+        "lines": 2002,
+        "sha256": "abc5f77c295b305c5ede8b9145d7aca419f964e0467d7ada2b4e78eeb64fff1f"
       },
       "app/assets/video_duration_backfill.py": {
         "lines": 407,
@@ -10735,8 +10893,8 @@
         "sha256": "48036fa19a0e331cbdb7eb6245354d8dac224f928f81c475c46ba465e23462fd"
       },
       "app/billing/billing_api.py": {
-        "lines": 1406,
-        "sha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+        "lines": 1453,
+        "sha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
       },
       "app/billing/douyin_api.py": {
         "lines": 583,
@@ -10831,12 +10989,12 @@
         "sha256": "c94a2452bf914dc86dade0e01ad6850ad39ce7d622d021667cffc255f4b062cd"
       },
       "app/conversion/pptx_runtime.py": {
-        "lines": 468,
-        "sha256": "d4e03ebc7556aecd22f4a05b25e76af08dca9f620cb5e9aeb50aa9c29efb1958"
+        "lines": 477,
+        "sha256": "56ad3b2bb9df42e32065011a3d2c572bfd47ed4a86373e36b6061f11a6956d63"
       },
       "app/conversion/pptx_subprocess.py": {
-        "lines": 332,
-        "sha256": "a787e9d04dbff645abc1f45da2f1769a70e37b3bbec65c587fc4cceadb7a9d2f"
+        "lines": 340,
+        "sha256": "3dc7191493466930fd3482b7a34f34ba6306dd0ceb7f28b6465be1660ae22489"
       },
       "app/conversion/pptx_watchdog.py": {
         "lines": 35,
@@ -10847,24 +11005,28 @@
         "sha256": "8e96c853cfcd3a1712ec1b820b59216e740dddfdd61212cfbb72d73d6215af2f"
       },
       "app/conversion/video_jinqiu_adapter.py": {
-        "lines": 295,
-        "sha256": "c135d002977b0d55fe1bb7b890d9adf84b4c2e43840936cf47d610aeb4fea1f4"
+        "lines": 299,
+        "sha256": "f973a579eb72af3034df903e0720be98df9f4ef105eb214ef4b110b41e6d0a07"
       },
       "app/conversion/video_protocol.py": {
         "lines": 119,
         "sha256": "47d44d645b004ea03990e59b98b7c970e76c23e417e48408277f92b0546737b4"
       },
+      "app/conversion/video_spool.py": {
+        "lines": 341,
+        "sha256": "ba2728ce557478155fca4846699bec2567b78415f9511829b9a9d6a5509e3217"
+      },
       "app/conversion/video_subprocess.py": {
-        "lines": 173,
-        "sha256": "22ba5eb9305ffc972b6b9f7df4dc70a4aafb9eba6ac94889aae5fe48dcf7cf70"
+        "lines": 186,
+        "sha256": "2e4e1b1760d57d336db4e713af96e81b22113bcba1203a2d04d06bea0ea4e7fd"
       },
       "app/core/__init__.py": {
         "lines": 1,
         "sha256": "a0d9134d87d05565d6a0bd7b93ebd60024d70afdddd08126fe7fa7d38699d3f7"
       },
       "app/core/config.py": {
-        "lines": 587,
-        "sha256": "0f625d9ac01058eade978739ec8e35d7d4fb8228c5cc488c6ccc7d31845f0b59"
+        "lines": 604,
+        "sha256": "05aadcca6d0636e9e03b7f86dc83051a4a8a4184a421a820f8b0110174e26d00"
       },
       "app/core/configuration/__init__.py": {
         "lines": 1,
@@ -10887,44 +11049,92 @@
         "sha256": "fae3ea58bbf07eced1f8bab0f36d08a45169220b64e39f80d0a392d7cbdd8bcb"
       },
       "app/core/database.py": {
-        "lines": 119,
-        "sha256": "29921ba2912538fd7134c3d22f6588935123c9d355bd27954cfa9acf2b62e6e1"
+        "lines": 142,
+        "sha256": "3d9aebba332625cec50b00f762d7f566dc95f4ffa739bef0e9b635ef0afb83f2"
       },
       "app/core/design_request_models.py": {
         "lines": 108,
         "sha256": "2024c9de0d2ee4fc8f2654793758baa0ef6f58b0fda81621f51bf4480641d6c7"
       },
+      "app/core/diagnostic_archive.py": {
+        "lines": 651,
+        "sha256": "843947d514b6c0cdc18cc424fb38a528298fe4a34b04ffd8a8d1daf853d169e7"
+      },
       "app/core/execution_performance.py": {
-        "lines": 282,
-        "sha256": "bd35c61f464c6fbadf52060c299752665a4e7e68af5d6032c3c3cda767d59c08"
+        "lines": 549,
+        "sha256": "6518c7b124d8b8da5ecec45f652f0c26a10b0b2cbd99c1695044ba4f19a15251"
       },
       "app/core/health_api.py": {
         "lines": 38,
         "sha256": "1897a1b8937324de831300fb49b90b2ebbb84247434e1c573b15c7ac4ea14880"
       },
       "app/core/http_errors.py": {
-        "lines": 555,
-        "sha256": "2e4815cf294194c5f02da02e1d0c4d543c6421f819ad6f35f2991942c3d880a5"
+        "lines": 563,
+        "sha256": "74545eb37c92b4c91e7ad0b447baf74ba9a28c5dfb80062ac196c140e3135cc5"
       },
       "app/core/http_safety.py": {
-        "lines": 738,
-        "sha256": "e670eeb4eb41189363f50fe4bbee137e4759e69f3ca5ef7019b6d7ecddeb2c3d"
+        "lines": 788,
+        "sha256": "bf29c1b87e56170b94d1bf26c47fa5ff1decabe20e0df02e5851c31de4780564"
       },
       "app/core/models.py": {
         "lines": 2048,
         "sha256": "09cfc1ab5726f15b9b02ae90dac01bb796de203b3eb197acf2b92ea1dfd9ae9b"
       },
+      "app/core/native_metric_windows.py": {
+        "lines": 331,
+        "sha256": "045434a6be3bb2329dda5a7b662e2283be6c955af3d6ccc451acf10a66a4e3c4"
+      },
+      "app/core/native_metrics.py": {
+        "lines": 236,
+        "sha256": "1bf2f674c7821d715ec724b0ee294fbc19b821c207d8d942424df7ae81eb9228"
+      },
+      "app/core/native_metrics_reader.py": {
+        "lines": 406,
+        "sha256": "28ead1fe2374e6cc37f878379c0d025258aa5d3bf8c74a50932b54e024a5352e"
+      },
+      "app/core/native_performance_reports.py": {
+        "lines": 634,
+        "sha256": "989d813b3df516f79033e52232f8c0065e01353d07f08b4c25f721b9623698fa"
+      },
+      "app/core/native_stage_distribution.py": {
+        "lines": 138,
+        "sha256": "2f85a97bc0fb1a8e161933055bfbd29cffe708bc41004932117907eb9443bf52"
+      },
       "app/core/performance.py": {
-        "lines": 1587,
-        "sha256": "69be10e1064f15bfb32395b58525168369ad12916cc8dcf6e8a11f82974b0020"
+        "lines": 1665,
+        "sha256": "0bbc916f15e1de4e6e4217a9bbf618694106a0bde4b151184a8fa50a91053119"
+      },
+      "app/core/performance_anomalies.py": {
+        "lines": 158,
+        "sha256": "2949d1b6f818336be5ba6b98389abae2eae5e2b02d95bec79bd66d31e2a473e8"
+      },
+      "app/core/performance_archive.py": {
+        "lines": 541,
+        "sha256": "97efe428215163573dc41f8dc35fb9503638fbd2c6e69544ab33664a4f10d7e5"
+      },
+      "app/core/performance_archive_collectors.py": {
+        "lines": 78,
+        "sha256": "32e200cdf559dcbdfad8ea912475daec49841e75488f432b57d4c7d99ffae311"
+      },
+      "app/core/performance_archive_retention.py": {
+        "lines": 667,
+        "sha256": "e202f7967fadd2d0a62d73b9bc1a1f2093b6e8fb9657a6b9fac121ad569d327b"
       },
       "app/core/performance_history.py": {
-        "lines": 668,
-        "sha256": "91737c9564946ce1793e74ad1d61a217d351d3a73de4bd9b13c61a1aada7ba0c"
+        "lines": 100,
+        "sha256": "db2536aabd0fec9c8afb617e288341fa84a6aff261c96ca7ee6613fff0a9e583"
+      },
+      "app/core/performance_pressure.py": {
+        "lines": 117,
+        "sha256": "bf6d084f5a7f05a696429642e4b48eb8f428f4c3926a2eac19320d9e4258d9fe"
       },
       "app/core/performance_reports.py": {
-        "lines": 490,
-        "sha256": "b31c806c4979677c6b93a35d7d2c094ff7f93f55bcc9610d85fa930d4e444219"
+        "lines": 183,
+        "sha256": "c30c2ccd95e926b62a4f13da5f1f880d8de6b0006a1392ac7f10ad3472595372"
+      },
+      "app/core/performance_retention.py": {
+        "lines": 201,
+        "sha256": "b339a1fa22d2e551a080ce7b75c9a2af550afc960e60b59851ca8d57bea503a7"
       },
       "app/core/public_urls.py": {
         "lines": 23,
@@ -10935,28 +11145,64 @@
         "sha256": "a2d92ce0e593f39268409ba6c9475cde2dd2ee197fb22adc79d17e6942715178"
       },
       "app/core/rate_limit.py": {
-        "lines": 59,
-        "sha256": "7ddc63f2adb814f7bda14894b869c79cdb136a436aef717709ee03d8254a559a"
+        "lines": 75,
+        "sha256": "ba064a7da5c531fbe4d3634968f2cb8591c035a7b6ffe0c245397b0ee6f65486"
       },
       "app/core/redis_pool.py": {
-        "lines": 76,
-        "sha256": "3dc81a602962a62391ee6704e1bbf4c2422d3d2deba42c7231a25e5f2ce6b2e0"
+        "lines": 108,
+        "sha256": "2cfcc76a8b482fb6fba1428e9f5cfa4613e7d16db1c2a47840434d2c076b9047"
       },
       "app/core/request_models.py": {
         "lines": 9,
         "sha256": "c188d9f4b6434f30cff5692ff504eb4e009d0935979c94a4528122ee3f19ef37"
       },
+      "app/core/request_stage_timeline.py": {
+        "lines": 67,
+        "sha256": "eef42fe7a6eaa0bab9f03bab17b16a4cfd40d45489859caeb05ddbdc8cafd309"
+      },
       "app/core/request_stages.py": {
-        "lines": 149,
-        "sha256": "567be07b84f47046309ab359a1482987833ad4b6f5c3ce796a83ca18d77d0a72"
+        "lines": 301,
+        "sha256": "e4f6f68e331b00773ac4cea05786cb9351e4f11034ffef68b472e94bba21cfcb"
+      },
+      "app/core/runtime_tracing.py": {
+        "lines": 596,
+        "sha256": "f7542ef976adc8cc0e6d4a8a4d85ceccb008b5dd85e09488ff8221fc5a6ab758"
       },
       "app/core/terminal_performance.py": {
         "lines": 147,
         "sha256": "3683075c7b9e85caa9be19cab2ed9729ca9aa4732a9335a580faece5c671fea0"
       },
+      "app/core/trace_capture_archive.py": {
+        "lines": 751,
+        "sha256": "9afbf9ec8d575e023a6f3d93babdc14d25825f2538b9afb10decf505c757fb89"
+      },
+      "app/core/trace_capture_context.py": {
+        "lines": 88,
+        "sha256": "091e73b610a8e5a1786986fbc1de92420f2d845680c0979774ffd2bcbf2ef90d"
+      },
+      "app/core/trace_capture_control.py": {
+        "lines": 470,
+        "sha256": "e2915ba266880390e7e342fa4645ae32df056efe09b545909264f1ada13f9727"
+      },
+      "app/core/trace_capture_export.py": {
+        "lines": 598,
+        "sha256": "2cc35f4c16efeb5ea00875a48e1a04c495c9686f69425581c17f163cd1fc392e"
+      },
+      "app/core/trace_capture_policy.py": {
+        "lines": 65,
+        "sha256": "e147d8bcb734012d6ee54cc4ebc43155e2e2fba4cfba1989895581a54b986198"
+      },
+      "app/core/trace_capture_runtime.py": {
+        "lines": 948,
+        "sha256": "6f98b73bf658475aa64f9c58a2772c6dcc3487f0089df084384497c3fc9e0c3c"
+      },
       "app/core/workflow_diagnostics.py": {
-        "lines": 577,
-        "sha256": "c8484f6e5f590d2cb320521ef69b2ce6932bff75c009c98861fc85ad7177088b"
+        "lines": 547,
+        "sha256": "261ec8af92fe1b043e510df7e8f913c7f94f59f8be9b41cc7973a0a1c32dee52"
+      },
+      "app/core/workflow_trace_carrier.py": {
+        "lines": 251,
+        "sha256": "650083d40a56c8ba11ffc9e173c350c1b3b2f4c6a47d787bb903f19039e46e25"
       },
       "app/discovery/__init__.py": {
         "lines": 1,
@@ -10975,8 +11221,8 @@
         "sha256": "245dd1df73380ff6a9c8df858a9e7d033f317b02b338d3978ed80d2f24821c2b"
       },
       "app/floor_plans/before_assets.py": {
-        "lines": 226,
-        "sha256": "9d3a428e01b8601451d6d9a8520c871b0917107b426a6d3427986abad519473b"
+        "lines": 247,
+        "sha256": "8267fa035a40caef68ee39e07908a757312cc53a15016de2987afa6e29f88b4f"
       },
       "app/floor_plans/browser.py": {
         "lines": 29,
@@ -10987,16 +11233,16 @@
         "sha256": "340da975074a13573b5315d8f49ebc1110d021db7aaea9da7676e5db9432ec5d"
       },
       "app/floor_plans/editor_entry.py": {
-        "lines": 282,
-        "sha256": "d272cc2626d1a55e21efaf4b5b01c392b7436f53a0016c2a1520b5155aae388b"
+        "lines": 287,
+        "sha256": "d31b6f0fde8e2cae2661d1484ecdb820a59c6d45cf972fef202738d9a65ad1c8"
       },
       "app/floor_plans/family.py": {
         "lines": 14,
         "sha256": "c36c489d70207e16529aa960fa55b84eedb61e0cd104925befa07d305b76b44e"
       },
       "app/floor_plans/gateway.py": {
-        "lines": 861,
-        "sha256": "6a309bc070989064e54458325cc3449bbfc59f57e18ba35cfc854322af137599"
+        "lines": 880,
+        "sha256": "3ec691578a1dad415caab64e1e932b59855656adbcfcb5630b698031c757e96c"
       },
       "app/floor_plans/group_deletion.py": {
         "lines": 204,
@@ -11007,16 +11253,16 @@
         "sha256": "a9877cc20e435f20029cce35431159387c648dd141caaa4892680483e0b86bec"
       },
       "app/floor_plans/group_recovery.py": {
-        "lines": 529,
-        "sha256": "63ab576a2cb983ecbc298aa38f32d389b20c251b08aa8bcfc80941295e867494"
+        "lines": 602,
+        "sha256": "e0d70f93742c15216169a055c0467c8881e120c29b1dad8c8a43c7ba87b61a57"
       },
       "app/floor_plans/group_supplier.py": {
-        "lines": 213,
-        "sha256": "9e1f9c303c0c96f0d84311d4e5538c09fec61e0be37d8bc4bdaca233a76d6f17"
+        "lines": 247,
+        "sha256": "81142f0e43d2333e4be1e5ac7b3aaa01745167e9c315cf8edde97b3f9914a72e"
       },
       "app/floor_plans/group_works.py": {
-        "lines": 864,
-        "sha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+        "lines": 878,
+        "sha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
       },
       "app/floor_plans/history_ownership.py": {
         "lines": 321,
@@ -11059,8 +11305,8 @@
         "sha256": "ef3b9630bcd74c8ea89754ab65325e2dbc1b3fa4388e9eb71a303d16132ee1f3"
       },
       "app/identity/api.py": {
-        "lines": 818,
-        "sha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+        "lines": 827,
+        "sha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
       },
       "app/identity/auth.py": {
         "lines": 192,
@@ -11083,12 +11329,12 @@
         "sha256": "3a91a5317c5354b977938e8d67717c2835b4da4072ee7cbac763c10810a64822"
       },
       "app/identity/wechat_auth.py": {
-        "lines": 140,
-        "sha256": "376b93999c3c39eb0ae3fac442206edd4bc8f8005f5befd1dcb44af338d377fb"
+        "lines": 149,
+        "sha256": "1e6f737110d43fbedfaefa0bbf3d4070db1adaa0052b0fa4c41a09f92f788d68"
       },
       "app/main.py": {
-        "lines": 213,
-        "sha256": "14ba1f54ef31735f86cfab27a4f8564250ebecfee16841079f150daf90d26378"
+        "lines": 274,
+        "sha256": "620a33c39719045f86612aea2854b40d09ca83619a3accee897b642a30246804"
       },
       "app/marketing/__init__.py": {
         "lines": 1,
@@ -11115,8 +11361,8 @@
         "sha256": "af0ee3454ffe2280ec870fa553fe3e367920a95e2aa197d0f25ae59d4a5b12db"
       },
       "app/persistence/db_models.py": {
-        "lines": 4023,
-        "sha256": "58e4a7b31729ea4ecc3a9ec354f6c2b8738eddc3cbaf5b7f89ddd1a5ea6fcf8c"
+        "lines": 4174,
+        "sha256": "1449b1264fefb956430b328ee85f40b69727a95f6a692ebf169aa07a58304071"
       },
       "app/prompts/__init__.py": {
         "lines": 1,
@@ -11155,8 +11401,8 @@
         "sha256": "49a2c8bad33be5ff1968b803211ea81bfcea74758c32fa188ab78c03642531ec"
       },
       "app/providers/doubao_multimodal_chat.py": {
-        "lines": 343,
-        "sha256": "d36d1dbe3ec7d949e746f47ca810f351308d32620df3a969a68dc5decc0f1143"
+        "lines": 354,
+        "sha256": "1300bee0ac1be53e2fbcfb210681f6b72026b8ea91d7df6edc76c0781fb52416"
       },
       "app/providers/doubao_text.py": {
         "lines": 7,
@@ -11179,16 +11425,16 @@
         "sha256": "9c8a93a8a1ef37ea1c5d699e6fc99ac5c6f6ce4ccf27a265113d6de3ec9603ce"
       },
       "app/providers/provider_attempt.py": {
-        "lines": 987,
-        "sha256": "b3549f3854dfea662a575ecf044d814b63f44d357aaef2b559c3263364febfb9"
+        "lines": 986,
+        "sha256": "3292627a38df91e505a0ea5a1d236ee8e046d5682695a972db190a277f2aba7d"
       },
       "app/providers/provider_configuration.py": {
         "lines": 1338,
         "sha256": "424aa1121b20497370cc381c0cd4740e3b86aa8b9186081b19b849cc4468d4df"
       },
       "app/providers/provider_diagnostics.py": {
-        "lines": 55,
-        "sha256": "655caf26e76b088bd1e089b00954a72573b2ab3a0fd2a2e22153779826a2d78d"
+        "lines": 74,
+        "sha256": "f4d2cfc6393c64296c5b5a0026f6a4bcff6106243f4ea6f6847f8240a7c66cac"
       },
       "app/providers/seedream.py": {
         "lines": 115,
@@ -11219,8 +11465,8 @@
         "sha256": "d9a042b79aaaed24f44b57aa833c068cddfcecdb51b365b35945ca3954922766"
       },
       "app/static/3vjia/h5/bridge.js": {
-        "lines": 1426,
-        "sha256": "f82579bd1c0ddab7b06f4afc5fed95c0edb2fa21c91c974d93ec0c8077738c42"
+        "lines": 1627,
+        "sha256": "b7148d07c1135544c00a9f088d153b420aab8929272d8d815ff9bfb40de901a7"
       },
       "app/static/3vjia/h5/discovery-patches.json": {
         "lines": 153,
@@ -11259,8 +11505,8 @@
         "sha256": "a97556e0177cad2df111fe9c96a3e91b4eb09feecc7a47b540ab2077b46113b6"
       },
       "app/static/3vjia/h5/patches.json": {
-        "lines": 204,
-        "sha256": "ef3d92297af9fb5c663c1e8af33ebab4c14982f674e1de47ebb5147b25fdb35c"
+        "lines": 280,
+        "sha256": "7fd50e2ed7d8c52a7dbd1da472bf706d83df08bed682dd425ffe0ae96338dcc3"
       },
       "app/static/3vjia/h5/scheme-patches.json": {
         "lines": 210,
@@ -11296,11 +11542,11 @@
       },
       "app/static/3vjia/h5/source-lock.json": {
         "lines": 774,
-        "sha256": "31cda2e38585613ebf749e151baf40f77e5de971147e87480bec6fcfdabc3ac4"
+        "sha256": "7c9252c4f4a790a3e17419219d7998d0d48b1d4bdbd158f12e2e43ee88b36cb7"
       },
       "app/static/3vjia/h5/style.css": {
-        "lines": 349,
-        "sha256": "398d90b17e12f3b8bd595b978a34fbb40510251bc9eefe7fcd8f47a9dd80df8d"
+        "lines": 372,
+        "sha256": "58084c39be6622e0ce536ee112e75968f38502a58f5f8333067d72e7cfd5bdbd"
       },
       "app/static/3vjia/h5/vendor-loader.js": {
         "lines": 109,
@@ -11310,6 +11556,26 @@
         "lines": 40,
         "sha256": "bedfb779a08c8f351c3242a3fa90fcc26adea90fdcf2e62f7f2ac0664c3d3f13"
       },
+      "app/static/admin-billing-payments.css": {
+        "lines": 86,
+        "sha256": "cc2ec98d010b96bd23a8d52720d53fea2766fed897495220000b7808859f78e4"
+      },
+      "app/static/admin-billing-payments.js": {
+        "lines": 35,
+        "sha256": "8052641db1f7301bfe7d2b6b0eca898c4fd9c551d17ba7b67d034b14abdaef8b"
+      },
+      "app/static/admin-billing.css": {
+        "lines": 60,
+        "sha256": "c9ea019044671a68997c9126c85e8dcdbef8bbd028c57f77f211b4f423387c34"
+      },
+      "app/static/admin-billing.js": {
+        "lines": 299,
+        "sha256": "11d27f5688fe83383fddbf0d3133fb267fa1e4fad5775df95d02c586b4bd7b41"
+      },
+      "app/static/admin-concept-bindings.css": {
+        "lines": 209,
+        "sha256": "f65ff1755c6d65921e16ea9efbff63fa1bc533e9db200d98133c5c494a6909e7"
+      },
       "app/static/admin-douyin-trade.js": {
         "lines": 64,
         "sha256": "4a0fe7e8d09e8b9c13d1342df24cdf4f79e305cd315c06c642658de3baa60112"
@@ -11318,13 +11584,21 @@
         "lines": 15,
         "sha256": "9a68a3f504a2c12213010162fe74f2f790f4a0af8f825203d9e8f577c3d3fed2"
       },
+      "app/static/admin-three-vjia.css": {
+        "lines": 5,
+        "sha256": "64e38f76e5fa8462c2c72314a76c3ec60a4f4993e46d5b93fb690d1936e71bda"
+      },
+      "app/static/admin-three-vjia.js": {
+        "lines": 88,
+        "sha256": "9064e8c8d5e473dd0ae2d7bcaca855532719dd23e26f99fae2f73e8e486e75a5"
+      },
       "app/static/admin.css": {
-        "lines": 1076,
-        "sha256": "bcbd1a6c7da88ed1b846afcbfd19b5fc7f9953dc93eeb378043420b58b72fc41"
+        "lines": 1316,
+        "sha256": "53ab7de5a4332a5394ac638df081b59a06c2b38752bdd7c4511d1154c1f67ad1"
       },
       "app/static/admin.js": {
-        "lines": 2147,
-        "sha256": "8af5474a72c403b49d6c7ee2114167d30b29f4bf943527f69b6df057eab80446"
+        "lines": 2563,
+        "sha256": "167dda05cedd5b758308efad0604c91a891468207638e8cefb0ab93c260cefaa"
       },
       "app/static/voice-upload-validation.js": {
         "lines": 74,
@@ -11342,6 +11616,14 @@
         "lines": 241,
         "sha256": "24aa2c533ad0b12b4fe91998aa0461cf2edb6e3c8d4c9c278bfd3b5a3490ea1a"
       },
+      "app/templates/admin/_billing_form_contracts.html": {
+        "lines": 174,
+        "sha256": "5076ea584cb6c461a3685a1e0ab9a15b776baee68f84314b793f73b215767286"
+      },
+      "app/templates/admin/_billing_payments.html": {
+        "lines": 68,
+        "sha256": "84b4b5a4c35b0f8eb78cda385aeddcdb87e88ffc4a0b0eabc7f73901e2aeae4f"
+      },
       "app/templates/admin/_i18n.html": {
         "lines": 416,
         "sha256": "3cb0977a725eb70bcefad9dd3ab71a6576ccbac4bfe92916832c65fb3ca286bc"
@@ -11358,13 +11640,17 @@
         "lines": 21,
         "sha256": "9ea3ffdb70182944c113f3d63809f360c678264b2996ec2ff4ad6c104abdae27"
       },
-      "app/templates/admin/_performance_metrics.html": {
-        "lines": 51,
-        "sha256": "147e4576f245e4b4cefa98b38b0d2ff66987570c0724e76378a5e9175acce9e3"
+      "app/templates/admin/_performance_capture.html": {
+        "lines": 49,
+        "sha256": "42e5e0cc07694fcabb6ffab975383bd895b6660432b82cd9e6c0f91ff6e1949b"
       },
-      "app/templates/admin/_performance_phase.html": {
-        "lines": 10,
-        "sha256": "2dc0675b95f1718833968c924f30b2209c1064a45ca0e3dd00317dd351a29062"
+      "app/templates/admin/_performance_metrics.html": {
+        "lines": 45,
+        "sha256": "7d52ab0bc8e91811049b67bb5c80267bd7dea1f14291db7167c00565456c87f1"
+      },
+      "app/templates/admin/_performance_stages.html": {
+        "lines": 88,
+        "sha256": "f78a1a9e1c4616083a62368b91f19cab7ab5ff598a462596813e2fe38779178c"
       },
       "app/templates/admin/_search.html": {
         "lines": 19,
@@ -11380,15 +11666,19 @@
       },
       "app/templates/admin/base.html": {
         "lines": 49,
-        "sha256": "b66315f669b8cbe79634a312bba25de03eeefe27971af9deb261f34d53ee5524"
+        "sha256": "258893dde5e404d22d6479167dc067ae14792b72af37d3807f7944e6ff47f08c"
       },
       "app/templates/admin/billing.html": {
-        "lines": 281,
-        "sha256": "da54e00d25f4b530b566b106010fa0bc868e269c68c872e3d914fa46cb9fb372"
+        "lines": 27,
+        "sha256": "2edd41d5a367ff7dbe8094623321537be886233115fa6fe951add72e62f2ff1f"
       },
       "app/templates/admin/campaigns.html": {
         "lines": 56,
         "sha256": "501f1a5acaed626abeb9b0893555a2850fd710a643f829f029a5a0604c67cc0a"
+      },
+      "app/templates/admin/concept_base.html": {
+        "lines": 46,
+        "sha256": "7936f7b79abebbc2c1a594763066e3972626173ff3ac2e68e8bf90467919d27a"
       },
       "app/templates/admin/dashboard.html": {
         "lines": 155,
@@ -11423,8 +11713,8 @@
         "sha256": "3dce5785c70a0f37efac52fa4a596def1e07dce90429dcb5b7724bb949c1122a"
       },
       "app/templates/admin/performance.html": {
-        "lines": 108,
-        "sha256": "eb22af921dd361b762f06b0b569a4bd29312b1eff717582b5293215e79e97026"
+        "lines": 234,
+        "sha256": "16eb182ca3a68771dd2a498f4932634c5b63caebc5d995b517845eb18ca538a7"
       },
       "app/templates/admin/prompt_form.html": {
         "lines": 103,
@@ -11439,8 +11729,8 @@
         "sha256": "45d24f8281b0dff0cf052573e4954c2adfc988412a20534ab810f16f0bc2910f"
       },
       "app/templates/admin/three_vjia_sdk.html": {
-        "lines": 29,
-        "sha256": "7a6538b5ce51e25fed3a495c6923ecf708fb6bdb3f87f4c7b7faaa986cb292fe"
+        "lines": 65,
+        "sha256": "b7d42754a48eb21ec5d2207cc721ce32897e5ff21bbde13af37216243b9e8b38"
       },
       "app/templates/admin/users.html": {
         "lines": 84,
@@ -11507,8 +11797,8 @@
         "sha256": "d6779bdc43967c089e7344f4a0be49737ede0a2de9ddc7381f7f9f8a1ef83e7d"
       },
       "app/three_vjia/contract.py": {
-        "lines": 639,
-        "sha256": "ac115a186813d1c90d90c06b6d23b60d5a47658868025fa8aab6b554bbd7cbaf"
+        "lines": 659,
+        "sha256": "90f8f2defcdad8f6e8ceed869a45b08934d23fe47250241acef6b3a2f0e7ff7f"
       },
       "app/three_vjia/customer_auth.py": {
         "lines": 72,
@@ -11531,36 +11821,36 @@
         "sha256": "28979d99236e7a1aa8581af60a54c9e503635d700ddd3308b60011c66211357d"
       },
       "app/three_vjia/runtime.py": {
-        "lines": 353,
-        "sha256": "6b86c20d7f3602f28d9ffb3be2f70aa5521fd83e19ad46442fba8624c36d4964"
+        "lines": 379,
+        "sha256": "f92f60e9e9bcdcb8718f56abd211575f7a95c67059789363f6ad02be51df23df"
       },
       "app/three_vjia/scheme_image.py": {
         "lines": 168,
         "sha256": "064e9bf727ab9cdbd357fdcd17a419f576edf196e672d1f37384f38a963a9c58"
       },
       "app/three_vjia/sdk.py": {
-        "lines": 585,
-        "sha256": "82a580c9e1f6fce8257207b377e6b6c90da29f39945cb4002863fcd5c62258de"
+        "lines": 637,
+        "sha256": "e5a912e1394c1160d3707658627935d8b948053d354a8672e909b96d4e004dd8"
       },
       "app/uvicorn_logging.json": {
         "lines": 66,
         "sha256": "10dfbb3b2a97a1a11c5a24b1029ac32924dbaacf2a8014973388976392bc54c0"
       },
       "app/worker.py": {
-        "lines": 1112,
-        "sha256": "42f575621e4c90ccc5c4413a558e8164940e236c579be432fb56a31045bedf0c"
+        "lines": 1388,
+        "sha256": "537d091a76ef07415195008ca8cbb857bd40328c962d6fd4ca8e70665ceb03d6"
       },
       "app/workflows/__init__.py": {
         "lines": 1,
         "sha256": "ad0166451fc4a45563a2e94bea554b2f91c57470dcfc8b28f7430ff98818d5ff"
       },
       "app/workflows/api.py": {
-        "lines": 1731,
-        "sha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+        "lines": 1737,
+        "sha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
       },
       "app/workflows/design_job.py": {
-        "lines": 1171,
-        "sha256": "89326429c743d6065903faee58c6e678a2071c3ec8a4b669402eddf85601edc0"
+        "lines": 1180,
+        "sha256": "c90ec6aea10285e5d2a8e864bb4b831d890af5e906e3ea37b5fe07346c42ef55"
       },
       "app/workflows/history_thumbnails.py": {
         "lines": 362,
@@ -11587,8 +11877,8 @@
         "sha256": "fecb14c43f8a3a2d98ea364aef7f072f7c5b336d62894d652f43815a2e6f8538"
       },
       "app/workflows/operations/design_report/design_report_composer.py": {
-        "lines": 1005,
-        "sha256": "12289f2ad0eaeb1317f5bf96be6aa7de0d9887d06659a40e219a213af698a5a9"
+        "lines": 1018,
+        "sha256": "63630328c52d39be50faeca0ea3da7a2bc56bb8e415cfbb51a4d63888ba6c013"
       },
       "app/workflows/operations/design_report/design_report_gallery.py": {
         "lines": 115,
@@ -11615,8 +11905,8 @@
         "sha256": "bc0a7e1d4e7184939315b1614d455825c7afa6e3aab09a09fd7548ec2cb8b238"
       },
       "app/workflows/operations/design_report/workflow_pptx_execution.py": {
-        "lines": 1167,
-        "sha256": "99b36c40c54fa0d138a67d8b81d8ac6c55e9cef9751186a12e7215a87ab780d2"
+        "lines": 1169,
+        "sha256": "469081b4efa1beedc5a3e85b60f462d0fef8e21e39c91df620faf49553062a4f"
       },
       "app/workflows/operations/design_report/workflow_report_handoff.py": {
         "lines": 166,
@@ -11627,8 +11917,8 @@
         "sha256": "284c236b60f2448aab46ed5b763a5838def88584da33d835f341afdfb0794077"
       },
       "app/workflows/operations/design_report/workflow_report_publication.py": {
-        "lines": 1166,
-        "sha256": "20f4ea5ce7fc682ad5ce8f5613b64420962dfae7bceaa831bf55b10c7458a83d"
+        "lines": 1195,
+        "sha256": "c7d18703f8d4c8043898f20ba70890e388f968e4320aee070aa8f9550116f459"
       },
       "app/workflows/operations/image/__init__.py": {
         "lines": 1,
@@ -11643,16 +11933,16 @@
         "sha256": "95cd75cb4e5d27614791a53ad2d2724397376090acfd40eb9165a8967b69b39e"
       },
       "app/workflows/operations/image/workflow_image_execution.py": {
-        "lines": 1994,
-        "sha256": "a31f6da1b58df40fe7683c7053330000e30542ece8a8b3465f4264b9b413a329"
+        "lines": 2003,
+        "sha256": "cebfb153bc3999a385f67b449a27b9df647a7ec2188a3592341b634dcbebd469"
       },
       "app/workflows/operations/legacy_output_preparation.py": {
         "lines": 86,
         "sha256": "24f88b39941bac711a5beb48fbc12407c921f4c8ebc73b4520a0c95457b76b85"
       },
       "app/workflows/operations/markdown_output_assets.py": {
-        "lines": 665,
-        "sha256": "7565cb960ba389d5ee2455c19d5e87e72ed5ca45aae970ff0d27cdb7abe02fc7"
+        "lines": 671,
+        "sha256": "7e9ed4de5978ea68d0cbbeba0f62c05f547fe832b99d4434e28059bb51589945"
       },
       "app/workflows/operations/summary/__init__.py": {
         "lines": 1,
@@ -11731,48 +12021,48 @@
         "sha256": "0b62f26621cb2e77b2b8c0e3adec975df03e7e2d8e12fcaa2f0bb9e75e33f0c1"
       },
       "app/workflows/submissions/workflow_local_pptx_submission.py": {
-        "lines": 1167,
-        "sha256": "fed8e3082cbff30008e78f8664b6acb313387d090782b45951aaa64feb7d5fd6"
+        "lines": 1170,
+        "sha256": "271448c3603703cc5c6aaffd0885363dcecf89f8c19fbb9705cf126fa3e8f17d"
       },
       "app/workflows/submissions/workflow_local_video_submission.py": {
-        "lines": 1282,
-        "sha256": "5d1d00ab418842e69c9eea665674749b337ad41b9ddc8465c4bcbfbd9aaa8f63"
+        "lines": 1489,
+        "sha256": "17b80ded453fb6a978e9c65c97e7a5904698c6d51aaa16124e44ccd2bfd67620"
       },
       "app/workflows/submissions/workflow_provider_staging.py": {
         "lines": 646,
         "sha256": "241b0cc9fa5a50289313f96db0a8686e83ed13f97f1154bb85dd6c51e28aee35"
       },
       "app/workflows/submissions/workflow_provider_submission.py": {
-        "lines": 1107,
-        "sha256": "1d483dedd73428e28e90b1e64f6e0939274af1a14ba7d3636de4157495362c8b"
+        "lines": 1118,
+        "sha256": "175aeb8456eeb923227b8f201b4f39e5d8c04cb9f992fd6937d2780139dcf84c"
       },
       "app/workflows/submissions/workflow_submission_coordinator.py": {
         "lines": 257,
         "sha256": "5c0b729125e43bda39535643bbbf031bda8c0616aeec7bec083c3992b8d75232"
       },
       "app/workflows/submissions/workflow_submission_dispatch.py": {
-        "lines": 1584,
-        "sha256": "c0f5e5377a59664bcf7a988f0fce2d705a26a332d748733b7b0384f76f59a1fb"
+        "lines": 1659,
+        "sha256": "31391149340dd5f02bf7ae7165bf0096314bdef88ecec51415413d81a998f414"
       },
       "app/workflows/submissions/workflow_submission_finalizer.py": {
         "lines": 214,
         "sha256": "b0d81460a1290a8ca11dd0a351a49391934406cbad784075d61d04097a42dbe3"
       },
       "app/workflows/submissions/workflow_submission_retry.py": {
-        "lines": 709,
-        "sha256": "00a35deb0053ed3adf9315b2fe67acc5a93d501fa7194471a7485a6e2bfb7597"
+        "lines": 712,
+        "sha256": "5d6c3db81ad8910194d00ce1ff3edc0b8c507996eee9cfa6d4a4977cadf4fb54"
       },
       "app/workflows/submissions/workflow_submission_scheduler.py": {
-        "lines": 411,
-        "sha256": "ca0730691e313ed772651018fd6b23a4f6ce65a901bfe54e289a64d575c72327"
+        "lines": 438,
+        "sha256": "b5591be8255be0cc72da5410270886950d933231d08dbfa665fa9aa38063b748"
       },
       "app/workflows/video_template_rules.py": {
         "lines": 198,
         "sha256": "d601b406b67ad74479380a7c1234b98c13ee6ca7f71b0c2c596f065ac3c027fb"
       },
       "app/workflows/workflow_admission.py": {
-        "lines": 4453,
-        "sha256": "c9bed87dfbaa4d492bda12b532701e6585c829ea4e7d47cdfe1179ee375c6c7e"
+        "lines": 4475,
+        "sha256": "6f6425cc2f64d81a5ac5c6cd335d205900b4ac7d7eeee7dde1171788c3079e2a"
       },
       "app/workflows/workflow_asset_pins.py": {
         "lines": 78,
@@ -11795,24 +12085,24 @@
         "sha256": "9adf2daed18d7df6967b327ea3c6ae1713a449fae40071cbd57bdf4c60ae1d04"
       },
       "app/workflows/workflow_diagnostic_execution.py": {
-        "lines": 174,
-        "sha256": "bef57f2f18e16deedaad55632b01d5acb02405687c4f27be419646db52202e4f"
+        "lines": 175,
+        "sha256": "11bac21d05445368dee1ce5d02aaab9b1f494c6c869cda0d8d0a8a8c2e07d24e"
       },
       "app/workflows/workflow_diagnostic_storage.py": {
-        "lines": 152,
-        "sha256": "55c0fb847db860ee89d04b7e4a650bcec9f7de99dfa66c52e745635d8288202f"
+        "lines": 165,
+        "sha256": "41c0716807196e3d5803aa415f222a2b81d7ca5cd6312a77b2b21b0c133f642d"
       },
       "app/workflows/workflow_execution.py": {
-        "lines": 1227,
-        "sha256": "2c2ade5343c37cdb6ee42d26aea15c1e619583448a5ac89594abc9f4573a7566"
+        "lines": 1235,
+        "sha256": "6daa1f12cc4d0189eab09cee96a8a1fe8270d7d0c6cbe3f37ee15b68afcb9383"
       },
       "app/workflows/workflow_legacy_transition.py": {
         "lines": 326,
         "sha256": "b3767ac219bf23f6841f9bae79223692177dce2173582297d967236291f92d60"
       },
       "app/workflows/workflow_operation_retry.py": {
-        "lines": 86,
-        "sha256": "94fb8b900a2913652af6832c7fa6df936036d85087676d62c78b02b40ea2a84b"
+        "lines": 88,
+        "sha256": "7bbea14b474ddd797c57d58b7bb1a8afeca204d1fefce98ab45fd75cf6db3f4a"
       },
       "app/workflows/workflow_protocol.py": {
         "lines": 258,
@@ -11914,6 +12204,18 @@
         "lines": 597,
         "sha256": "eb3efd78e39331c8fbb3f00dc07644ce3c6164cb57789d6900201fc4824c75d7"
       },
+      "deploy/observability/collector.yml": {
+        "lines": 42,
+        "sha256": "47252dd0235c558c809702329905e67b2dae547a4be2c60c559f34e4185acbd2"
+      },
+      "deploy/observability/metric-windows.rules.yml": {
+        "lines": 157,
+        "sha256": "bf010917731eae1151516a5738e79a82bb1734cbb508c5a66c51dbca18fafdf2"
+      },
+      "deploy/observability/prometheus.yml": {
+        "lines": 16,
+        "sha256": "5e2f30e5a9452fadebf29d70a1c838055c514e8cd4190d3d0067ff54632cd195"
+      },
       "deploy/sae/FEATURE_DESIGN_REPORT_13_CONFIGURABLE_PROMPT.md": {
         "lines": 66,
         "sha256": "c422f2a364d86bffcbca6e6a2b0261bac60b3c7ee9f79b290f6a1068c36ef4e8"
@@ -11947,16 +12249,20 @@
         "sha256": "9558bd39353af0530e360be1a017c8adbe360b1e046ce0b57287672c41ce2b74"
       },
       "deploy/sae/SAE_DEPLOYMENT_ARCHITECTURE.md": {
-        "lines": 922,
-        "sha256": "a1c03d4e860e8a1b7876b56ac1cfedd37ee0553180703d0b65d7e7f84ee303f4"
+        "lines": 926,
+        "sha256": "fd08bc53b037eef34eea6905518037b1baec4de8d9b65c83fc6f57f2836db0fd"
       },
       "deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md": {
-        "lines": 1523,
-        "sha256": "4e2af98cef277843425f25777a17ee0e12007eecc602d7f9b11ce811a4e4cea2"
+        "lines": 1549,
+        "sha256": "e49761daca516fc1b40981048c7e8cb748caa78b1aec640a642e5ef7307f83d0"
       },
       "deploy/sae/build-image.sh": {
         "lines": 102,
         "sha256": "15a650f88a160e9866e441505d225fe8a537e0eaf8865e37020264a0bbd4b5ef"
+      },
+      "deploy/sae/cleanup-migration-runner.sh": {
+        "lines": 77,
+        "sha256": "b3cf0a67ce0236a501f367be08039c577f4ca7500271259c9c96aad4feccc8fd"
       },
       "deploy/sae/configure-cdn.sh": {
         "lines": 26,
@@ -11980,15 +12286,15 @@
       },
       "deploy/sae/deploy-image.sh": {
         "lines": 142,
-        "sha256": "ae273ab97272786aac2e883a82d738b869b5bd38cac37869bf2569c1b75df587"
+        "sha256": "973667e022ab1019476ca35adb608bfc1600a323ea5fa16eef43ee65bf7bfe62"
       },
       "deploy/sae/deploy.sh": {
         "lines": 97,
-        "sha256": "11ba148f09b1fbc46a33348ce342bcb60b30b0f1698bbd8f7fb39ceec8bfada7"
+        "sha256": "11d2ea7668fae33b23fb6daeab2cd17fb6c08ea5084c14333b7164d2c09da3e8"
       },
       "deploy/sae/lib/aliyun.sh": {
-        "lines": 301,
-        "sha256": "5cf86404d66298ce607b1e9dad5f1bd78562926924d7b1b21e1904a5120973d8"
+        "lines": 313,
+        "sha256": "6c6adaec490181e8645f6f687925c0bf21ade069634e56f209f6d904205f7754"
       },
       "deploy/sae/lib/artifact.sh": {
         "lines": 72,
@@ -12011,8 +12317,8 @@
         "sha256": "aa327f9e85d490534e5aabb1b5344514c3225c820e17e9555d0a7a76914c62ba"
       },
       "deploy/sae/lib/config.sh": {
-        "lines": 195,
-        "sha256": "4bce059fd3235b1252b657a5f4a462ac6f7e2fcedafa95f32eac7f26ee661692"
+        "lines": 197,
+        "sha256": "e085ef00ea53d73216c4274a9f008476ae83672761aa6247199af05d37229809"
       },
       "deploy/sae/lib/env_config.sh": {
         "lines": 67,
@@ -12023,8 +12329,8 @@
         "sha256": "f0a9030e731d89d28266fc62aa5dc90c318b637dbc50b048a9ef6260cd643532"
       },
       "deploy/sae/lib/migration.sh": {
-        "lines": 885,
-        "sha256": "f015ac2eba0609ddda4af0ae7f15689547fdaec804da701b64137fd1a98081da"
+        "lines": 941,
+        "sha256": "fa59b30d83d4956d3b8d76b99b07190659983ab0f8fbedc5e3223faa1042d70b"
       },
       "deploy/sae/lib/migration_config.sh": {
         "lines": 213,
@@ -12040,7 +12346,7 @@
       },
       "deploy/sae/lib/preflight.sh": {
         "lines": 916,
-        "sha256": "b234d0cd4ae3064719b8ad4cd6c4020c31b52349bd8663eeefeec5198c80da1f"
+        "sha256": "e1750995f20be691cce5e39a92a298f38373ae8c3dd939c2c7e516c35f06bd87"
       },
       "deploy/sae/lib/record.sh": {
         "lines": 120,
@@ -12067,8 +12373,12 @@
         "sha256": "9a58f9390093a169d2e9567d20ced51de34e1bbbc8813e0dd0f173fa77762260"
       },
       "deploy/sae/run-deploy-container.sh": {
-        "lines": 50,
-        "sha256": "232e6109747c463f3339a5cbce020f0e6f1b28c940139bde5894cf7b21774a16"
+        "lines": 65,
+        "sha256": "816e5c32632ed9854764f13fe1c34fae90518754851888cbe4e8f569d8afce2f"
+      },
+      "deploy/sae/sae_delete_application.py": {
+        "lines": 90,
+        "sha256": "b75e44016d97e5afb5de1b79464812c737392d8f45a9840e459792391a79b36a"
       },
       "deploy/sae/tests/maintenance_mode_smoke.sh": {
         "lines": 438,
@@ -12084,15 +12394,19 @@
       },
       "deploy/sae/tests/refactor_smoke.sh": {
         "lines": 1541,
-        "sha256": "f859775ee0e7ade708add094e36620aa446520553aaa5c23c63b84d842c98215"
+        "sha256": "37a21c5a31c4fd186635e52774b1ea742e4b9780cf78e33264461e6a0336aac7"
+      },
+      "docker-compose.observability.yml": {
+        "lines": 49,
+        "sha256": "f561619ce89da0a07fc988bd588299dfcf8a0ee44001f12c6aee700d0f73499b"
       },
       "docker-compose.yml": {
-        "lines": 511,
-        "sha256": "467490d267f9bce57a0c8b5a6de5e866ac43d6b3bd885b5fcda09395b360002a"
+        "lines": 514,
+        "sha256": "29c306f70ec0b720eab742b2ab2987dd55076fabb90b567362dcd0716248f60f"
       },
       "documents/ASSET_STORAGE_OPERATIONS.md": {
-        "lines": 574,
-        "sha256": "088885837bf82ab8759e2909ee1262cc90f7e7be15036624e9109b7b58715df2"
+        "lines": 697,
+        "sha256": "1562d3d818544b1c9107b8f97451df129f6b83d66c477ad4d3d1794583359f49"
       },
       "documents/CDN_AGENT_GUIDE.md": {
         "lines": 126,
@@ -12143,16 +12457,16 @@
         "sha256": "a3a9f851edaffc9f3bb939598f3b779424602bf6a8d6a28bf3491af17393e2e4"
       },
       "documents/THREE_VJIA_INTEGRATION.md": {
-        "lines": 256,
-        "sha256": "bf8cd60bb5cd8dc9a20272aaa9d354ebf988ade8f69f8a60199882b572ff6312"
+        "lines": 269,
+        "sha256": "6684c2867e035a378344014ab444526f3bd4f0fea3b83d35da114e1e15ac826c"
       },
       "documents/ai_copywriting_setup.md": {
         "lines": 68,
         "sha256": "3cd28fa19a427d8f9f75600ed78766cdc50c2cd2ffa7051c77b0e74329e3625a"
       },
       "documents/database_locking_convention.md": {
-        "lines": 825,
-        "sha256": "ce8414222d2f57d9bceff261f2039382c391300d789fd8b41fae87322f5a6e24"
+        "lines": 887,
+        "sha256": "a104d408777012921d956bf1ccaa119b39ca64bd5f1780bf653c827ceda46fdd"
       },
       "documents/examples/copywriting_kb/copywriting_operations_experience.md": {
         "lines": 8,
@@ -12330,6 +12644,10 @@
         "lines": 166,
         "sha256": "29fbfd19f5cd4ecd2c349a1fa6ea73e8d866183c38f4aff4f86355074650861e"
       },
+      "migrations/versions/a8f3c1d9e620_merge_native_tracing_and_video_rate_.py": {
+        "lines": 21,
+        "sha256": "4da14e655486f0228cf50b03fbf3c212fbe6a5530746e100c5531cef379afb47"
+      },
       "migrations/versions/a9c3e1f7d520_type_token_ledger_events.py": {
         "lines": 93,
         "sha256": "cb9e117f4d31397cc89c09bcb235f516bf5aa127b5462981d595d3af30177a7d"
@@ -12498,6 +12816,10 @@
         "lines": 23,
         "sha256": "6ccb72ea53423f3c80272958beaea66b381e807bd107bb70015a56ed6fa116b4"
       },
+      "migrations/versions/c7a905e1d820_add_performance_archive.py": {
+        "lines": 104,
+        "sha256": "38422de592f4aed9e97329a0c6a0217b0fe20e3d6d3dfa36a09d5031eb1ff89f"
+      },
       "migrations/versions/c7e54d9a21bf_retire_three_vjia_provider.py": {
         "lines": 61,
         "sha256": "f1a448a15b96133e6da59a48a657eae4b24fc16ca815212404bd3961ff90b4d3"
@@ -12626,6 +12948,10 @@
         "lines": 38,
         "sha256": "ba6e62b31eb7c77a5f3e1502b641d19b3243627f33aaf3c935871b1d1c306f1d"
       },
+      "migrations/versions/d82f061ab930_add_workflow_archive.py": {
+        "lines": 161,
+        "sha256": "48367797e3c215167347bb3fe5e4913fbf88a92fee2126844ff4ac4da8ff3447"
+      },
       "migrations/versions/d8c4a1f2e930_snapshot_report_image_descriptions.py": {
         "lines": 29,
         "sha256": "63a5424d9e65c74e7821124aead56c45e0cca13a944e4d1229ba27fb88f2d3ad"
@@ -12730,6 +13056,10 @@
         "lines": 40,
         "sha256": "d9afe4332131dcec74821273daca2f2881fe0063886753e0202538ea898d6267"
       },
+      "migrations/versions/e9061b2c740a_add_archive_read_indexes.py": {
+        "lines": 53,
+        "sha256": "456e7f1cdf1705aa6aa438f3f52326804ea982e63f235c09570fc3001dfbf052"
+      },
       "migrations/versions/e9b4c2a7d610_scope_report_config_to_enterprise.py": {
         "lines": 137,
         "sha256": "d374d1c6196ca412bcbd97c279e66501474f496494f9abea1da91c99560ba25c"
@@ -12742,9 +13072,17 @@
         "lines": 22,
         "sha256": "d19bbc7ef06c09cb76a9a079444d409e024ed9017f9c18ce2ed37f21ec2b9849"
       },
+      "migrations/versions/f018a3c5d720_add_performance_retention.py": {
+        "lines": 75,
+        "sha256": "3c475e305f68161bc357943a9904811aa6672a11fbbad05576484ab8a16cb889"
+      },
       "migrations/versions/f0c1d2e3a4b5_add_workflow_foundation.py": {
         "lines": 611,
         "sha256": "61a94bcad07f95f2f7885b286878da2940254ce7616b51bb7dd33d4017d5c599"
+      },
+      "migrations/versions/f129c4d6e830_retire_legacy_performance_metrics.py": {
+        "lines": 72,
+        "sha256": "e105ba21b76767a7d7eba3843c45e816c86f0d7e6baaeebc0724966577a6030d"
       },
       "migrations/versions/f1a52b7c903d_group_delete_recovery.py": {
         "lines": 18,
@@ -12839,8 +13177,8 @@
         "sha256": "9a056ff3c7ff8f2ef44b88d79d5e0719f2a88a1b6b425cfaff2fd5ea00cd67fb"
       },
       "pyproject.toml": {
-        "lines": 81,
-        "sha256": "f7fae765343973f2a423ad11b92afb0ad2695151cde5ae005f813b2e5ee7b026"
+        "lines": 83,
+        "sha256": "a9fa089d10c00e41eadb1b7234b0a87c4f01980b95d2fb32d6d18a936354b40e"
       },
       "scripts/audit_3vjia_sdk_references.py": {
         "lines": 588,
@@ -12863,28 +13201,28 @@
         "sha256": "0d656d5b7a388798658278f088788c776b3fe5f8ea61d9efffad4a392b986fe9"
       },
       "scripts/create_stack.sh": {
-        "lines": 646,
-        "sha256": "20f0fe17efbf4df0d95c837088288e171cc268142d352487d16a4fe22f716426"
+        "lines": 660,
+        "sha256": "afc1d3db6ae7a2660cb4e065bedf1af07eba4f34e2d6e099a660e48840be361d"
       },
       "scripts/download_upgrade_replica.py": {
         "lines": 75,
         "sha256": "f29d9d001e764ae969d86ed6ef7efe70fc82e60afc87f61e9de880f395638cfc"
       },
       "scripts/e2e_desktop.py": {
-        "lines": 119,
-        "sha256": "6e26dabdad36e3df574521574f6752d45d49c67c727d8e24865c7d0850967f27"
+        "lines": 150,
+        "sha256": "a065c6e211ea8f9c02fa17eabaee5b758cbd1dca760dddb1864735fb3e96010e"
       },
       "scripts/e2e_report.py": {
-        "lines": 1472,
-        "sha256": "24a6768997c343b0b9ac17855a1a7d06a6f03fceedd0cfb2172f18e8a1fb5b05"
+        "lines": 1489,
+        "sha256": "df7fd92211c7d371157db81a1728e33ca266f45fcaf7b236962291bf08795b31"
       },
       "scripts/integration_converter.py": {
         "lines": 229,
         "sha256": "87c32a036941c01cb53ef67734de79e3cddf7cacdb3974f2455baf215a28b33c"
       },
       "scripts/integration_fixtures.py": {
-        "lines": 206,
-        "sha256": "8ae58185ed2227e22c464047379782ee6649965cca5a0db1759d39d273f140a4"
+        "lines": 214,
+        "sha256": "7edf2bdae1660bb262da0d3ca13fe164fa0203021009ba93f5459cc597c0ed9c"
       },
       "scripts/integration_services.py": {
         "lines": 127,
@@ -12899,8 +13237,8 @@
         "sha256": "4d4a09760de9c4ed90169aacbff5b750f81f3c1fa0a1ffb5f71e23cb53ea1f00"
       },
       "scripts/lib/upgrade_stack_ownership.sh": {
-        "lines": 98,
-        "sha256": "2edd843cad2edb9823aed69c90f14e02f842e24e0cf4de6996613becaa17da53"
+        "lines": 110,
+        "sha256": "b1ec6035f7111e6614a9b779b8bd5a66ca4d812a330708fd88a1df5487c3bdb3"
       },
       "scripts/local_client_url.py": {
         "lines": 89,
@@ -12915,8 +13253,8 @@
         "sha256": "e3354740676b1ed2428cb2b3efbcb4604ffd8f2fda79795cb9d82c4bc40ff1c0"
       },
       "scripts/prepare_integration_environment.py": {
-        "lines": 317,
-        "sha256": "7be19ae27954a862ec39011a26f2d5c4170f12522440ae95a4a2f017c446485d"
+        "lines": 328,
+        "sha256": "fd6ba8878cffbc8c7b4daf9d2417d6d21da5f88f4c5ae53a2fed8c22942d696c"
       },
       "scripts/probe_issue_28_storage.py": {
         "lines": 350,
@@ -12927,12 +13265,12 @@
         "sha256": "b06bc28bfd87ec872307c1d2b338d9de833d7d7316aa785b3dcc6912899131fa"
       },
       "scripts/regression_ci.py": {
-        "lines": 227,
-        "sha256": "54ab8ab7055495cc5a5d728bbbb77205552e62f4151f6172d48585cb9579cd98"
+        "lines": 231,
+        "sha256": "a7ecc2679f334a22f8f7cb1656a8da4ab138cd025a533d98ce89e0e48ae874ea"
       },
       "scripts/regression_profiles.py": {
-        "lines": 33,
-        "sha256": "6ec3ef4c9c299c0a8f9c874b4a9ced59e235581b7da8b9828b277eee52d2134a"
+        "lines": 34,
+        "sha256": "064b8ce818566aac14b9f86eabe0eefacbacd9b7f8ab95f48d35c210152edcd7"
       },
       "scripts/regression_report.py": {
         "lines": 510,
@@ -12947,40 +13285,40 @@
         "sha256": "7c13623ad30f585443e71b0d3936ea7b467e70531e7f88820a286640f6650b71"
       },
       "scripts/run_deployed_upgrade_gate.sh": {
-        "lines": 1547,
-        "sha256": "90bbf78285b317f7aa64811d1da0383b1315b95fa3e09738adbf05a3b0187b82"
+        "lines": 1637,
+        "sha256": "9ddc70ecd85bf14a8747f823d490a107883977b17860409b927aca83d7efbc08"
       },
       "scripts/run_design_report_real_provider_batch.sh": {
         "lines": 115,
         "sha256": "81208ebbeac3bfb0650162f575517a66c9fbd5d99969e8f5bd82440c04b9bac0"
       },
       "scripts/run_e2e_tests.sh": {
-        "lines": 590,
-        "sha256": "985a3945cb12950a7f5a9b26b82d652bf130ace03242c787ba77948759f2ce42"
+        "lines": 663,
+        "sha256": "06754321a2a19baf4670e3977fc60d6a1da57d61cf409e591452abc5d00c55ff"
       },
       "scripts/run_integration_regression.py": {
-        "lines": 312,
-        "sha256": "3366f025d0e045b0964058ff3bedf9c59182916df8b1a67bf0134ac71d183847"
+        "lines": 316,
+        "sha256": "f0f92303a1eb9ff75430628eb2eb2c931195cb7ab6afc69e7e43e4d0bb8bae6a"
       },
       "scripts/run_issue918_validation.sh": {
         "lines": 174,
-        "sha256": "50a799a9b092d93760add6372dbe9ac57775c1f860db014c8f8a96b0962c0fa6"
+        "sha256": "28613a5ff279e72164e635505834dbc8cd63bb2cf95ae5dd7c7f0ddf89da6080"
       },
       "scripts/run_postgres_tests.py": {
-        "lines": 617,
-        "sha256": "453a6284bca7a99453cfafde4711217497e26c5534a0cc55a3d491ba45734f57"
+        "lines": 646,
+        "sha256": "c850cc1982fffb51cac7600a293d88f9cc2079aa7433a96248624fddb8e32228"
       },
       "scripts/run_regression_groups.py": {
-        "lines": 692,
-        "sha256": "3a904f2c2ab2b02ded76462807c495bdc10fe50e0e8fa7b76e2eb4fc8233a1a8"
+        "lines": 705,
+        "sha256": "8d0e5c22fc604efde726faee20b717a75f5a2e1c7e07b2667294c152457d5f6f"
       },
       "scripts/run_smoke_tests.sh": {
         "lines": 268,
         "sha256": "fc291be4dd505dc90195448ce0960b8bb1725af2d07d2ac71dd5d6230aff2526"
       },
       "scripts/runbook.md": {
-        "lines": 1622,
-        "sha256": "999c417eeaab4ae9f8995a1bc48bb6562443835280366d32398cf4d8c7ef9e85"
+        "lines": 1926,
+        "sha256": "0c52891527f58696206e83e13b4b037ee9484c7bba21e274d5493e420148a35e"
       },
       "scripts/stack_ports.py": {
         "lines": 51,
@@ -13002,9 +13340,37 @@
         "lines": 139,
         "sha256": "10cc9791ef55b1123e41122d262b06127b3eb9f3971ec91b9401ccd31eac6ffc"
       },
+      "scripts/upgrade_snapshot.py": {
+        "lines": 91,
+        "sha256": "be79c1013769c03eb1b531a2e77f2473c3e901a8ac484e772e9949a10e3ad1b2"
+      },
+      "tests/browser/test_admin_payments_layout_browser.py": {
+        "lines": 351,
+        "sha256": "e90a5455d67b2bdea4f3e8d530f5cf014d45e2f65e4f710c4077165afebe0370"
+      },
+      "tests/browser/test_admin_sdk_layout_browser.py": {
+        "lines": 155,
+        "sha256": "dbb1c3bb6c9e6cd1e76ec761da1b2207346b8dbd0a9ae9de142d84e23bcfaca3"
+      },
+      "tests/browser/test_floor_plan_first_save_browser.py": {
+        "lines": 918,
+        "sha256": "2c85078d939cc39e3ea4a8fce13538dd597f8c439efb65aafc07ea895f7863e2"
+      },
+      "tests/browser/test_floor_plan_mobile_usability_browser.py": {
+        "lines": 687,
+        "sha256": "cc2ddc2c7cbdfb7868817958609d813d6f43a462efbca8bc49cfe99fc35dc340"
+      },
       "tests/documents/TEST_STRATEGY.md": {
-        "lines": 1105,
-        "sha256": "7ddba3234463c5caceb9110a33ca29a7f3bf642b1a3a92671a4032853b3655b8"
+        "lines": 1324,
+        "sha256": "00e134756537a919bffc2f99d7748770d700c6beec083439b77e99e68ae6fcc1"
+      },
+      "tests/e2e/workflow_submit_report.py": {
+        "lines": 375,
+        "sha256": "7e0a6fdb83cffd579fd0824dfe49d07c9e9c37ebf08a27c4ae623b06624bca02"
+      },
+      "tests/e2e/workflow_timing.py": {
+        "lines": 1174,
+        "sha256": "6832670202adbe2c1eb19a35917032c789adf8bd897430bc72f336ccb6785a65"
       },
       "tests/test_daily_report_member_api.py": {
         "lines": 819,
@@ -13017,6 +13383,18 @@
       "tests/test_enterprise_sales_metrics.py": {
         "lines": 357,
         "sha256": "ba98447aa01921018c2d8ad2c984fbe74ac7904b0361a00239d29d0f0d425861"
+      },
+      "tests/test_floor_plan_gateway.py": {
+        "lines": 1433,
+        "sha256": "7eee79ca6cb4d0abe21f73598eb564e4a3d0f92e015ee32e07b00e1eff60edba"
+      },
+      "tests/test_native_core_metrics.py": {
+        "lines": 706,
+        "sha256": "2669d320954fbf27bb026cab74d16889bf09ca37d758f290920398e3249fc686"
+      },
+      "tests/test_native_metrics_reader.py": {
+        "lines": 345,
+        "sha256": "4c594ee5aed079b909366d36bbb271df9cdee35d14f10c7c8ff319d14d8cd92a"
       },
       "tests/test_project_assignment.py": {
         "lines": 498,
@@ -13033,6 +13411,22 @@
       "tests/test_project_sales_stage_completion.py": {
         "lines": 543,
         "sha256": "3091d53dd8deb70d3a9332b74591a7d6222b0ee55976fcf5a9829412d1b99307"
+      },
+      "tests/test_three_vjia_runtime_postgres.py": {
+        "lines": 320,
+        "sha256": "bb2ddcfa373c82e3dcb1d737d155f052b638457d7437768690c069e4735a1d15"
+      },
+      "tests/test_three_vjia_sdk_admin.py": {
+        "lines": 467,
+        "sha256": "e0420dbb83a91ce7a9951674fe12ebf77ef808de6c56d86fd3835b82c035a3bb"
+      },
+      "tests/test_trace_capture.py": {
+        "lines": 1600,
+        "sha256": "436d1652c20fb4c1a066c74b9519069f752ce44fd6bc60082d5ee3ccfbe05ee8"
+      },
+      "tests/test_trace_capture_archive.py": {
+        "lines": 1876,
+        "sha256": "7cd8ad925f489c7e26fefbd3b650a9e9eb58d268832ab98b634e887013ed18e6"
       },
       "tests/test_video_billing_admission.py": {
         "lines": 599,
@@ -13067,50 +13461,50 @@
       "repository": "backend",
       "path": "app/assets/asset_api.py",
       "symbol": "complete_asset_upload_route",
-      "line": 519,
-      "sourceSha256": "ce5e78d416db3d44c0032a9cfa3c54aa14e76d8e85224b13db7c0a39be8ee357"
+      "line": 520,
+      "sourceSha256": "8d0a2b03424a4528926565282f650db990b1cf1fa088e94f2eca7f9a7381447f"
     },
     {
       "repository": "backend",
       "path": "app/assets/asset_api.py",
       "symbol": "copy_design_result_to_input_route",
-      "line": 472,
-      "sourceSha256": "ce5e78d416db3d44c0032a9cfa3c54aa14e76d8e85224b13db7c0a39be8ee357"
+      "line": 473,
+      "sourceSha256": "8d0a2b03424a4528926565282f650db990b1cf1fa088e94f2eca7f9a7381447f"
     },
     {
       "repository": "backend",
       "path": "app/assets/asset_api.py",
       "symbol": "create_asset_upload_intent",
-      "line": 402,
-      "sourceSha256": "ce5e78d416db3d44c0032a9cfa3c54aa14e76d8e85224b13db7c0a39be8ee357"
+      "line": 403,
+      "sourceSha256": "8d0a2b03424a4528926565282f650db990b1cf1fa088e94f2eca7f9a7381447f"
     },
     {
       "repository": "backend",
       "path": "app/assets/asset_api.py",
       "symbol": "delete_asset_route",
-      "line": 654,
-      "sourceSha256": "ce5e78d416db3d44c0032a9cfa3c54aa14e76d8e85224b13db7c0a39be8ee357"
+      "line": 656,
+      "sourceSha256": "8d0a2b03424a4528926565282f650db990b1cf1fa088e94f2eca7f9a7381447f"
     },
     {
       "repository": "backend",
       "path": "app/assets/asset_api.py",
       "symbol": "get_asset_route",
-      "line": 618,
-      "sourceSha256": "ce5e78d416db3d44c0032a9cfa3c54aa14e76d8e85224b13db7c0a39be8ee357"
+      "line": 620,
+      "sourceSha256": "8d0a2b03424a4528926565282f650db990b1cf1fa088e94f2eca7f9a7381447f"
     },
     {
       "repository": "backend",
       "path": "app/assets/asset_api.py",
       "symbol": "list_assets_route",
-      "line": 573,
-      "sourceSha256": "ce5e78d416db3d44c0032a9cfa3c54aa14e76d8e85224b13db7c0a39be8ee357"
+      "line": 575,
+      "sourceSha256": "8d0a2b03424a4528926565282f650db990b1cf1fa088e94f2eca7f9a7381447f"
     },
     {
       "repository": "backend",
       "path": "app/assets/asset_completion.py",
       "symbol": "complete_asset_upload",
-      "line": 261,
-      "sourceSha256": "8b1897ba2744dfad2bb7404538805986d95727ad539e28504ed4cf022d1a1e61"
+      "line": 272,
+      "sourceSha256": "acb3ee837b09c2c1a95f575ef329735950ea67bdcef2687517d2adfc835785d9"
     },
     {
       "repository": "backend",
@@ -13235,162 +13629,162 @@
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "accept_invitation_by_id",
-      "line": 1082,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1105,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "billing_catalog",
-      "line": 288,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 309,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "close_owned_payment",
-      "line": 855,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 878,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "create_subscription",
-      "line": 458,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 479,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "create_token_purchase",
-      "line": 601,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 625,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "current_workspace_management",
-      "line": 1141,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1164,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "decline_invitation_by_id",
-      "line": 1104,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1127,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "invite_workspace_member",
-      "line": 1026,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1049,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "payment_detail",
-      "line": 753,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 776,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "payment_history",
-      "line": 893,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 916,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "payment_response",
-      "line": 120,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 126,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "pending_token_purchase_count",
-      "line": 207,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 214,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "receive_wechat_event",
-      "line": 1216,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1239,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "received_workspace_invitations",
-      "line": 1055,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1078,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "refreshed_checkout_response",
-      "line": 152,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 158,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "refund_history",
-      "line": 971,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 994,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "refund_response",
-      "line": 179,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 186,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "remove_member",
-      "line": 1200,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1223,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "request_payment_refund",
-      "line": 920,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 943,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "resume_owned_payment",
-      "line": 778,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 801,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "revoke_outgoing_invitation",
-      "line": 1124,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1147,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "serialize_billing_order_creation",
-      "line": 197,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 204,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
       "path": "app/billing/billing_api.py",
       "symbol": "wechat_pay_notification",
-      "line": 1393,
-      "sourceSha256": "2f5d77d1beaee7d2e979f4254d7db6359b6d5fa9ec07b349eb0e972c039e6f46"
+      "line": 1440,
+      "sourceSha256": "761d8db738b74bd3c293bc7a6d6eb2d74b056c52ce1ad3c3795d0832d13e496b"
     },
     {
       "repository": "backend",
@@ -13662,8 +14056,8 @@
       "repository": "backend",
       "path": "app/core/rate_limit.py",
       "symbol": "enforce_rate_limit",
-      "line": 25,
-      "sourceSha256": "7ddc63f2adb814f7bda14894b869c79cdb136a436aef717709ee03d8254a559a"
+      "line": 30,
+      "sourceSha256": "ba064a7da5c531fbe4d3634968f2cb8591c035a7b6ffe0c245397b0ee6f65486"
     },
     {
       "repository": "backend",
@@ -13704,36 +14098,43 @@
       "repository": "backend",
       "path": "app/floor_plans/before_assets.py",
       "symbol": "import_before_asset",
-      "line": 88,
-      "sourceSha256": "9d3a428e01b8601451d6d9a8520c871b0917107b426a6d3427986abad519473b"
+      "line": 90,
+      "sourceSha256": "8267fa035a40caef68ee39e07908a757312cc53a15016de2987afa6e29f88b4f"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/editor_entry.py",
       "symbol": "current_editor_model",
-      "line": 37,
-      "sourceSha256": "d272cc2626d1a55e21efaf4b5b01c392b7436f53a0016c2a1520b5155aae388b"
+      "line": 38,
+      "sourceSha256": "d31b6f0fde8e2cae2661d1484ecdb820a59c6d45cf972fef202738d9a65ad1c8"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/editor_entry.py",
       "symbol": "prepare_editor_entry",
-      "line": 182,
-      "sourceSha256": "d272cc2626d1a55e21efaf4b5b01c392b7436f53a0016c2a1520b5155aae388b"
+      "line": 183,
+      "sourceSha256": "d31b6f0fde8e2cae2661d1484ecdb820a59c6d45cf972fef202738d9a65ad1c8"
+    },
+    {
+      "repository": "backend",
+      "path": "app/floor_plans/gateway.py",
+      "symbol": "gateway_client",
+      "line": 131,
+      "sourceSha256": "3ec691578a1dad415caab64e1e932b59855656adbcfcb5630b698031c757e96c"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/gateway.py",
       "symbol": "relay",
-      "line": 263,
-      "sourceSha256": "6a309bc070989064e54458325cc3449bbfc59f57e18ba35cfc854322af137599"
+      "line": 278,
+      "sourceSha256": "3ec691578a1dad415caab64e1e932b59855656adbcfcb5630b698031c757e96c"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/gateway.py",
       "symbol": "upload",
-      "line": 794,
-      "sourceSha256": "6a309bc070989064e54458325cc3449bbfc59f57e18ba35cfc854322af137599"
+      "line": 813,
+      "sourceSha256": "3ec691578a1dad415caab64e1e932b59855656adbcfcb5630b698031c757e96c"
     },
     {
       "repository": "backend",
@@ -13760,92 +14161,92 @@
       "repository": "backend",
       "path": "app/floor_plans/group_recovery.py",
       "symbol": "enqueue_group_deletion",
-      "line": 36,
-      "sourceSha256": "63ab576a2cb983ecbc298aa38f32d389b20c251b08aa8bcfc80941295e867494"
+      "line": 93,
+      "sourceSha256": "e0d70f93742c15216169a055c0467c8881e120c29b1dad8c8a43c7ba87b61a57"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_recovery.py",
       "symbol": "resume_group_deletion",
-      "line": 172,
-      "sourceSha256": "63ab576a2cb983ecbc298aa38f32d389b20c251b08aa8bcfc80941295e867494"
+      "line": 243,
+      "sourceSha256": "e0d70f93742c15216169a055c0467c8881e120c29b1dad8c8a43c7ba87b61a57"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "delete_work",
-      "line": 821,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 830,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "deletion_view",
-      "line": 760,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 769,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "finalize_work_views",
-      "line": 401,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 410,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "get_work",
-      "line": 553,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 562,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "list_works",
-      "line": 294,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 295,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "move_work",
-      "line": 721,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 730,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "readable_work",
-      "line": 503,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 512,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "rename_work",
-      "line": 581,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 590,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "resolve_entry_work",
-      "line": 272,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 273,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "work_deletion_status",
-      "line": 803,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 812,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
       "path": "app/floor_plans/group_works.py",
       "symbol": "work_workflows",
-      "line": 634,
-      "sourceSha256": "715630de22bb490983450bb0317b534aa360898fb751aeed4a3995c1d6bea773"
+      "line": 643,
+      "sourceSha256": "5984fc50ab68fea828dd2c67537c62045c32fe018dedbd193759834f4a34ae30"
     },
     {
       "repository": "backend",
@@ -13900,57 +14301,57 @@
       "repository": "backend",
       "path": "app/identity/api.py",
       "symbol": "douyin_login",
-      "line": 474,
-      "sourceSha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+      "line": 483,
+      "sourceSha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
     },
     {
       "repository": "backend",
       "path": "app/identity/api.py",
       "symbol": "get_user_profile",
-      "line": 731,
-      "sourceSha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+      "line": 740,
+      "sourceSha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
     },
     {
       "repository": "backend",
       "path": "app/identity/api.py",
       "symbol": "login_user",
-      "line": 243,
-      "sourceSha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+      "line": 244,
+      "sourceSha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
     },
     {
       "repository": "backend",
       "path": "app/identity/api.py",
       "symbol": "logout_user",
-      "line": 703,
-      "sourceSha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+      "line": 712,
+      "sourceSha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
     },
     {
       "repository": "backend",
       "path": "app/identity/api.py",
       "symbol": "refresh_user_token",
-      "line": 650,
-      "sourceSha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+      "line": 659,
+      "sourceSha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
     },
     {
       "repository": "backend",
       "path": "app/identity/api.py",
       "symbol": "register_user",
-      "line": 134,
-      "sourceSha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+      "line": 135,
+      "sourceSha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
     },
     {
       "repository": "backend",
       "path": "app/identity/api.py",
       "symbol": "update_user_profile",
-      "line": 742,
-      "sourceSha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+      "line": 751,
+      "sourceSha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
     },
     {
       "repository": "backend",
       "path": "app/identity/api.py",
       "symbol": "wechat_login",
-      "line": 313,
-      "sourceSha256": "928f5076a754005f2b290c056110c9fb6142f044ffa7f17c31d5fd6b0c48005c"
+      "line": 314,
+      "sourceSha256": "e6ad13d9c58a1fc5c2ce92f6cdabf7620ab7021b4748a099aec50b3bc5fbccd5"
     },
     {
       "repository": "backend",
@@ -13991,15 +14392,15 @@
       "repository": "backend",
       "path": "app/identity/wechat_auth.py",
       "symbol": "exchange_login_code",
-      "line": 69,
-      "sourceSha256": "376b93999c3c39eb0ae3fac442206edd4bc8f8005f5befd1dcb44af338d377fb"
+      "line": 75,
+      "sourceSha256": "1e6f737110d43fbedfaefa0bbf3d4070db1adaa0052b0fa4c41a09f92f788d68"
     },
     {
       "repository": "backend",
       "path": "app/identity/wechat_auth.py",
       "symbol": "exchange_phone_code",
-      "line": 96,
-      "sourceSha256": "376b93999c3c39eb0ae3fac442206edd4bc8f8005f5befd1dcb44af338d377fb"
+      "line": 103,
+      "sourceSha256": "1e6f737110d43fbedfaefa0bbf3d4070db1adaa0052b0fa4c41a09f92f788d68"
     },
     {
       "repository": "backend",
@@ -14082,8 +14483,8 @@
       "repository": "backend",
       "path": "app/persistence/db_models.py",
       "symbol": "TokenLedgerEntry",
-      "line": 2158,
-      "sourceSha256": "58e4a7b31729ea4ecc3a9ec354f6c2b8738eddc3cbaf5b7f89ddd1a5ea6fcf8c"
+      "line": 2309,
+      "sourceSha256": "1449b1264fefb956430b328ee85f40b69727a95f6a692ebf169aa07a58304071"
     },
     {
       "repository": "backend",
@@ -14180,113 +14581,113 @@
       "repository": "backend",
       "path": "app/worker.py",
       "symbol": "delete_design_job_task",
-      "line": 586,
-      "sourceSha256": "42f575621e4c90ccc5c4413a558e8164940e236c579be432fb56a31045bedf0c"
+      "line": 723,
+      "sourceSha256": "537d091a76ef07415195008ca8cbb857bd40328c962d6fd4ca8e70665ceb03d6"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "create_design_job",
-      "line": 1105,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1109,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "create_design_job_quote",
       "line": 1074,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "create_workflow",
-      "line": 1229,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1234,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "delete_design_job",
-      "line": 1328,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1334,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "download_design_presentation",
-      "line": 1366,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1372,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "download_design_result",
-      "line": 1674,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1680,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "get_design_job",
-      "line": 1469,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1475,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "get_workflow",
-      "line": 1484,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1490,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "list_design_jobs",
-      "line": 1497,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1503,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "list_workspace_design_jobs",
-      "line": 1591,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1597,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "move_design_job_route",
-      "line": 1574,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1580,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "retry_failed_design_job",
-      "line": 1264,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1269,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/api.py",
       "symbol": "view_design_report",
-      "line": 1405,
-      "sourceSha256": "fc57b9333202cba76ecc71668c1020e9e21db22103922dc5635b93469c1bee9e"
+      "line": 1411,
+      "sourceSha256": "bb68f8cf73ea78a17ccca6ee50c5c78e163120d0b5757746f48441dfa8b28d72"
     },
     {
       "repository": "backend",
       "path": "app/workflows/design_job.py",
       "symbol": "delete_terminal_design_job",
-      "line": 487,
-      "sourceSha256": "89326429c743d6065903faee58c6e678a2071c3ec8a4b669402eddf85601edc0"
+      "line": 493,
+      "sourceSha256": "c90ec6aea10285e5d2a8e864bb4b831d890af5e906e3ea37b5fe07346c42ef55"
     },
     {
       "repository": "backend",
       "path": "app/workflows/design_job.py",
       "symbol": "reconcile_claimed_design_job_deletions",
-      "line": 770,
-      "sourceSha256": "89326429c743d6065903faee58c6e678a2071c3ec8a4b669402eddf85601edc0"
+      "line": 776,
+      "sourceSha256": "c90ec6aea10285e5d2a8e864bb4b831d890af5e906e3ea37b5fe07346c42ef55"
     },
     {
       "repository": "backend",
@@ -14306,8 +14707,8 @@
       "repository": "backend",
       "path": "app/workflows/operations/design_report/workflow_report_publication.py",
       "symbol": "render_published_workflow_report",
-      "line": 1060,
-      "sourceSha256": "20f4ea5ce7fc682ad5ce8f5613b64420962dfae7bceaa831bf55b10c7458a83d"
+      "line": 1089,
+      "sourceSha256": "c7d18703f8d4c8043898f20ba70890e388f968e4320aee070aa8f9550116f459"
     },
     {
       "repository": "backend",
@@ -14320,22 +14721,22 @@
       "repository": "backend",
       "path": "app/workflows/submissions/workflow_submission_retry.py",
       "symbol": "retry_workflow_job",
-      "line": 187,
-      "sourceSha256": "00a35deb0053ed3adf9315b2fe67acc5a93d501fa7194471a7485a6e2bfb7597"
+      "line": 188,
+      "sourceSha256": "5d6c3db81ad8910194d00ce1ff3edc0b8c507996eee9cfa6d4a4977cadf4fb54"
     },
     {
       "repository": "backend",
       "path": "app/workflows/workflow_admission.py",
       "symbol": "admit_legacy_image_compatibility_job",
-      "line": 2867,
-      "sourceSha256": "c9bed87dfbaa4d492bda12b532701e6585c829ea4e7d47cdfe1179ee375c6c7e"
+      "line": 2872,
+      "sourceSha256": "6f6425cc2f64d81a5ac5c6cd335d205900b4ac7d7eeee7dde1171788c3079e2a"
     },
     {
       "repository": "backend",
       "path": "app/workflows/workflow_admission.py",
       "symbol": "admit_workflow_job",
-      "line": 3301,
-      "sourceSha256": "c9bed87dfbaa4d492bda12b532701e6585c829ea4e7d47cdfe1179ee375c6c7e"
+      "line": 3308,
+      "sourceSha256": "6f6425cc2f64d81a5ac5c6cd335d205900b4ac7d7eeee7dde1171788c3079e2a"
     },
     {
       "repository": "backend",

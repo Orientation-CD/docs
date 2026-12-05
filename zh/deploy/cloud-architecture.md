@@ -45,6 +45,8 @@ flowchart LR
 
 私有下载使用新签发的 OSS URL。直传使用公网 OSS S3 endpoint 和全部 POST 字段；公共分发仅限批准的 public 前缀。CDN 域名不能替代 `S3_PRESIGN_ENDPOINT`，签名绑定请求 host。旧文档把私有 CDN 当作普遍已启用功能；应以目标 namespace 的实际配置为准。
 
+生产 API 的 ESA 站点已启用浏览器到边缘的 HTTP/2，网络维护时保留。编辑器 gateway 并发请求曾受到 HTTP/1.1 每 origin 连接上限影响，出现秒级浏览器排队。该设置描述这段传输边界，不代表所有内部服务连接都使用 HTTP/2。[权威架构说明](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/SAE_DEPLOYMENT_ARCHITECTURE.md#L111)。
+
 ## 配置与兼容边界
 
 云端 Envs、Secret/ConfigMap 引用和运行设置决定部署行为；开发者 `.env` 只是本地工具输入。环境变更使用完整数组读取、合并、漂移校验流程，保留无关配置。
@@ -53,7 +55,9 @@ flowchart LR
 
 ## 数据与观测生命周期
 
-对象生命周期策略须保留已准入输入版本和已发布依赖，不能只关注临时上传前缀。SQL 归档 receipt 可在 Asset 删除后继续负责迟到复制回执，不能为省存储批量删除。Redis 性能历史按分钟／日有界保留并归属发布版本；丢失时显示不可用／覆盖不全，不能伪造零历史。资金账本和耐久执行图仍以 SQL 为准。
+对象生命周期策略须保留已准入输入版本和已发布依赖，不能只关注临时上传前缀。SQL 归档 receipt 可在 Asset 删除后继续负责迟到复制回执，不能为省存储批量删除。运行指标与私有归档已有各自的存储归属和生命周期，应读[可观测性](/zh/backend/observability)，不再沿用已移除的 Redis 性能历史模型。遥测缺失显示不可用/覆盖不全，不能伪造零历史。资金账本和耐久执行图仍以 SQL 为准。
+
+视频 spool 是每个 submit 副本上的临时本地数据。清理同时要求已提交终态归属和本地 writer 排除，不删除源 Asset 或发布 MP4。监控磁盘 bytes 与 inodes，不能假设队列级 cron 能触达所有副本本地盘。见[视频清理证明](/zh/backend/video#local-spool)。
 
 ## 先确认实际用户群体，再选择保护级别
 
@@ -61,12 +65,12 @@ flowchart LR
 
 三维家增加不可变 H5 release 根和独立数据库 SDK 配置。API/H5 的发布/API origin 与 release 摘要须一致；更新 `versions.json` 不等于数据库激活。单一维护实例通过同一实际文件锁负责发布/GC。Redis 账号协调状态可由当前数据库凭据重建；恢复旧 Redis 快照后，放流前必须清除本 SDK 命名空间的旧状态，不能信任旧 ready token。
 
-源码：[deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md) · [app/three_vjia/account_credentials.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/three_vjia/account_credentials.py) · [app/three_vjia/maintenance.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/three_vjia/maintenance.py)。
+源码：[deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md) · [app/three_vjia/account_credentials.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/three_vjia/account_credentials.py) · [app/three_vjia/maintenance.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/three_vjia/maintenance.py)。
 
 ## 源码依据
 
 已按[本文档记录的源码版本](/zh/reference/source-revisions)核对；实际运行配置与云端启用状态需要单独确认。
 
-- [SAE 架构契约](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/SAE_DEPLOYMENT_ARCHITECTURE.md)
-- [环境与发布手册](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md)
-- [不可变镜像部署](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/deploy-image.sh)
+- [SAE 架构契约](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/SAE_DEPLOYMENT_ARCHITECTURE.md)
+- [环境与发布手册](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md)
+- [不可变镜像部署](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/deploy-image.sh)

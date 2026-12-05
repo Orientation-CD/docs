@@ -20,8 +20,10 @@ The language selector writes `admin_language` and reloads the page. This prefere
 
 ## First SDK configuration
 
-After login, ThreeVjia SDK is a separate menu at `/admin/three-vjia-sdk`. Startup creates missing inactive floor-plan/shared-image defaults; it does not upload, activate or prove availability of a supplier release/account. Follow [provider and SDK setup](/admin/providers) and the [publication runbook](/deploy/sae-deployment) before enabling the product. The administrator cookie/CSRF boundary is unchanged; customer bearer tokens cannot activate a release.
+After login, open **ThreeVjia management** at `/admin/three-vjia-sdk`. Startup creates missing inactive floor-plan/shared-image defaults; it does not upload, activate or prove availability of a supplier release/account. The page has Connection, Releases and Loading status tabs. Saving connection settings retains the current active release; a first save without an active release also activates the latest published release. A separate confirmed activation chooses a new version, and loading evidence covers only the serving process.
+
+Follow the [ThreeVjia management tutorial](/admin/three-vjia) and [publication runbook](/deploy/sae-deployment) before enabling the product. The administrator cookie/CSRF boundary is unchanged; customer bearer tokens cannot activate a release.
 
 ---
 
-Source evidence · backend `749e82df`: [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/main.py) · [app/admin/auth.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/auth.py) · [app/identity/admin_sessions.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/identity/admin_sessions.py).
+Source evidence · backend `9f0b9376`: [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/main.py) · [app/admin/auth.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/auth.py) · [app/identity/admin_sessions.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/identity/admin_sessions.py).

@@ -23,16 +23,18 @@ API key 使用稳定配置加密密钥静态加密。密码输入留空保留已
 3. 在[计费](/zh/admin/billing)配置 Feature 价格、开放状态与套餐授权。
 4. 在授权环境验证对应产品。
 
-保存凭据不等于真实供应商验收。已接受任务保留冻结服务商配置。[服务商集成政策](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/documents/MODEL_PROVIDER_INTEGRATION_POLICY.md)要求供应商协议差异封装在 adapter 内。
+保存凭据不等于真实供应商验收。已接受任务保留冻结服务商配置。[服务商集成政策](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/documents/MODEL_PROVIDER_INTEGRATION_POLICY.md)要求供应商协议差异封装在 adapter 内。
 
 ## 三维家使用独立 SDK 配置
 
-新的三维家准入不再选择旧 Provider 模型。`/admin/three-vjia-sdk` 通过 `ThreeVjiaSDKConfiguration` 激活不可变 `ThreeVjiaRelease`，记录 release/契约身份、超时与账号凭据。上传 H5 或修改 `versions.json` 不等于激活。事务重新核对 AVAILABLE 摘要和 `expected_generation`；替换凭据还要求当前凭据版本。旧表单返回 `SDK_CONFIGURATION_CHANGED`，应重新读取。
+新的三维家准入使用 `/admin/three-vjia-sdk` 的**三维家管理**，不再选择旧 Provider 模型。它通过 `ThreeVjiaSDKConfiguration` 激活不可变 `ThreeVjiaRelease`，记录 release/契约身份、超时与账号凭据。连接配置、版本管理和加载状态三个标签保留同一个核对修订的激活表单。保存连接保持当前版本；尚无激活版本时，首次保存也会激活最新版本。上传 H5 或修改 `versions.json` 不等于激活数据库配置。操作步骤与进程加载证据见独立[三维家管理教程](/zh/admin/three-vjia)。
+
+事务重新核对 AVAILABLE 摘要和 `expected_generation`，替换凭据还要求当前凭据修订。旧表单返回 `SDK_CONFIGURATION_CHANGED`，应重新读取。
 
 安装核验为同一供应商账号的 access/refresh 整对，留空保留现有凭据。网络准备发生在短 SQL 锁之外；提交后的通知只用于预热，失败不撤销数据库激活。自动续期由唯一账号所有者负责，先加密持久化后继整对，再发布 ready。已派发但结果不确定的续期不能重放旧 refresh token，应按固定版本 runbook 重新安装已核验的同账号整对。见[户型运行时](/zh/backend/floor-plans)与[部署](/zh/deploy/sae-deployment)。
 
-源码：[admin_activate_three_vjia_sdk](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/three_vjia_sdk.py#L153) · [app/three_vjia/account_credentials.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/three_vjia/account_credentials.py)。
+源码：[admin_activate_three_vjia_sdk](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/three_vjia_sdk.py#L153) · [app/three_vjia/account_credentials.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/three_vjia/account_credentials.py)。
 
 ---
 
-代码依据 · backend `749e82df`: [app/admin/providers.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/providers.py) · [app/providers/provider_configuration.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/providers/provider_configuration.py) · [app/templates/admin/provider.html](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/templates/admin/provider.html).
+代码依据 · backend `9f0b9376`: [app/admin/providers.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/providers.py) · [app/providers/provider_configuration.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/providers/provider_configuration.py) · [app/templates/admin/provider.html](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/templates/admin/provider.html).

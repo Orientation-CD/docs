@@ -38,4 +38,4 @@ API 启动时使用 `ADMIN_PHONE` 与 `ADMIN_PASSWORD` 创建配置的管理员�
 
 ---
 
-代码依据 · backend `749e82df`: [scripts/runbook.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/runbook.md) · [scripts/create_stack.sh](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/create_stack.sh) · [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/main.py).
+代码依据 · backend `9f0b9376`: [scripts/runbook.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md) · [scripts/create_stack.sh](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/create_stack.sh) · [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/main.py).

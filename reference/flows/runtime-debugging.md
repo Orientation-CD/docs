@@ -20,7 +20,7 @@ flowchart LR
   SUBMIT --> CHILD[Bounded PPTX / video subprocess]
 ```
 
-Open [app/worker.py → SubmitWorkerSettings](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/worker.py#L1005) and [app/worker.py → PollWorkerSettings](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/worker.py#L1039) side by side. Both worker processes share SQL/storage/settings, but consume different ARQ queues and register different jobs/cron functions. A healthy HTTP server does not prove either worker is running. Redis being reachable does not prove an admission message was consumed. A provider task existing does not prove its output was verified into our storage.
+Open [app/worker.py → SubmitWorkerSettings](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/worker.py#L1279) and [app/worker.py → PollWorkerSettings](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/worker.py#L1314) side by side. Both worker processes share SQL/storage/settings, but consume different ARQ queues and register different jobs/cron functions. A healthy HTTP server does not prove either worker is running. Redis being reachable does not prove an admission message was consumed. A provider task existing does not prove its output was verified into our storage.
 
 When reading Python, distinguish `request.app.state` (resources of this API process), worker `ctx` (resources initialized for that worker), and an `AsyncSession` (one SQL session/transaction). They refer to separate process state, not a global JavaScript-style store shared with the phone.
 
@@ -28,11 +28,11 @@ When reading Python, distinguish `request.app.state` (resources of this API proc
 
 ### Liveness: is this HTTP process responding? {#health-live}
 
-`GET /health/live` has no mobile button or Bearer dependency. Deployment probes/operators invoke [app/core/health_api.py → live](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/health_api.py#L12), which simply returns `{"status":"ok"}`. It does not query SQL, Redis, model services, object storage or workers. Its lack of dependency I/O is deliberate: a dependency outage should not make the process appear dead and trigger pointless restart loops.
+`GET /health/live` has no mobile button or Bearer dependency. Deployment probes/operators invoke [app/core/health_api.py → live](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/health_api.py#L12), which simply returns `{"status":"ok"}`. It does not query SQL, Redis, model services, object storage or workers. Its lack of dependency I/O is deliberate: a dependency outage should not make the process appear dead and trigger pointless restart loops.
 
 ### Readiness: can this API reach Redis and its database? {#health-ready}
 
-`GET /health/ready` is also public and probe/operator-triggered. [app/core/health_api.py → ready](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/health_api.py#L18) pings `request.app.state.redis`, then opens the configured DB session factory and performs `SELECT count(*) FROM users`. It returns `{"status":"ok"}` on success. Any exception logs request ID, dependency label and exception type, then returns `503 DEPENDENCY_UNAVAILABLE`. The query also helps expose a missing expected schema, not merely a successful TCP connection.
+`GET /health/ready` is also public and probe/operator-triggered. [app/core/health_api.py → ready](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/health_api.py#L18) pings `request.app.state.redis`, then opens the configured DB session factory and performs `SELECT count(*) FROM users`. It returns `{"status":"ok"}` on success. Any exception logs request ID, dependency label and exception type, then returns `503 DEPENDENCY_UNAVAILABLE`. The query also helps expose a missing expected schema, not merely a successful TCP connection.
 
 Readiness does not validate a provider's credits, published legal documents, subscription grants, active Feature/model configuration, a phone's upload domain, converter binaries or worker liveness. A newcomer can get 200 here and still legitimately fail the first task. Follow the separate entitlement/upload/worker checks in [onboarding](/get-started/quickstart).
 
@@ -47,7 +47,7 @@ Readiness does not validate a provider's credits, published legal documents, sub
 | Output | Public output binding, Asset ID, exact object version/hash | Proves persisted result identity rather than a temporary URL |
 | Financial state | Job token state and related ledger reasons | Distinguishes reservation, successful consumption and failure release |
 
-[app/workflows/workflow_diagnostic_execution.py → execution_diagnostics](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_diagnostic_execution.py#L116) attaches execution identity across workflow phases. Follow its source and the Admin diagnostic page rather than dumping full provider envelopes. Credentials, refresh/access tokens, invitation bearers, signed query URLs and raw private content are not necessary for routine checkpoint comparison.
+[app/workflows/workflow_diagnostic_execution.py → execution_diagnostics](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_diagnostic_execution.py#L117) attaches execution identity across workflow phases. Follow its source and the Admin diagnostic page rather than dumping full provider envelopes. Credentials, refresh/access tokens, invitation bearers, signed query URLs and raw private content are not necessary for routine checkpoint comparison.
 
 ## Read-only SQL trace from a public Job ID {#sql-trace}
 
@@ -78,13 +78,13 @@ ORDER BY d.port_name, d.position;
 ROLLBACK;
 ```
 
-The all-zero-like UUID is a placeholder: no row simply means you did not select an actual local Job. Source definitions: [app/persistence/db_models.py → DesignJob](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/persistence/db_models.py#L2308), [app/persistence/db_models.py → WorkflowRun](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/persistence/db_models.py#L2521) and [app/persistence/db_models.py → DesignJobSubmission](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/persistence/db_models.py#L2992). Asset/typed subclasses and output bindings are in [the data model](/reference/data-model). A run may have multiple operations/submissions; do not assume the first SQL row is the whole report. Report included children are separate Jobs linked by `workflow_generated_sources` and `parent_workflow_id`.
+The all-zero-like UUID is a placeholder: no row simply means you did not select an actual local Job. Source definitions: [app/persistence/db_models.py → DesignJob](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/persistence/db_models.py#L2459), [app/persistence/db_models.py → WorkflowRun](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/persistence/db_models.py#L2672) and [app/persistence/db_models.py → DesignJobSubmission](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/persistence/db_models.py#L3143). Asset/typed subclasses and output bindings are in [the data model](/reference/data-model). A run may have multiple operations/submissions; do not assume the first SQL row is the whole report. Report included children are separate Jobs linked by `workflow_generated_sources` and `parent_workflow_id`.
 
 For an unstarted Submission, inspect its committed `workflow_outbox_events` by `aggregate_id = submission_id` and `processed_at`. For an apparently stuck running provider, inspect its current generation and request/acceptance/staged evidence before deciding whether any retry is safe. Do not expose encrypted envelopes or manually edit a lease, status or ledger row to “unstick” the task.
 
 ## Follow input preparation before a Job exists {#input-preparation-trace}
 
-A failed create request can have **no Job ID yet**, while a durable archive receipt exists. Start from request ID and selected Asset IDs rather than treating the absence of a queued Job as lost payment evidence. Stages include `input_prepare`, `input_validate`, `input_validation_commit`, `input_archive_claim`, `input_archive_lookup`, `input_archive_lease`, `input_archive_copy`, `input_archive_recover`, `input_archive_verify` and `input_archive_publish`. See [app/core/request_stages.py → request_stage](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/request_stages.py#L95) and [app/assets/asset_input_archival.py → archive_direct_input](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py#L581).
+A failed create request can have **no Job ID yet**, while a durable archive receipt exists. Start from request ID and selected Asset IDs rather than treating the absence of a queued Job as lost payment evidence. Stages include `input_prepare`, `input_validate`, `input_validation_commit`, `input_archive_claim`, `input_archive_lookup`, `input_archive_lease`, `input_archive_copy`, `input_archive_recover`, `input_archive_verify` and `input_archive_publish`. See [app/core/request_stages.py → request_stage](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/request_stages.py#L244) and [app/assets/asset_input_archival.py → archive_direct_input](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py#L598).
 
 ```sql
 \set asset_id '00000000-0000-0000-0000-000000000002'
@@ -100,31 +100,33 @@ ROLLBACK;
 
 READY + COMPLETED receipt is prepared input, not accepted paid work. Final ACTIVE/no-expiry and exclusive Job/pin/ledger/outbox commit occurs later. Preserve source/destination evidence when a copy acknowledgement is unknown; do not remove the receipt or change status. A completed-history repair is a separate explicit dry-run-first command, not a generic fix for failed/running jobs.
 
-## Connect aggregate performance to one safe trace {#performance-trace}
+## Connect native metrics to a private trace {#performance-trace}
 
 ```mermaid
 flowchart LR
-  HTTP[HTTP paired request stages] --> L[Safe correlated stage logs]
-  W[Worker operation/provider/generation] --> L
-  HTTP --> M[Process-local duration aggregates]
-  W --> M
-  M --> F[Replay-safe background batch]
-  F --> R[(Redis minute48h and day14d)]
-  R --> H[Complete UTC24h or7d comparison]
-  H --> C[Matching workflow config build outcome]
-  C --> E[Up to10 recent/active Job entry links]
-  E --> L
+  A[API and workers] --> M[OpenTelemetry core metrics]
+  M --> C[OTLP Collector]
+  C --> P[(Prometheus seven-day windows)]
+  P --> D[Performance trends and stage statistics]
+  A --> T[Fixed sampling or scoped Spans]
+  T --> Q[Bounded publication and observation clocks]
+  Q --> S[(SQL metadata and private objects)]
+  D --> E[Select endpoint build and interval]
+  E --> S
 ```
 
-| Source | What to prove |
+| Source | Boundary to verify |
 | --- | --- |
-|[app/core/request_stages.py → request_stage](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/request_stages.py#L95)|Properly paired platform boundaries and safe request→Job correlation, without private payloads.|
-|[app/core/execution_performance.py → observe_on_commit](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/execution_performance.py#L68)|Only committed outcomes contribute; rollback cannot produce successful operation/Job timing.|
-|[app/core/performance_history.py → PerformanceHistory](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/performance_history.py#L375)|Bounded local aggregates, immutable replay-safe batches, producer coverage and gap evidence.|
-|[app/core/performance_reports.py → build_history_performance_report](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/performance_reports.py#L292)|Complete equal UTC windows, no fabricated zero/missing/tail bounds or improvement direction when incomparable.|
-|[app/admin/performance.py → _performance_evidence](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/performance.py#L172)|Recent Job links match workflow/configuration; they are investigation entries, not exact histogram exemplars.|
+| [NativeCoreMetrics](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics.py#L93) | HTTP/Workflow end-to-end histograms and independently counted sampled stages |
+| [source_expressions](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metric_windows.py#L70) | Fractional ordinary-increase weights, UTC windows and continuity/reset evidence |
+| [app/core/native_performance_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_performance_reports.py) | Merge compatible native windows, estimate P50/P95 and retain partial coverage |
+| [request_stage](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/request_stages.py#L244) | Actual safe correlated platform stages, nested boundaries and failure location |
+| [pin_workflow_sampling](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/workflow_trace_carrier.py#L102) | Pin generation sampling in the existing run/outbox transaction, then propagate internally to workers |
+| [DiagnosticArchive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/diagnostic_archive.py#L27) | Durable indexes, object versions and publication for admitted private evidence |
 
-The [Performance dashboard](/admin/performance) ranks within one measurement, not a sum of overlapping phases. p95 requires20 samples and p99 requires100. Unique terminal totals retain Job-ID deduplication for25h, while a duration sample represents one generation. Missing/deleted/truncated evidence remains explicitly unavailable. Last start without end is last observed location, never proof a paid request did not execute. No new activation flag is required for these stage logs.
+The [Performance page](/admin/performance) shows native trends, sustained slowdowns and stage details. Prometheus retains seven days of windows; ordinary `increase` allows fractional sample weights. Public incoming headers cannot select API roots or capture authority. Fixed sampling and temporary capture retain separate policy identities. A stage mean uses its own count; parent/child and parallel boundaries can overlap. Missing, expired, reset or dropped evidence retains warnings. A final start does not prove that an external paid action never occurred.
+
+Follow [Trace capture and export](/reference/flows/trace-capture-flow) through Admin control, draining, private bundle preparation, status and authenticated download. Metric data, raw traces, business acceptance and wallet ledgers retain their respective evidence. Diagnostic objects are filtered by a seven-day original-observation boundary; upload time cannot extend retention.
 
 ## From a symptom to the next source function {#decision-table}
 
@@ -133,9 +135,9 @@ The [Performance dashboard](/admin/performance) ranks within one measurement, no
 | No request in Network | Was frontend Mock selected? Did form/account/entitlement validation stop before repository HTTP? |
 | HTTP 401 or consent error | Follow [identity](/reference/flows/wechat-login-flow); did refresh rotate, is consent current, did the session change? |
 | Upload storage success but submission rejects input | Follow [completion verification](/reference/flows/asset-upload-flow); is it READY with matching role/version, is the archive receipt proved, and did final ACTIVE/ownership acceptance commit? |
-| POST 202 + Job pending + unprocessed outbox | [app/workflows/submissions/workflow_submission_dispatch.py → dispatch_workflow_submission_outbox](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/submissions/workflow_submission_dispatch.py#L1396); was a deterministic message enqueued and acknowledged? |
+| POST 202 + Job pending + unprocessed outbox | [app/workflows/submissions/workflow_submission_dispatch.py → dispatch_workflow_submission_outbox](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_submission_dispatch.py#L1452); was a deterministic message enqueued and acknowledged? |
 | 402 member cap with enough enterprise funds | [Quota chain](/reference/flows/member-quota-flow); compare used + required, not used + reserved + required; preserve the current month and original key. |
-| No executable messages after an outage | [app/worker.py → reconcile_workflow_submissions](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/worker.py#L561); is Poll worker running recovery with `recover=True`? |
+| No executable messages after an outage | [app/worker.py → reconcile_workflow_submissions](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/worker.py#L694); is Poll worker running recovery with `recover=True`? |
 | Submission DISPATCHING, request count positive, no provider ID | [Uncertain provider branch](/reference/flows/design-job-lifecycle#uncertain-provider); missing ID does not prove no charge |
 | Child completed, root still running | [Report dependency join](/reference/flows/report-view-flow#report-graph) and finalizer; is a sibling/export/input/output still unproven? |
 | Completed Job, blank image/browser failure | Current signed URL, configured origin/domain and [output viewer checks](/reference/flows/workflow-history-flow); not a fresh generation |

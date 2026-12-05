@@ -48,7 +48,7 @@ A missing override inherits the enterprise default; a stored null override is ex
 
 Project creator, current assignee and original Job submitter are distinct. Ordinary project navigation follows current responsibility, with bounded enterprise-owner reads. Authorized by-ID detail exposes typed inputs; collections suppress other authors' inputs. Mutation requires action-specific author/responsibility checks, while transfer preserves historical submitter and financial attribution. See [assignment](/reference/flows/project-assignment-flow).
 
-Job status (`pending/running/completed/failed`), financial status (`unreserved/reserved/settled/released`), submission certainty, Asset state and archive receipt state are different state machines. An expiring URL is a capability, not durable Asset identity. Performance histories in Redis are bounded observations, not replacements for the SQL financial/runtime record.
+Job status (`pending/running/completed/failed`), financial status (`unreserved/reserved/settled/released`), submission certainty, Asset state and archive receipt state are different state machines. An expiring URL is a capability, not durable Asset identity. Native metric windows in Prometheus and retained private diagnostics provide observation evidence alongside the SQL financial/runtime record.
 
 Read [recovery](/deploy/production) before selecting a rollback image: application rollback preserves forward schema and cannot recreate removed tables or reverse compatibility boundaries.
 
@@ -80,4 +80,17 @@ erDiagram
 
 The diagram shows logical relationships, not extra SQL foreign keys. A Work may exist before any Job; its related Workflow count does not equal its supplier identity. Read [floor-plan ownership](/reference/flows/floor-plan-flow), [stages](/reference/flows/project-stages-flow) and [daily reports](/reference/flows/daily-report-flow) for their separate transaction boundaries.
 
-Source: [app/persistence/db_models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/persistence/db_models.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py) · [app/billing/member_token_quotas.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py) · [app/core/models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/models.py)
+## Diagnostic ownership and retention
+
+| Store or record | Owned data and recovery |
+| --- | --- |
+| Prometheus TSDB | Native HTTP/Workflow/stage metrics and seven-day recording-rule windows |
+| Redis sampling/capture state | Current authority, policy revision, bounded entry/drain and observed acknowledgements |
+| `performance_archive_queues` | Per-environment/stream admission byte and batch accounting |
+| `performance_archive_batches` | Bounded transfer payload, then immutable private-object version index |
+| `performance_diagnostic_objects` | Original observation clocks, retained object identity and cleanup progress |
+| `performance_archive_maintenance` | Bounded maintenance ownership and recovery |
+
+`DiagnosticArchive` reuses SQL metadata and object storage for admitted trace chunks/exports; capture authority remains in Redis. `PerformanceRetention` uses separate telemetry transactions and original observation clocks. Late acknowledgement, deletion and cleanup retain version/lease ownership. Migration `f129c4d6e830` transfers old metric-object cleanup ownership before retiring metric-specific storage. Trace/ZIP/pressure evidence keeps its own lifecycle. See [app/persistence/db_models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/persistence/db_models.py), [DiagnosticArchive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/diagnostic_archive.py#L27), [PerformanceRetention](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_archive_retention.py#L40) and [migrations/versions/f129c4d6e830_retire_legacy_performance_metrics.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/migrations/versions/f129c4d6e830_retire_legacy_performance_metrics.py).
+
+Source: [app/persistence/db_models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/persistence/db_models.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py) · [app/billing/member_token_quotas.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py) · [app/core/models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/models.py)

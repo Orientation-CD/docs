@@ -89,4 +89,4 @@ Open the local URL printed by VitePress. Leave that terminal running while readi
 
 ## Source evidence
 
-Documented against frontend `7f1a3169` and backend `f34b8a4d` (2026-11-14). [Frontend package and commands](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/package.json) · [Backend local runbook](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/runbook.md).
+Documented against frontend `7f1a3169` and backend `9f0b9376` (2026-12-05). [Frontend package and commands](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/package.json) · [Backend local runbook](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md).

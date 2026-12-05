@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "verifiedAt": "2026-11-14",
-  "docsBaseCommit": "22aba432176cbcea3861e5ca0b036377e1a862da",
+  "verifiedAt": "2026-12-05",
+  "docsBaseCommit": "5e6f8437d487b50becc4f45cdf170905630a2e5c",
   "repositories": {
     "frontend": {
       "repository": "Orientation-CD/wechat_mini_program",
@@ -69,7 +69,7 @@
     "backend": {
       "repository": "Orientation-CD/YuanZhu-AI",
       "branch": "main",
-      "commit": "f34b8a4d6307c83c6f7bbc905485a4f586d59a99",
+      "commit": "9f0b937649e0b6ad342680f9326e414e85204b48",
       "authorities": [
         {
           "path": "app/api/__init__.py",
@@ -81,19 +81,19 @@
         },
         {
           "path": "app/core/config.py",
-          "sha256": "0f625d9ac01058eade978739ec8e35d7d4fb8228c5cc488c6ccc7d31845f0b59"
+          "sha256": "05aadcca6d0636e9e03b7f86dc83051a4a8a4184a421a820f8b0110174e26d00"
         },
         {
           "path": "app/persistence/db_models.py",
-          "sha256": "58e4a7b31729ea4ecc3a9ec354f6c2b8738eddc3cbaf5b7f89ddd1a5ea6fcf8c"
+          "sha256": "1449b1264fefb956430b328ee85f40b69727a95f6a692ebf169aa07a58304071"
         },
         {
           "path": "app/workflows/workflow_admission.py",
-          "sha256": "c9bed87dfbaa4d492bda12b532701e6585c829ea4e7d47cdfe1179ee375c6c7e"
+          "sha256": "6f6425cc2f64d81a5ac5c6cd335d205900b4ac7d7eeee7dde1171788c3079e2a"
         },
         {
           "path": "app/assets/asset_input_archival.py",
-          "sha256": "e210b4ad088b75a31bf40ee1d15066b03d0316055225989d05769143a0f8e056"
+          "sha256": "9ada42a517e1430adf3915ac3313ba7b2d30cb66df1371f2c1a6db698172272f"
         },
         {
           "path": "app/billing/member_token_quotas.py",
@@ -101,7 +101,27 @@
         },
         {
           "path": "app/core/performance_history.py",
-          "sha256": "91737c9564946ce1793e74ad1d61a217d351d3a73de4bd9b13c61a1aada7ba0c"
+          "sha256": "db2536aabd0fec9c8afb617e288341fa84a6aff261c96ca7ee6613fff0a9e583"
+        },
+        {
+          "path": "app/core/native_metrics.py",
+          "sha256": "1bf2f674c7821d715ec724b0ee294fbc19b821c207d8d942424df7ae81eb9228"
+        },
+        {
+          "path": "app/core/native_metric_windows.py",
+          "sha256": "045434a6be3bb2329dda5a7b662e2283be6c955af3d6ccc451acf10a66a4e3c4"
+        },
+        {
+          "path": "app/core/runtime_tracing.py",
+          "sha256": "f7542ef976adc8cc0e6d4a8a4d85ceccb008b5dd85e09488ff8221fc5a6ab758"
+        },
+        {
+          "path": "app/core/trace_capture_control.py",
+          "sha256": "e2915ba266880390e7e342fa4645ae32df056efe09b545909264f1ada13f9727"
+        },
+        {
+          "path": "app/core/diagnostic_archive.py",
+          "sha256": "843947d514b6c0cdc18cc424fb38a528298fe4a34b04ffd8a8d1daf853d169e7"
         },
         {
           "path": "app/floor_plans/api.py",
@@ -109,11 +129,11 @@
         },
         {
           "path": "app/floor_plans/gateway.py",
-          "sha256": "6a309bc070989064e54458325cc3449bbfc59f57e18ba35cfc854322af137599"
+          "sha256": "3ec691578a1dad415caab64e1e932b59855656adbcfcb5630b698031c757e96c"
         },
         {
           "path": "app/three_vjia/sdk.py",
-          "sha256": "82a580c9e1f6fce8257207b377e6b6c90da29f39945cb4002863fcd5c62258de"
+          "sha256": "e5a912e1394c1160d3707658627935d8b948053d354a8672e909b96d4e004dd8"
         },
         {
           "path": "app/three_vjia/account_credentials.py",
@@ -137,23 +157,23 @@
         },
         {
           "path": "documents/ASSET_STORAGE_OPERATIONS.md",
-          "sha256": "088885837bf82ab8759e2909ee1262cc90f7e7be15036624e9109b7b58715df2"
+          "sha256": "1562d3d818544b1c9107b8f97451df129f6b83d66c477ad4d3d1794583359f49"
         },
         {
           "path": "README.md",
-          "sha256": "df5fb439417c3ce09241f2359247107788575f3d1e3c303e9df05a9bc8dfe8dc"
+          "sha256": "67ee714a1d7048eab94baed2dfd33d3ca3d6e0d5e09bbdad3bbd69c246a56452"
         },
         {
           "path": "tests/documents/TEST_STRATEGY.md",
-          "sha256": "7ddba3234463c5caceb9110a33ca29a7f3bf642b1a3a92671a4032853b3655b8"
+          "sha256": "00e134756537a919bffc2f99d7748770d700c6beec083439b77e99e68ae6fcc1"
         },
         {
           "path": "scripts/runbook.md",
-          "sha256": "999c417eeaab4ae9f8995a1bc48bb6562443835280366d32398cf4d8c7ef9e85"
+          "sha256": "0c52891527f58696206e83e13b4b037ee9484c7bba21e274d5493e420148a35e"
         },
         {
           "path": "deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md",
-          "sha256": "4e2af98cef277843425f25777a17ee0e12007eecc602d7f9b11ce811a4e4cea2"
+          "sha256": "e49761daca516fc1b40981048c7e8cb748caa78b1aec640a642e5ef7307f83d0"
         },
         {
           "path": "documents/DOUYIN_PAYMENT.md",

@@ -48,11 +48,11 @@ flowchart LR
 
 项目创建者、当前负责人和原始 Job 提交者是不同身份。普通项目导航跟随当前负责人，企业 owner 另有受限读取。授权按 ID 详情返回类型化输入，集合隐藏他人输入。写操作独立核对提交者／责任；交接保留历史提交者和账务归属，见[项目指派](/zh/reference/flows/project-assignment-flow)。
 
-任务状态、资金状态、提交确定性、Asset 状态及归档 receipt 状态是不同状态机。短期 URL 是访问能力，不是耐久 Asset 身份。Redis 的有界性能历史不能替代 SQL 账务／执行记录。
+任务状态、资金状态、提交确定性、Asset 状态及归档 receipt 状态是不同状态机。短期 URL 是访问能力，不是耐久 Asset 身份。Prometheus 原生指标窗口及留存私有诊断，为 SQL 账务／运行记录提供关联观测证据。
 
 选择回滚镜像前看[恢复流程](/zh/deploy/production)：应用回滚保留前向 schema，不能恢复已移除表或逆转兼容边界。
 
-源码：[app/persistence/db_models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/persistence/db_models.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py) · [app/billing/member_token_quotas.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py) · [app/core/models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/models.py)
+源码：[app/persistence/db_models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/persistence/db_models.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py) · [app/billing/member_token_quotas.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py) · [app/core/models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/models.py)
 
 ## 协作、SDK 与结果不确定的执行记录
 
@@ -80,3 +80,16 @@ erDiagram
 ```
 
 图中是逻辑关系，不是新增 SQL 外键。作品可以先于 Job 存在，关联 Workflow 数量不等于供应商身份。各自事务边界见[户型归属](/zh/reference/flows/floor-plan-flow)、[阶段](/zh/reference/flows/project-stages-flow)与[日报](/zh/reference/flows/daily-report-flow)。
+
+## 诊断归属与保留期
+
+| 存储或记录 | 所有数据与恢复 |
+| --- | --- |
+| Prometheus TSDB | 原生 HTTP／Workflow／阶段指标及七天记录规则窗口 |
+| Redis 采样／capture 状态 | 当前权限、策略版本、有界入口／排空及已观察确认 |
+| `performance_archive_queues` | 每环境／stream 的准入字节和批次数量 |
+| `performance_archive_batches` | 有界转移载荷，发布后保留不可变私有对象版本索引 |
+| `performance_diagnostic_objects` | 原始观测时钟、留存对象身份及清理进度 |
+| `performance_archive_maintenance` | 有界维护所有权及恢复 |
+
+`DiagnosticArchive` 复用 SQL 元数据与对象存储保存已获准 Trace 块／导出，采集权限仍在 Redis。`PerformanceRetention` 使用独立遥测事务和原始观测时钟。迟到确认、删除和清理保留版本／租约所有权。迁移 `f129c4d6e830` 在退役指标专用存储前转移旧指标对象清理归属，Trace／ZIP／压力证据沿各自生命周期保留。见 [app/persistence/db_models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/persistence/db_models.py)、[DiagnosticArchive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/diagnostic_archive.py#L27)、[PerformanceRetention](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_archive_retention.py#L40) 与 [migrations/versions/f129c4d6e830_retire_legacy_performance_metrics.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/migrations/versions/f129c4d6e830_retire_legacy_performance_metrics.py)。

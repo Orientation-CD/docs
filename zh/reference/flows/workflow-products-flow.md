@@ -18,7 +18,7 @@
 
 ## 图片和自定义设计 {#image-branch}
 
-[app/core/models.py → ImageWorkflowDesignJobCreate](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/models.py#L779) 要求 1–3 个带角色输入：一个 `primary`，最多各一个 `mask`、`reference`；真实库存还受 Feature/图约束。上传时已冻结的角色必须与这些语义角色一致。自定义设计是图片分支，不授予任意 URL 或自定义供应商 endpoint 的权限。
+[app/core/models.py → ImageWorkflowDesignJobCreate](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/models.py#L779) 要求 1–3 个带角色输入：一个 `primary`，最多各一个 `mask`、`reference`；真实库存还受 Feature/图约束。上传时已冻结的角色必须与这些语义角色一致。自定义设计是图片分支，不授予任意 URL 或自定义供应商 endpoint 的权限。
 
 ```mermaid
 sequenceDiagram
@@ -41,18 +41,18 @@ sequenceDiagram
 | 消息 | 源码与证据 |
 | --- | --- |
 | 1–2 | [准入](/zh/reference/flows/design-job-lifecycle#submit-workflow)：先规范化当前/受支持旧请求，后调供应商 |
-| 3–5 | [app/workflows/operations/image/workflow_image_execution.py → dispatch_image_workflow_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/operations/image/workflow_image_execution.py#L1610) → [app/workflows/operations/image/workflow_image_execution.py → build_image_provider_request](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/operations/image/workflow_image_execution.py#L264)：加载冻结 pin，构建指令/图片输入，校验适配器能力 |
-| 6–7 | [app/workflows/operations/image/workflow_image_execution.py → _publish](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/operations/image/workflow_image_execution.py#L1287)：再次核对 publication intent、租约、精确版本/哈希、代次和权限，才能关联 |
+| 3–5 | [app/workflows/operations/image/workflow_image_execution.py → dispatch_image_workflow_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/operations/image/workflow_image_execution.py#L1618) → [app/workflows/operations/image/workflow_image_execution.py → build_image_provider_request](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/operations/image/workflow_image_execution.py#L266)：加载冻结 pin，构建指令/图片输入，校验适配器能力 |
+| 6–7 | [app/workflows/operations/image/workflow_image_execution.py → _publish](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/operations/image/workflow_image_execution.py#L1295)：再次核对 publication intent、租约、精确版本/哈希、代次和权限，才能关联 |
 
 供应商临时 URL 是运输证据，不是永久结果。执行器落地、校验、暂存，再发布到自己存储的授权 Asset。HTTP 成功但没有正确输出，不能把 Job 标 completed。GPT image、Seedream 等适配器各自实现传输协议；引擎消费类型化图片结果，不把不同供应商响应格式直接暴露给小程序。
 
 ## 有序音频如何变成持久 Markdown {#voice-branch}
 
-[app/core/models.py → VoiceWorkflowDesignJobCreate](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/models.py#L823) 接收 **1–3 个不同录音**，端口/角色为 `port: "recordings", role: "recording"`，输入顺序有意义。当前前端兼容 `assets` 列表按该顺序规范化。浏览器接力只准备录音，[受限会话](/zh/reference/flows/voice-upload-flow)本身不创建收费总结。
+[app/core/models.py → VoiceWorkflowDesignJobCreate](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/models.py#L823) 接收 **1–3 个不同录音**，端口/角色为 `port: "recordings", role: "recording"`，输入顺序有意义。当前前端兼容 `assets` 列表按该顺序规范化。浏览器接力只准备录音，[受限会话](/zh/reference/flows/voice-upload-flow)本身不创建收费总结。
 
 1. 准入核验 owner、ready 状态、对象 pin，冻结总结指令。
-2. [app/workflows/submissions/workflow_provider_submission.py → dispatch_workflow_provider_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/submissions/workflow_provider_submission.py#L809) 选冻结适配器，[app/workflows/operations/summary/summary_execution.py → build_summary_provider_request](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/operations/summary/summary_execution.py#L19) 构建有序 `AudioInput` 并要求 Markdown。供应商能力必须真的支持音频，纯文本适配器不能替代。
-3. 同一 attempt 下核验/恢复完成文本，[app/workflows/operations/markdown_output_assets.py → materialize_markdown_output](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/operations/markdown_output_assets.py#L407) 创建带 hash、持久 Asset ID 的私有版本化 Document 输出。
+2. [app/workflows/submissions/workflow_provider_submission.py → dispatch_workflow_provider_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_provider_submission.py#L815) 选冻结适配器，[app/workflows/operations/summary/summary_execution.py → build_summary_provider_request](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/operations/summary/summary_execution.py#L19) 构建有序 `AudioInput` 并要求 Markdown。供应商能力必须真的支持音频，纯文本适配器不能替代。
+3. 同一 attempt 下核验/恢复完成文本，[app/workflows/operations/markdown_output_assets.py → materialize_markdown_output](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/operations/markdown_output_assets.py#L409) 创建带 hash、持久 Asset ID 的私有版本化 Document 输出。
 4. 协调器/finalizer 把输出绑定公开 Job 并结算；根语音任务完成可推进 Project 到已采集需求。
 5. Markdown 结果页读类型输出内容与身份。内联字符串方便展示，但不能替代报告复用时需要的 Document。
 
@@ -86,7 +86,7 @@ sequenceDiagram
 
 从表单 `submit` 跟进 [src/pkg-features/services/copywritingSubmit.ts → prepareCopywriting](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/services/copywritingSubmit.ts#L13)：校验对应 Feature 的字段，加载 profile/catalog/templates，核对上下文/权益，规范化字段，开关启用时绑定 Project，创建持久逻辑动作 key。`inputs` 是空数组，用户文本在具名提示词字段里，不应伪造 Asset 输入。模板名/字段名都是配置契约。
 
-[app/core/models.py → CopywritingWorkflowDesignJobCreate](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/models.py#L861) 拒绝非空 `inputs`。准入合成可配置 prompt，并经 [app/workflows/operations/summary/copywriting_kb.py → read_copywriting_kb](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/operations/summary/copywriting_kb.py#L23) 读取空间/Feature 知识资料，冻结相关知识文本/配置，避免后续对象/配置变化悄悄改写本次执行。知识对象错误会在发模型前得到 `COPYWRITING_KB_INVALID`。
+[app/core/models.py → CopywritingWorkflowDesignJobCreate](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/models.py#L861) 拒绝非空 `inputs`。准入合成可配置 prompt，并经 [app/workflows/operations/summary/copywriting_kb.py → read_copywriting_kb](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/operations/summary/copywriting_kb.py#L23) 读取空间/Feature 知识资料，冻结相关知识文本/配置，避免后续对象/配置变化悄悄改写本次执行。知识对象错误会在发模型前得到 `COPYWRITING_KB_INVALID`。
 
 同一 summary operation 构建纯文本 `ProviderRequest`：可配置 prompt/知识变成类型化 `TextInput`，system/negative 指令单独保留，再校验 Markdown、落地与语音相同的持久 Document。复用 operation 不代表八个 Feature 共用开放状态、价格、模板或知识配置。沿准确 Feature key 搜索前端目录、提示词选择与后端准入，就能看到这些差异。
 
@@ -127,11 +127,11 @@ sequenceDiagram
 | 消息 | 打开源码 | 追什么数据 |
 | --- | --- | --- |
 |1|[src/pkg-features/services/videoGenerationSubmit.ts → submitVideoGeneration](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/services/videoGenerationSubmit.ts#L81)|准备不表示接受付费工作，不确定时保留逻辑key/草稿。|
-|2–3|[app/workflows/workflow_admission.py → admit_workflow_job](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_admission.py#L3301)、`_video_request_mode`、`_resolve_video_inputs`、`render_video_script`|script/prompts互斥，系统模板拥有参考片，自定义要求调用者参考片，规范角色/pin后原子接受。|
-|4–6|[app/workflows/submissions/workflow_local_video_submission.py → execute_local_video_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/submissions/workflow_local_video_submission.py#L1164) → [app/workflows/submissions/workflow_local_video_submission.py → _build_render_request](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/submissions/workflow_local_video_submission.py#L617)|租约/代次、精确下载、冻结模型/称呼/替换/scope。|
-|6|[app/conversion/video_jinqiu_adapter.py → build_config](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/conversion/video_jinqiu_adapter.py#L237) → `_remake_config`或`_script_config`|参考片选择remake并保持script_path空，自定义不伪造script文件。|
-|7–9|[app/workflows/submissions/workflow_local_video_submission.py → attach_verified_video_output](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/submissions/workflow_local_video_submission.py#L940)|绑定自己MP4 Asset前暂存、发布并重查权威。|
-|10–11|[app/workflows/api.py → workflow_video_response](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/api.py#L656)与`job_response`|类型输出指向自身已核验内容，不是永久供应商URL。|
+|2–3|[app/workflows/workflow_admission.py → admit_workflow_job](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py#L3308)、`_video_request_mode`、`_resolve_video_inputs`、`render_video_script`|script/prompts互斥，系统模板拥有参考片，自定义要求调用者参考片，规范角色/pin后原子接受。|
+|4–6|[app/workflows/submissions/workflow_local_video_submission.py → execute_local_video_submission](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_local_video_submission.py#L1331) → [app/workflows/submissions/workflow_local_video_submission.py → _build_render_request](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_local_video_submission.py#L620)|租约/代次、精确下载、冻结模型/称呼/替换/scope。|
+|6|[app/conversion/video_jinqiu_adapter.py → build_config](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/conversion/video_jinqiu_adapter.py#L237) → `_remake_config`或`_script_config`|参考片选择remake并保持script_path空，自定义不伪造script文件。|
+|7–9|[app/workflows/submissions/workflow_local_video_submission.py → attach_verified_video_output](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_local_video_submission.py#L961)|绑定自己MP4 Asset前暂存、发布并重查权威。|
+|10–11|[app/workflows/api.py → workflow_video_response](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/api.py#L656)与`job_response`|类型输出指向自身已核验内容，不是永久供应商URL。|
 
 同款顶层`replacements`冻结去空格from/to对，`replace_scope`为all（默认）/dialogue且要求存在替换。后端透传镜头规划，不自己替换。默认all保持规范指纹，dialogue改变身份。空替换端结构422；主体冲突为`VIDEO_SCRIPT_CONFLICT`，缺主体`VIDEO_SCRIPT_REQUIRED`，选择错误`VIDEO_PROMPTS_INVALID`，系统定义错误`VIDEO_TEMPLATE_INVALID`，参考片缺失/类型/大小/时长错误为带reason的`VIDEO_REFERENCE_INVALID`。prompts模式场景>1为`WORKFLOW_INPUT_INVALID/VIDEO_SCENE_COUNT`，录音缺失/非MP3/≤5秒各有reason。
 
@@ -139,9 +139,24 @@ sequenceDiagram
 
 “本地”只表示worker负责编排，不表示流水线不能收费调用远端。渲染失败是终态，不自动重新购买。恢复暂存下载/上传不等于重新渲染。模型开放、媒体二进制和镜像内私有供应商版本仍由[部署](/zh/deploy/local-stack)保证；源码测试不证明仍待验证的真实供应商/长时运行场景。
 
+### 终态 spool 清理不会再次购买渲染 {#video-spool}
+
+输出绑定或明确失败提交后，执行 finally 尝试本地清理；每个 submit 进程的维护扫描复用同一证明：
+
+1. 从配置 root、operation/render IDs 推导原目录，取得守卫，验证私有 owner 标记及本地 writer 已退出。
+2. 在短事务中证明精确 generation/attempt/reservation 对应匹配的业务终态且无活租约。可恢复、已暂存或不确定状态保留文件，缺少 join 本身不证明删除权利。
+3. 结束 SQL 后通过目录描述符删除，内容删除完才移除标记和空目录；失败保留业务结果，后续可重试清理。
+
+| 步骤 | 源码入口 | 为什么需要 |
+| --- | --- | --- |
+| 1–2 | [执行 finally](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_local_video_submission.py#L1463)、[_spool_owned](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_local_video_submission.py#L1185) | 已暂存结果下载恢复可能让原渲染终态，持久化路径字符串却不是删除授权。 |
+| 3 | [cleanup_video_spool](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_local_video_submission.py#L1276)、[SpoolGuard.remove](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/conversion/video_spool.py#L217) | SQL 外回收、防 symlink，部分删除后仍保留可证明归属。 |
+
+源 Asset/发布 MP4 保留在对象存储，本地原始输入/剧本/JSON 没有终态后保留承诺。已有暂存结果下载/上传暂时失败时继续为 `confirmation_pending`，恢复该结果，不自动重新渲染。清理不能预留积分、改变接纳价格或把失败变成第二次购买。见[编号 spool 生命周期及文件系统支持边界](/zh/backend/video#local-spool)。
+
 ### 视频准备阶段包括费用确认
 
-提交服务先用所选模型和分辨率预览费用，再让用户确认，上传剩余素材，并保存含画幅及两项金额/模型确认字段的正文和 key。明确收到 `VIDEO_PRICE_CHANGED` 时按保存的分辨率重新报价，回执未知时原样重放。最终准入冻结 `video_time_v1` 的实际计费档，worker 读取该档和公开输入冻结的画幅，分别交给 renderer 的 `video_resolution` 及 `video_aspect_ratio`。 [视频费用全链路](/zh/reference/flows/video-billing-flow) · [submitVideoGeneration](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/services/videoGenerationSubmit.ts#L81) · [_build_render_request](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/submissions/workflow_local_video_submission.py#L617)
+提交服务先用所选模型和分辨率预览费用，再让用户确认，上传剩余素材，并保存含画幅及两项金额/模型确认字段的正文和 key。明确收到 `VIDEO_PRICE_CHANGED` 时按保存的分辨率重新报价，回执未知时原样重放。最终准入冻结 `video_time_v1` 的实际计费档，worker 读取该档和公开输入冻结的画幅，分别交给 renderer 的 `video_resolution` 及 `video_aspect_ratio`。 [视频费用全链路](/zh/reference/flows/video-billing-flow) · [submitVideoGeneration](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/services/videoGenerationSubmit.ts#L81) · [_build_render_request](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/submissions/workflow_local_video_submission.py#L620)
 
 ## 报告组合这些分支 {#report-branch}
 

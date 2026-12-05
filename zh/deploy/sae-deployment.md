@@ -41,6 +41,46 @@ image_ref="$(./deploy/sae/build-image.sh --revision="$revision" --dry-run)"
 
 maintenance 流程证明 API 和两个 worker 均停止/零实例，备份、迁移一次、安装兼容的停止态角色，再先启动 worker、后启动 API。保留已有 outcomes 开关；首次启用项目成败属于另一维护窗口。
 
+## 区分发布结果与临时 runner 清理结果 {#runner-cleanup}
+
+临时迁移或只读探测应用保留到 rollout 和实际运行核验结束。退出处理随后尝试一次清理，并保留原始退出码。清理失败留下警告和独立待办；迁移、schema、激活、rollout 和核验失败仍会阻断发布。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant R as 发布入口
+  participant F as 清理收尾
+  participant S as SAE
+  participant H as 宿主机回执
+  R->>F: 携带原发布结果退出
+  F->>F: 检查迁移和生命周期结果是否确定
+  alt 可以安全协调和删除
+    F->>S: SDK单次删除所属临时应用
+    F->>S: 确认精确应用已经不存在
+    F->>H: 记录completed或pending
+  else 发布状态仍不确定
+    F->>H: 保留pending回执且禁止重试
+  end
+  F-->>R: 保留原发布结果
+```
+
+| 步骤 | 固定版本源码 | 这一步证明什么 |
+| --- | --- | --- |
+| 1、7 | [deploy-image.sh → on_exit](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/deploy-image.sh#L109) | 清理不能替换原退出状态；受保护 `deploy.sh` 使用同一收尾函数。 |
+| 2、6 | [migration_runner_cleanup_is_safe](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/lib/migration.sh#L695) | 迁移、sales-stage 激活、旧协议转换、API 生命周期或 cutover 不确定时，先协调原状态。 |
+| 3–5 | [finalize_migration_runner_cleanup](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/lib/migration.sh#L897)、[SDK 删除](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/sae_delete_application.py#L33) | 不自动重试写操作、不回退 CLI、不增加 change-order 轮询；删除响应本身不证明应用已不存在。 |
+
+宿主机在 `.local/sae-cleanup/` 保留非机密回执，部署工具容器 `--rm` 退出后也保留。它记录 namespace、精确应用、不可变镜像、原发布结果、清理状态及 `safe_to_retry`。确认不存在前保留它。在匹配的后端 checkout 和凭据环境，用发布实际输出的回执执行：
+
+```bash
+bash deploy/sae/cleanup-migration-runner.sh --receipt='<发布输出的回执.json>'
+# 文档指定的macOS宿主机改用 /opt/homebrew/bin/bash。
+```
+
+重试读取 JSON，先核对版本及重试许可，再调用云端，逐项匹配实际 namespace、应用 ID/名称和镜像。只删除该应用，确认不存在后才记录 `completed`。替代应用或身份不匹配会拒绝删除；重复使用 completed 回执只报告已确认不存在。创建或发布阶段不确定时需先协调，不能编辑 `safe_to_retry` 绕过。见[重试实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/cleanup-migration-runner.sh#L14)与[宿主机回执挂载](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/run-deploy-container.sh#L24)。
+
+仅删除操作使用已固定的官方 Tea SDK 和迁移凭据加载器，支持 session token；其他云操作仍用 CLI。保留现有请求及外层命令超时，超时不证明删除完成。[上游停止点](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md#L26)区分发布核验成功与清理待办。
+
 ## 基础设施协调独立执行
 
 `configure-migration-db.sh`、`configure-network.sh`、`configure-oss.sh`、`configure-cdn.sh` 是独立 plan/apply 工具，不是每次发布都要重复的云写操作。先阅读 `--help`、针对准确 namespace 做只读 dry-run，只应用实际获准的变更。不要手改 owner 或迁移 Secret 绕过前置失败。
@@ -59,6 +99,8 @@ maintenance 流程证明 API 和两个 worker 均停止/零实例，备份、迁
 
 私有视频构建器读取依赖默认分支并打印实际提交，因此后端 SHA 不能单独标识供应商 wheel。保留供应商 revision 与镜像 digest，再完成适用且已授权的供应商／部署验收。前端新页面或候选夹具不是服务端上线证据。输入修复是[独立定点恢复](/zh/deploy/production#input-recovery)，不是常规迁移步骤。
 
+视频费率迁移 `c9e4a7f1b820`、`d7e1f4a9c305` 增加模型/分辨率复合键，并删除过渡分辨率默认值。新后端只增加这段历史与原生 tracing 的空操作 merge。本次未获得旧新 writer 混跑、视频费率维护窗口或实际环境执行的新正式结论。纳入发布前仍须由后端/发布负责人确认，merge revision 不构成上线批准。[删除默认值](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/migrations/versions/d7e1f4a9c305_drop_video_rate_resolution_default.py#L17) · [仅合并历史](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/migrations/versions/a8f3c1d9e620_merge_native_tracing_and_video_rate_.py#L8)。
+
 ## 发布并激活不可变三维家 SDK release
 
 使用本页云测试命令前先核对实际 API/用户：当前测试目标是 `api.yuanzhushuzhi.com` / `yuanzhu-prod`；`test-api.yuanzhushuzhi.com` / `yuanzhu-test` 必须走生产保护。历史命名不能决定风险。
@@ -75,13 +117,13 @@ python -m scripts.maintain_3vjia_h5 gc
 
 两条命令默认仅预演。写入要求 `--apply`，且指定实例 `THREE_VJIA_MAINTENANCE_ENABLED=true`。CLI 与周期任务的 `THREE_VJIA_MAINTENANCE_LOCK_PATH` 必须指向同一实际挂载锁文件；不同宿主机上字符串相同不代表互斥。GC 保护 latest、激活配置、未完成执行和供应商删除中的引用，再按 RETIRING/DELETED 状态恢复 manifest 范围清理，不删除任意 Asset，也不把发布变成激活。
 
-源码：[maintain](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/maintain_3vjia_h5.py#L16) · [reconcile_releases](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/three_vjia/maintenance.py#L297) · [activate_sdk_configuration](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/three_vjia_sdk.py#L70)。
+源码：[maintain](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/maintain_3vjia_h5.py#L16) · [reconcile_releases](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/three_vjia/maintenance.py#L297) · [activate_sdk_configuration](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/three_vjia_sdk.py#L70)。
 
 ## 源码依据
 
 已按[本文档记录的源码版本](/zh/reference/source-revisions)核对；实际运行配置与云端启用状态需要单独确认。
 
-- [完整运维手册](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md)
-- [不可变镜像构建](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/build-image.sh)
-- [容器化云测部署](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/run-deploy-container.sh)
-- [受保护发布实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/deploy/sae/deploy.sh)
+- [完整运维手册](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/SAE_DEPLOYMENT_RUNBOOK.md)
+- [不可变镜像构建](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/build-image.sh)
+- [容器化云测部署](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/run-deploy-container.sh)
+- [受保护发布实现](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/sae/deploy.sh)

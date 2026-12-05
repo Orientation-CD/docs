@@ -49,11 +49,24 @@ ThreeVjia uses dedicated SDK configuration/release management, not a new ordinar
 
 `PROJECT_SALES_STAGES_ENABLED` is a protected first-activation boundary backed by durable activation state, rather than a routine toggle to reverse written stage evidence. Stage activation and the earlier outcome boundary must follow the [release procedure](/deploy/production). Video rates are versioned database configuration keyed by model and resolution; see [fee confirmation](/reference/flows/video-billing-flow).
 
+## Native metrics and private tracing
+
+| Setting | Default | Read with |
+| --- | --- | --- |
+| `PROMETHEUS_URL` | null | Dashboard's bounded native metric reader; the official exporter uses standard OpenTelemetry exporter configuration |
+| `WORKFLOW_TRACE_WRITE_ENABLED` | false | Internal API-to-worker carrier writes and compatible readers |
+| `PERFORMANCE_TRACE_CAPTURE_LIMITS` | null | Explicit `max_duration_seconds`, `drain_seconds`, `bytes_per_candidate` and `retention_seconds` |
+| `PERFORMANCE_ARCHIVE_ENABLED` | false | Optional collector/chunk durable publication; retained-object ownership is initialized separately |
+
+`TraceCaptureLimits` requires all four fields. Allowed ranges are 1–300 seconds for entry and drain, 1024–65536 bytes per candidate and 60–86400 seconds for control retention. These control limits and the seven-day original-observation diagnostic retention answer different questions. Fixed sampling percentages are saved through Admin; default HTTP 5% and Workflow 10% are read from the policy owner. See [TraceCaptureLimits](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/config.py#L29), [SamplingRates](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/trace_capture_control.py#L242) and [capture controls](/reference/flows/trace-capture-flow).
+
+The official metric exporter consumes standard `OTEL_EXPORTER_OTLP_*` settings. Keep `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE=CUMULATIVE` for this backend profile. It exports every 60 seconds with a five-second timeout. The optional local observability overlay supplies the Collector/Prometheus topology, persistent volumes and recording rules. See [NativeCoreMetrics](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics.py#L93), [deploy/observability/collector.yml](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/observability/collector.yml) and [local setup](/deploy/local-stack).
+
 ## Source evidence
 
 Verified against the [documented source revisions](/reference/source-revisions).
 
-- [Settings and validation](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/config.py)
-- [Committed local example](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/.env.example)
-- [Database provider configuration](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/providers/provider_configuration.py)
+- [Settings and validation](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/config.py)
+- [Committed local example](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/.env.example)
+- [Database provider configuration](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/providers/provider_configuration.py)
 - [Build modes and scripts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/package.json)

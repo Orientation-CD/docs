@@ -18,8 +18,9 @@ flowchart LR
   R --> C[Poll worker and reconciliation]
   C --> DB
   C --> S
-  API -. bounded metrics .-> H[(Redis history)]
-  W -. bounded metrics .-> H
+  API -. metrics .-> OTel[OpenTelemetry and Collector]
+  W -. metrics .-> OTel
+  OTel --> H[(Prometheus)]
 ```
 
 ## Processes and authority
@@ -51,21 +52,13 @@ A storage copy and the final SQL transaction are separate recoverable phases. A 
 | `app/workflows/submissions` | coordinator, scheduler, finalizer and local executors | Durable operation transitions and bounded provider/local execution |
 | `app/billing` | `billing.py`, `member_token_quotas.py` | Wallet ledger and independent member monthly capacity |
 | `app/workspaces` | `project_api.py`, `project_jobs.py`, `daily_reports.py` | Current responsibility, membership, stage evidence and daily-report transactions |
-| `app/core` | `request_stages.py`, `performance_history.py`, `performance_reports.py` | Safe correlation and bounded operational observations |
+| `app/core` | `runtime_tracing.py`, `native_metrics.py`, `native_performance_reports.py` | Safe correlation and bounded operational observations |
 
 Production schema changes run before cutover; application startup is not a migration runner. Preserve the application's [deployment and recovery](/deploy/production) controls. Current UI callers and API compatibility are recorded in [integration status](/reference/integration-status), rather than inferred from the public route's preferred name.
 
 ---
 
-Source evidence · backend `749e82df`: [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/main.py) · [app/worker.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/worker.py) · [app/workflows/workflow_admission.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_admission.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py).
-
-## SDK execution is a separate binding
-
-ThreeVjia capabilities enter the same Job/Workflow/outbox runtime with `execution_kind=sdk`. Their frozen binding identifies the SDK configuration/generation, release, contract digest and timeout; it is not an ordinary provider-model connection. The original H5 talks to a scoped, allowlisted platform gateway. Its paid render action becomes a canonical Workflow, while metadata reads remain synchronous. See [floor-plan execution](/backend/floor-plans).
-
-Project responsibility can move without changing historical Job submitters or wallet attribution. Authorized response signing occurs outside the initial load transaction; `finalize_workflow_reads` then rechecks fresh scalar authority so a transfer cannot silently preserve stale permissions. Read [assignment](/reference/flows/project-assignment-flow) before tracing mutations.
-
-[app/workflows/workflow_sdk_execution.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_sdk_execution.py) · [app/workflows/read_access.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/read_access.py)
+Source evidence · backend `9f0b9376`: [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/main.py) · [app/worker.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/worker.py) · [app/workflows/workflow_admission.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py) · [app/assets/asset_input_archival.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py).
 
 ## SDK execution is a separate binding
 
@@ -73,4 +66,4 @@ ThreeVjia capabilities enter the same Job/Workflow/outbox runtime with `executio
 
 Project responsibility can move without changing historical Job submitters or wallet attribution. Authorized response signing occurs outside the initial load transaction; `finalize_workflow_reads` then rechecks fresh scalar authority so a transfer cannot silently preserve stale permissions. Read [assignment](/reference/flows/project-assignment-flow) before tracing mutations.
 
-[app/workflows/workflow_sdk_execution.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_sdk_execution.py) · [app/workflows/read_access.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/read_access.py)
+[app/workflows/workflow_sdk_execution.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_sdk_execution.py) · [app/workflows/read_access.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/read_access.py)

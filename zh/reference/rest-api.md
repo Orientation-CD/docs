@@ -2,7 +2,7 @@
 
 先读[源码跟读路径](/zh/reference/system-walkthrough)。本页把**每条公开路由**连到真实 FastAPI 处理函数与专门的全链路解释：界面/repository 或外部触发、授权、业务调用、数据库/Redis/存储变化、响应和失败恢复。
 
-本页按业务领域组织联调入口。[完整固定版本 REST 契约](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/documents/REST_API_INTERFACE.md) 是精确字段、成功/重放状态和可达业务错误的规范。Admin 内部接口与条件 mock 有各自边界。
+本页按业务领域组织联调入口。[完整固定版本 REST 契约](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/documents/REST_API_INTERFACE.md) 是精确字段、成功/重放状态和可达业务错误的规范。Admin 内部接口与条件 mock 有各自边界。
 
 ## 约定与错误
 
@@ -156,7 +156,7 @@ curl --fail --request POST "$API_BASE_URL/v1/assets/upload-intents" \
 
 已按[记录的源码版本](/zh/reference/source-revisions)核对。
 
-- [方法/路径/认证/状态规范与错误表](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/documents/REST_API_INTERFACE.md)
-- [公开请求响应 schema](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/models.py)
-- [Asset 准入路由](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py)
-- [Workflow 与兼容路由](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/api.py)
+- [方法/路径/认证/状态规范与错误表](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/documents/REST_API_INTERFACE.md)
+- [公开请求响应 schema](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/models.py)
+- [Asset 准入路由](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py)
+- [Workflow 与兼容路由](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/api.py)

@@ -12,7 +12,7 @@
 
 业务日期全部采用北京日期，响应时间戳采用 UTC。D 日的按时日报可在 D+1 北京时间 00:00 **之前**编辑；若尚未提交，可在 D+1 12:00 **之前**补交。补交成功后立即锁定；已有按时日报过午夜不能再编辑。服务在等待日报锁之后读取 PostgreSQL `clock_timestamp()`，因此截止前开始的事务不能延长截止时间。
 
-`DailyReport` 保存去首尾空白后的文本、版本、提交／补交信息、冻结的活动 JSON、所有者已读版本、批注版本和成员已看版本。`DailyReportState` 保存迁移确定的起始日；缺失状态属于完整性故障，不能偷偷把历史重置为今天。[daily_report_activity](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/daily_report_activity.py#L49) 读取北京当天的项目创建、阶段／成交流失事件和受支持的成功根任务，使用实际操作者／作者及事件记录时间；补录的旧业务日期不会把操作挪到以前的日报。已保存日报使用快照，未保存详情使用实时证据。
+`DailyReport` 保存去首尾空白后的文本、版本、提交／补交信息、冻结的活动 JSON、所有者已读版本、批注版本和成员已看版本。`DailyReportState` 保存迁移确定的起始日；缺失状态属于完整性故障，不能偷偷把历史重置为今天。[daily_report_activity](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/daily_report_activity.py#L49) 读取北京当天的项目创建、阶段／成交流失事件和受支持的成功根任务，使用实际操作者／作者及事件记录时间；补录的旧业务日期不会把操作挪到以前的日报。已保存日报使用快照，未保存详情使用实时证据。
 
 ```mermaid
 sequenceDiagram
@@ -37,10 +37,10 @@ sequenceDiagram
 
 | 图中步骤 | 源码 | 此时成立的事实 |
 | --- | --- | --- |
-| 1–4 | [refresh](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-projects/pages/daily-report/index.vue#L168) → [read_detail](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/daily_reports.py#L209) 与 `detail` | 实时预览还不是已持久化日报 |
+| 1–4 | [refresh](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-projects/pages/daily-report/index.vue#L168) → [read_detail](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/daily_reports.py#L209) 与 `detail` | 实时预览还不是已持久化日报 |
 | 5–6 | [save](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-projects/pages/daily-report/index.vue#L221) | 先确认可写窗口，保留开始编辑时记录的版本 |
-| 7–10 | [apiDailyReports](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-projects/services/dailyReports.ts#L90) → [save_report](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/daily_reports.py#L250) 与 `locked_report` | 任期隔离、咨询锁、实际时钟和内容乐观锁一起生效 |
-| 11–12 | [put_report](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/daily_report_api.py#L65) | 返回 201／200 前事务已经提交 |
+| 7–10 | [apiDailyReports](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-projects/services/dailyReports.ts#L90) → [save_report](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/daily_reports.py#L250) 与 `locked_report` | 任期隔离、咨询锁、实际时钟和内容乐观锁一起生效 |
+| 11–12 | [put_report](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/daily_report_api.py#L65) | 返回 201／200 前事务已经提交 |
 
 ## 读取自己的首页状态 {#daily-report-status}
 
@@ -122,6 +122,6 @@ sequenceDiagram
 
 Bearer 缺失／过期为 401。成员不能编辑别人的日报，所有者／个人空间自填返回 403 `DAILY_REPORT_NOT_REQUIRED`。非所有者读团队日列表为 403 `WORKSPACE_OWNER_REQUIRED`，无权定向探测使用 404。已失去权限先被拒绝，再讨论企业是否停用；仍有访问权但企业停用返回 409 `WORKSPACE_INACTIVE`。这些错误不同于合法空日历或尚无草稿。
 
-沿 [app/workspaces/daily_report_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/daily_report_api.py)、[app/workspaces/daily_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/daily_reports.py)、[tests/test_daily_report_member_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/tests/test_daily_report_member_api.py)、[tests/test_daily_report_owner_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/tests/test_daily_report_owner_api.py) 及 PostgreSQL 变体阅读。集成练习先读某一天，复制任期令牌／版本，保存后重读持久化快照，再确认特定正文／批注版本。本章提供可复现顺序，不声称本次更新运行过真实应用端到端测试。
+沿 [app/workspaces/daily_report_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/daily_report_api.py)、[app/workspaces/daily_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/daily_reports.py)、[tests/test_daily_report_member_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/test_daily_report_member_api.py)、[tests/test_daily_report_owner_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/test_daily_report_owner_api.py) 及 PostgreSQL 变体阅读。集成练习先读某一天，复制任期令牌／版本，保存后重读持久化快照，再确认特定正文／批注版本。本章提供可复现顺序，不声称本次更新运行过真实应用端到端测试。
 
 前端用例覆盖跨午夜补交确认、断网后恢复、版本冲突、已离页响应和新任期。 [tests/dailyReportPage.test.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/tests/dailyReportPage.test.ts) · [tests/dailyReports.test.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/tests/dailyReports.test.ts) · [tests/membersPage.test.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/tests/membersPage.test.ts)

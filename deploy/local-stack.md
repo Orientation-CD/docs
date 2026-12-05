@@ -61,6 +61,14 @@ docker compose --env-file .env -p "$DEV_TEST_PROJECT" logs --tail 100 api
 
 Ordinary launch and smoke/E2E commands preserve named database, Redis and MinIO volumes. Do not append `down -v` as routine cleanup. Optional host PostgreSQL publishing is separate from the API port; smoke/E2E disable that mapping. See [storage and test environments](/testing/storage-environments) for precedence, MinIO versus OSS and runner behavior.
 
+## Reuse infrastructure and rebuild changed executable inputs
+
+Keep the owned PostgreSQL/Redis/MinIO services, volumes and dependency caches when they remain valid. A retry, reboot, new chat or different commit does not by itself require a database reset, repeated cloud export or cache purge. Rebuild the affected canonical Dockerfile target when its consumed source, build recipe, dependencies or platform changes, then replace only affected containers. Restarting a container does not update its executable inputs.
+
+Before actors start, verify the actual container image/target and mounts against the recorded candidate, including templates/static files, migrations, tests, smoke tests, consumed scripts and fixtures. Deleted files must be absent. An image tag, `APP_VERSION` or hash of `app/` alone cannot establish this. Keep a secret-free receipt of port/project, volumes, images, database revision, endpoints, storage/diagnostic namespaces, tools and mount permissions; reuse that proof while inputs remain unchanged. Correct an image/mount mismatch through the existing preparation owner and preserve the original failure. See the [mandatory reuse and source policy](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/documents/TEST_STRATEGY.md#L166).
+
+Local video rendering also requires a Linux local filesystem with coherent directory locks and descriptor-safe deletion. A shared network mount is not the supported automatic-cleanup domain. Each submit process maintains its own disk; retain unproven historical directories until their writer and recovery state are understood. See [spool ownership and recovery](/backend/video#local-spool).
+
 ## Prepare the shared ThreeVjia H5 root separately
 
 `H5_3VJIA_BASE_URL` is the current shared publication root for editor, house selector, ordinary image creation, discovery and panorama. `FLOOR_PLAN_H5_BASE_URL` is a compatibility read alias; the new name wins when both exist. Configure one matching API/H5 environment. A development root may use loopback/private-LAN HTTP only in `ENVIRONMENT=development`; phone previews need reachable API, H5 and signed-image origins. Inside Docker, loopback means that container, not the host.
@@ -77,13 +85,29 @@ python scripts/build_3vjia_h5.py \
 
 The source cache validates pinned supplier input; the owned published package contains bridge/adaptations and explicit approved runtime resources rather than a general vendor-site mirror. Inspect `manifest.json`, contract bytes and release identity. An API health response or successful package build does not activate SDK configuration or prove supplier credentials. For a local MinIO root returning anonymous 403, follow the runbook's narrowly scoped verified static-prefix export; do not make the business bucket public.
 
-Source: [scripts/build_3vjia_h5.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/build_3vjia_h5.py) · [scripts/runbook.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/runbook.md).
+Source: [scripts/build_3vjia_h5.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/build_3vjia_h5.py) · [scripts/runbook.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md).
+
+## Local native metric services
+
+For an already configured environment owned by this session, add the optional overlay to the same launcher. Retain the selected port, project, private profile and volumes.
+
+```bash
+./scripts/create_stack.sh \
+  --port "${DEV_TEST_PORT:?Select the session port first}" \
+  --project "$DEV_TEST_PROJECT" --ip localhost \
+  --wechat mock --storage minio --secret .env \
+  --compose-overlay docker-compose.observability.yml
+```
+
+The overlay supplies API/submit/poll with a private OTLP metrics endpoint, `CUMULATIVE` temporality and `PROMETHEUS_URL`. Collector 0.165.0 and Prometheus 3.16.0 use separate persistent sending-queue/TSDB volumes, with monitoring ports kept off the host. The launcher starts them before continuing its normal stack flow. After readiness and actual business observations, allow metric delivery/window sealing, then sign in to `/admin/performance` and inspect native trends, coverage and cutoff. Core-metric and detailed-capture configuration is explained in [Configuration](/reference/configuration).
+
+Continue a migrated test gate through its existing recovery entry, keeping its migrated database. Recording-rule validation, historical backfill and metric-storage cutover follow the pinned runbook procedures. See [docker-compose.observability.yml](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/docker-compose.observability.yml), [scripts/create_stack.sh](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/create_stack.sh) and [scripts/runbook.md](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md).
 
 ## Source evidence
 
 Verified against the [documented source revisions](/reference/source-revisions). Runtime values and cloud activation must be checked separately.
 
-- [Local stack/runbook](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/runbook.md)
-- [Launcher and ownership-sensitive behavior](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/create_stack.sh)
-- [Session and storage test policy](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/tests/documents/TEST_STRATEGY.md)
-- [Image build and private supplier dependency](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/Dockerfile)
+- [Local stack/runbook](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md)
+- [Launcher and ownership-sensitive behavior](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/create_stack.sh)
+- [Session and storage test policy](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/tests/documents/TEST_STRATEGY.md)
+- [Image build and private supplier dependency](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/Dockerfile)

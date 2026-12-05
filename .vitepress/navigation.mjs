@@ -33,6 +33,7 @@ const topics = {
     ['admin/users', 'Users', '用户与账户'], ['admin/workspaces', 'Workspaces', '工作区'],
     ['admin/billing', 'Features, plans and tokens', '功能、套餐与积分'], ['admin/workflows', 'Workflow nodes', '工作流节点'],
     ['admin/providers', 'Connections and models', '连接与模型'], ['admin/prompts', 'Prompt templates', '提示词模板'],
+    ['admin/three-vjia', 'ThreeVjia connections and releases', '三维家连接与版本'],
     ['admin/design-jobs', 'Workflow diagnostics', '工作流诊断'], ['admin/assets', 'Assets', '资产管理'],
     ['admin/campaigns', 'Campaigns', '营销活动'], ['admin/marketing', 'Marketing data', '营销数据'],
     ['admin/finance', 'Finance and reconciliation', '财务与对账'], ['admin/performance', 'Performance', '性能监控'],
@@ -76,6 +77,7 @@ const topics = {
   ]],
   reference: ['Diagnosis and API reference', '诊断与接口索引', [
     ['reference/flows/runtime-debugging', 'Trace one task through the runtime', '跨进程追踪一个任务'],
+    ['reference/flows/trace-capture-flow', 'Trace sampling and private exports', '追踪采样与私有导出'],
     ['reference/rest-api', 'Every API and its full chain', '逐 API 全链路索引'],
     ['reference/openapi', 'OpenAPI boundaries', 'OpenAPI 边界'],
     ['reference/compatibility', 'Compatibility boundaries', '兼容边界'],

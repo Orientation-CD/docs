@@ -53,4 +53,8 @@ The [integration map](/reference/integration-status) now includes implemented fl
 
 ## Source evidence
 
-Documented against frontend `7f1a3169` and backend `f34b8a4d` (2026-11-14). [Frontend request client](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/request.ts) · [Backend application assembly](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/main.py) · [Backend local runbook](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/scripts/runbook.md).
+Documented against frontend `7f1a3169` and backend `9f0b9376` (2026-12-05). [Frontend request client](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/request.ts) · [Backend application assembly](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/main.py) · [Backend local runbook](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/scripts/runbook.md).
+
+## Native metrics and private tracing
+
+API and workers send native duration metrics through OpenTelemetry/Collector to Prometheus. Redis retains queues, rate limits and capture coordination; SQL and private objects retain diagnostic metadata and evidence. Begin with [the observation chain](/backend/observability), then follow [capture control](/reference/flows/trace-capture-flow) when needed.

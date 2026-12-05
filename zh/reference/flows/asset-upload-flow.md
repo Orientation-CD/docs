@@ -56,10 +56,10 @@ sequenceDiagram
 | 步骤 | 打开代码 | 应观察什么 |
 | --- | --- | --- |
 | 1 | [`stageOne`](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/repositories/designAssets.ts#L177) | 持久化幂等 key 对应一个逻辑文件/角色；响应不仅校验 UUID，还校验类型、用途和角色。 |
-| 2–3 | [`create_asset_upload_intent`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py#L402)、[`create_upload_intent`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/assets.py#L290) | `_normalize_request`、`_validate_policy`、Redis 限流和指纹比较先于发布新凭证。 |
-| 4–6 | [`create_upload_intent`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/assets.py#L290)、[`S3Storage.create_upload_form`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/storage.py#L1062) | 签名可能获取外部凭证，所以在短 SQL 发布锁外完成；签完重查并发同 key 请求。 |
+| 2–3 | [`create_asset_upload_intent`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py#L403)、[`create_upload_intent`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/assets.py#L290) | `_normalize_request`、`_validate_policy`、Redis 限流和指纹比较先于发布新凭证。 |
+| 4–6 | [`create_upload_intent`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/assets.py#L290)、[`S3Storage.create_upload_form`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/storage.py#L1096) | 签名可能获取外部凭证，所以在短 SQL 发布锁外完成；签完重查并发同 key 请求。 |
 | 7–9 | [`directUpload`](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/repositories/designAssets.ts#L148) | POST multipart、`name: "file"` 与全部 `form.fields`；不把 API Authorization 带给对象存储。 |
-| 10–13 | [`complete_asset_upload_route`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py#L519)、[`complete_asset_upload`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_completion.py#L261) | 见下方验证算法。存储成功不是输入接纳成功。 |
+| 10–13 | [`complete_asset_upload_route`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py#L520)、[`complete_asset_upload`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_completion.py#L272) | 见下方验证算法。存储成功不是输入接纳成功。 |
 
 首次成功返回 `201`，完全一致的重放返回 `200` 与同一身份。相同 key 搭配不同规范化声明会报 `IDEMPOTENCY_KEY_REUSED`。已核验 READY 重放为 `upload:null`，`stageOne` 直接使用 ID 而不再上传；已消费 Asset 是另一种已确认状态，按下文的一次新输入路径处理；尚未上传完成的重放在到期校验后可以取得新的签名表单。把 key 与草稿一起保留，每次重试都换 key 就失去这层保护。
 
@@ -71,14 +71,14 @@ sequenceDiagram
 
 ## Complete：字节 → 精确对象身份 → READY {#asset-complete}
 
-FastAPI 入口：[app/assets/asset_api.py → complete_asset_upload_route](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py#L519)。
+FastAPI 入口：[app/assets/asset_api.py → complete_asset_upload_route](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py#L520)。
 
-**接口：`POST /v1/assets/{asset_id}/complete`。** 使用 API Bearer，不需要由客户端提交内容元数据。[`complete_asset_upload`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_completion.py#L261) 的算法是：
+**接口：`POST /v1/assets/{asset_id}/complete`。** 使用 API Bearer，不需要由客户端提交内容元数据。[`complete_asset_upload`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_completion.py#L272) 的算法是：
 
 1. 完成操作限流，读取 Asset、upload intent 与子类型，检查所有者/管理员及临时保留到期。在访问存储与解析前结束查找事务。
 2. 若已经完成，则 HEAD 对象并核对保存的身份；只有未改变才返回已有安全元数据。“完成过”不代表可以覆盖字节。
 3. 对 pending 数据，HEAD 精确对象，要求非空且不超过策略大小，再读取所捕获的版本；计算 SHA-256，核对字节数与存储提供的 SHA 校验和。
-4. 按子类型验证：图片真实字节及尺寸；音频容器与测得时长（[`validate_audio`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/audio_validation.py#L53)）；PPTX 包结构；Video的MIME/容器/时长边界；法律文本为有界、无 NUL 的 UTF-8。文件后缀/MIME 声明本身不能通过验证。
+4. 按子类型验证：图片真实字节及尺寸；音频容器与测得时长（[`validate_audio`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/audio_validation.py#L53)）；PPTX 包结构；Video的MIME/容器/时长边界；法律文本为有界、无 NUL 的 UTF-8。文件后缀/MIME 声明本身不能通过验证。
 5. 再 HEAD，要求 ETag、version ID 与大小一致，防止验证中被替换。管理图片/法律文本按精确已验证版本复制到最终路径；普通设计输入保持READY，之后由准入准备阶段归档其精确版本。
 6. 获取 `asset-upload-completion` 事务咨询锁，重新读行，复查 key/状态/有效期，再写类型、大小、SHA-256、ETag/版本、验证时间及宽高或时长。设计输入变 READY；管理/法律用途走 ACTIVE/finalized 策略。路由提交后才返回。
 
@@ -121,11 +121,11 @@ sequenceDiagram
 
 | 消息 | 精确源码 | 不变量 |
 | --- | --- | --- |
-|1|[app/workflows/workflow_admission.py → _archive_request_inputs](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_admission.py#L2289)|复制前验证整个清单，在最终准入锁之外提交。|
-|2|[app/assets/asset_input_archival.py → _claim_archive](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py#L359)|先Asset后凭据加锁，先持久化源身份、worker token和有界租约。|
-|3–4|[app/assets/asset_input_archival.py → _prepare_object](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py#L465)|存储I/O与SHA核验不持有DB连接/锁，复制回执丢失时按记录的目的位置协调。|
-|5|[app/assets/asset_input_archival.py → _publish_archive](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_input_archival.py#L498)|token/源复查防止旧writer，移动同一Asset定位并标记凭据COMPLETED。|
-|6–7|[app/workflows/workflow_admission.py → _activate_archived_inputs](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/workflow_admission.py#L2376)|最终Asset锁下重查凭据，ACTIVE无过期和全部接受效果共同提交。|
+|1|[app/workflows/workflow_admission.py → _archive_request_inputs](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py#L2293)|复制前验证整个清单，在最终准入锁之外提交。|
+|2|[app/assets/asset_input_archival.py → _claim_archive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py#L362)|先Asset后凭据加锁，先持久化源身份、worker token和有界租约。|
+|3–4|[app/assets/asset_input_archival.py → _prepare_object](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py#L482)|存储I/O与SHA核验不持有DB连接/锁，复制回执丢失时按记录的目的位置协调。|
+|5|[app/assets/asset_input_archival.py → _publish_archive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py#L515)|token/源复查防止旧writer，移动同一Asset定位并标记凭据COMPLETED。|
+|6–7|[app/workflows/workflow_admission.py → _activate_archived_inputs](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py#L2381)|最终Asset锁下重查凭据，ACTIVE无过期和全部接受效果共同提交。|
 
 之后权益、余额、额度或配置拒绝时，READY仍可按原时间过期，并保留可复用的已完成凭据。这不是收费，也不是已接受Job。已接受创建的精确重放在再次归档前返回原Job。借用ACTIVE来源、已经执行的pin不通过此路径迁移或重新归属。
 
@@ -137,19 +137,23 @@ sequenceDiagram
 
 Asset解除关联/删除后，归档墓碑仍保留清理权威。结果复制清理保留实际源key/version配对，不能把迁移后的版本与旧key拼接。历史已完成输入修复是[资产与存储](/zh/backend/assets-storage)中的明确目标、默认dry-run操作，不重写已执行pin、收费和Job状态。
 
+### 阅读合并后的输入查询与小图核验
+
+`_archive_request_inputs` 使用多态 Asset inventory 与 joined intent 一起加载 Image 元数据和 UploadIntent。每个请求 ID 与角色在迁移前仍要通过直接输入校验。持久 claim 后，`_verify_destination` 对不超过一个流块（1 MiB）的普通 S3 图片目标选择 `S3Storage.read_version_digest`。一个存储 worker 完成带条件的精确版本 GET、字节上限、SHA-256 计算及 body 关闭。取消时，该读取在关闭前仍持有并发 limiter 归属。其他内容和替代目标继续流式核验。最终大小／摘要检查与接受事务沿用原边界。见 [_archive_request_inputs](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/workflow_admission.py#L2293)、[_verify_destination](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_input_archival.py#L412) 与 [S3Storage.read_version_digest](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/storage.py#L1623)。
+
 ## 读取单个 Asset：恢复并复查报告附件 {#asset-get}
 
 **接口：`GET /v1/assets/{asset_id}`。** 一个真实小程序调用是恢复/复用 PPTX 附件时的 [`verifyReportAttachment`](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/repositories/reportAttachment.ts#L42)；提交前检查 UUID 一致、READY、DOCUMENT、DESIGN_JOB_INPUT、`attachment` 且未过期。
 
-[`get_asset_route`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py#L618) → [`get_asset`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_management.py#L234) 加载元数据与子类型，只允许所有者或管理员。未知和别人的 ID 均表现为 unavailable，避免泄露所有权。已移除企业输出对普通用户隐藏；正在删除的项目/已移除输出不返回预览地址。响应可签发有权访问的预览 URL，但不会把裸存储 key 当成通用权限交给客户端。
+[`get_asset_route`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py#L620) → [`get_asset`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_management.py#L234) 加载元数据与子类型，只允许所有者或管理员。未知和别人的 ID 均表现为 unavailable，避免泄露所有权。已移除企业输出对普通用户隐藏；正在删除的项目/已移除输出不返回预览地址。响应可签发有权访问的预览 URL，但不会把裸存储 key 当成通用权限交给客户端。
 
-[`_view`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_management.py#L199) 对普通所有者返回验证元数据；`preview_url`、所有者身份与管理标题只在管理员视图中提供，还受前述预览抑制规则约束。不能假设所有者读元数据就一定获得下载 URL。
+[`_view`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_management.py#L199) 对普通所有者返回验证元数据；`preview_url`、所有者身份与管理标题只在管理员视图中提供，还受前述预览抑制规则约束。不能假设所有者读元数据就一定获得下载 URL。
 
 读元数据不是读存储文件，预览 URL 也不是永久身份。保存 `asset_id`，需要时从对应的授权接口更新临时地址。
 
 ## 列举 Asset：管理员 API，不是个人图库 {#asset-list}
 
-**接口：`GET /v1/assets`。** 当前小程序没有调用，这是管理/集成入口。[`list_assets_route`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py#L573) → [`list_assets`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_management.py#L259) 拒绝非管理员，应用 `type`、`status`、`q`、`page`、`page_size`，计算总数，再以 `(created_at DESC, id DESC)` 稳定分页。`page_size` 范围 1–100。
+**接口：`GET /v1/assets`。** 当前小程序没有调用，这是管理/集成入口。[`list_assets_route`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py#L575) → [`list_assets`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_management.py#L259) 拒绝非管理员，应用 `type`、`status`、`q`、`page`、`page_size`，计算总数，再以 `(created_at DESC, id DESC)` 稳定分页。`page_size` 范围 1–100。
 
 查询覆盖原文件名、展示标题及关联任务/Asset 身份，各项按安全视图规则返回。正在删除的项目或移除企业可抑制预览签名。此路径读 SQL、签预览，不入生成队列。普通 Bearer 用户得到 `403 ASSET_ADMIN_REQUIRED` 是权限结果，不代表上传坏了。
 
@@ -175,15 +179,15 @@ sequenceDiagram
 | 步骤 | 源码 | 分支 |
 | --- | --- | --- |
 | 1 | [`copyResultInput`](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/pkg-features/repositories/customizedDesign.ts#L53) | 仅对指定 `ASSET_COPY_IN_PROGRESS`/存储不可用做有限重试，并保留同 key。 |
-| 2–3 | [`_reserve_copy`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_copies.py#L157)、[`_claim_copy`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_copies.py#L314) | 慢 I/O 前持久化 intent 与目标身份，租约 Token 决定谁可最终提交。 |
-| 4 | [`copy_result_to_design_input`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_copies.py#L611) | 复制前先 HEAD 目标；存储响应不明确时做对账，避免已经完成却重复复制。 |
-| 5–6 | [`_finalize_copy`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_copies.py#L462) | 复查源任务完成、项目/空间仍有效与租约，写目标元数据和 COMPLETED intent 并提交。 |
+| 2–3 | [`_reserve_copy`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_copies.py#L157)、[`_claim_copy`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_copies.py#L314) | 慢 I/O 前持久化 intent 与目标身份，租约 Token 决定谁可最终提交。 |
+| 4 | [`copy_result_to_design_input`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_copies.py#L611) | 复制前先 HEAD 目标；存储响应不明确时做对账，避免已经完成却重复复制。 |
+| 5–6 | [`_finalize_copy`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_copies.py#L462) | 复查源任务完成、项目/空间仍有效与租约，写目标元数据和 COMPLETED intent 并提交。 |
 
 成功为 `201`，已完成重放为 `200`，返回 Asset ID 必须不同于源 ID。这里的 `worker_token` 是复制租约，不是把任务放进 submit worker 队列。对象复制期间源被删除或权限丢失，最终提交也必须被阻止。
 
 ## 删除：管理员权限与引用检查缺一不可 {#asset-delete}
 
-**接口：`DELETE /v1/assets/{asset_id}`。** 当前小程序没有调用。[`delete_asset_route`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_api.py#L654) → [`delete_asset`](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/assets/asset_management.py#L385) 锁相关复制/Asset 记录，拒绝预备/复制中的目标、RESERVED 状态、任务输入/输出、operation 输入、PPTX/视频预留以及法律版本引用。法律文本应走专属服务删除，因为还要保护 current 指针与接受证据。
+**接口：`DELETE /v1/assets/{asset_id}`。** 当前小程序没有调用。[`delete_asset_route`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_api.py#L656) → [`delete_asset`](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/assets/asset_management.py#L385) 锁相关复制/Asset 记录，拒绝预备/复制中的目标、RESERVED 状态、任务输入/输出、operation 输入、PPTX/视频预留以及法律版本引用。法律文本应走专属服务删除，因为还要保护 current 指针与接受证据。
 
 闲置对象才删除全部存储版本并移除 Asset 行；不存在的行幂等返回 `204`。复制目标有专门的已提交解绑路径，先保留复制证据再清存储。SQL 完整性并发冲突会回滚并返回 `409 ASSET_STATE_CONFLICT`、`Retry-After: 1`；存储删除失败为 `503`。数据库事务不能原子回滚 S3，因此必须依赖版本身份与持久化证据。
 

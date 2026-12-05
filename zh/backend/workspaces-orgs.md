@@ -11,7 +11,7 @@
 | 当前企业所有者 | 共享池、有边界的成员／项目／任务详情 | 企业／成员／额度配置和指派；销售模式阶段／成交流失；明确授权的混合作者清理 |
 | 已退出成员 | 企业仍可用时有限的原作者历史 | 无新企业提交或当前项目管理权 |
 
-[readable_design_job](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/read_access.py#L79) 与 `readable_project` 分别检查任务读取和项目导航。获授权任务详情可以返回文本／图片／音频类型化输入；非作者列表投影仍返回 `inputs:[]`。`job_response` 和 `finalize_workflow_reads` 保留真实提交者，并在拿到签名 URL 后重新检查当前 SQL 权限。能看详情不授予新 Asset 复用、继续编辑、重试、移动或删除权；这些仍有当前负责关系和作者检查。无权／隐藏／不存在的任务 ID 统一 404。
+[readable_design_job](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/read_access.py#L79) 与 `readable_project` 分别检查任务读取和项目导航。获授权任务详情可以返回文本／图片／音频类型化输入；非作者列表投影仍返回 `inputs:[]`。`job_response` 和 `finalize_workflow_reads` 保留真实提交者，并在拿到签名 URL 后重新检查当前 SQL 权限。能看详情不授予新 Asset 复用、继续编辑、重试、移动或删除权；这些仍有当前负责关系和作者检查。无权／隐藏／不存在的任务 ID 统一 404。
 
 ## 容量与邀请
 
@@ -35,4 +35,4 @@
 
 离开或被移除结束当前成员关系，不重写历史作者或账务归因。所有者可把已离开负责人的普通项目交给有效成员。已受理任务按冻结的原权限继续，账号／空间变化不是供应商取消。移除企业阻止新的保护读取，已发短期 URL 按其自身期限失效。交接后结果／清理权限见[项目指派](/zh/reference/flows/project-assignment-flow)。
 
-源码地图：[app/workspaces/workspace_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/workspace_api.py) · [app/workspaces/workspaces.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/workspaces.py) · [app/billing/member_token_quotas.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/billing/member_token_quotas.py) · [app/workspaces/daily_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workspaces/daily_reports.py) · [app/workflows/api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/workflows/api.py)。
+源码地图：[app/workspaces/workspace_api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/workspace_api.py) · [app/workspaces/workspaces.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/workspaces.py) · [app/billing/member_token_quotas.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/billing/member_token_quotas.py) · [app/workspaces/daily_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workspaces/daily_reports.py) · [app/workflows/api.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/workflows/api.py)。

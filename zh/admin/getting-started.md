@@ -20,8 +20,10 @@
 
 ## 首次配置 SDK
 
-登录后三维家 SDK 使用独立菜单 `/admin/three-vjia-sdk`。启动只补齐缺失且未启用的户型／共享图片默认记录，不会上传、激活或证明供应商发布与账户可用。启用产品前按[服务商及 SDK 配置](/zh/admin/providers)与[发布手册](/zh/deploy/sae-deployment)核验。管理员 cookie／CSRF 边界保持一致，客户 Bearer 不能激活发布。
+登录后打开 `/admin/three-vjia-sdk` 的**三维家管理**。启动只补齐缺失且未启用的户型／共享图片默认记录，不会上传、激活或证明供应商发布与账户可用。页面分连接配置、版本管理和加载状态三个标签。保存连接保持当前激活版本；尚无激活版本时，首次保存还会激活最新已发布版本。切换版本需要单独确认激活，加载证据只覆盖当前处理进程。
+
+启用产品前按[三维家管理教程](/zh/admin/three-vjia)与[发布手册](/zh/deploy/sae-deployment)核验。管理员 cookie／CSRF 边界保持一致，客户 Bearer 不能激活发布。
 
 ---
 
-代码依据 · backend `749e82df`: [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/main.py) · [app/admin/auth.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/auth.py) · [app/identity/admin_sessions.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/identity/admin_sessions.py).
+代码依据 · backend `9f0b9376`: [app/main.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/main.py) · [app/admin/auth.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/auth.py) · [app/identity/admin_sessions.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/identity/admin_sessions.py).

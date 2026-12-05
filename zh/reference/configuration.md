@@ -49,11 +49,24 @@
 
 `PROJECT_SALES_STAGES_ENABLED` 是有持久激活状态保护的首次启用边界，不是反转已写阶段证据的普通开关。销售阶段与此前成败边界都按[发布流程](/zh/deploy/production)操作。视频费率是按模型和分辨率记录的版本化数据库配置，见[费用确认](/zh/reference/flows/video-billing-flow)。
 
+## 原生指标与私有追踪
+
+| 配置 | 默认值 | 结合阅读 |
+| --- | --- | --- |
+| `PROMETHEUS_URL` | 空 | 看板有界读取原生指标；官方 exporter 使用标准 OpenTelemetry exporter 配置 |
+| `WORKFLOW_TRACE_WRITE_ENABLED` | false | API 到 worker 的内部 carrier 写入及兼容读取程序 |
+| `PERFORMANCE_TRACE_CAPTURE_LIMITS` | 空 | 必填 `max_duration_seconds`、`drain_seconds`、`bytes_per_candidate`、`retention_seconds` |
+| `PERFORMANCE_ARCHIVE_ENABLED` | false | 可选 collector／块持久发布；留存对象所有权另行初始化 |
+
+`TraceCaptureLimits` 需要全部四字段，入口和排空时长各为 1～300 秒，每候选为 1024～65536 字节，控制保留期为 60～86400 秒。控制限制与基于原始观测时间的七天诊断保留期分别回答不同问题。固定采样百分比经 Admin 保存，策略所有者提供默认 HTTP 5%、Workflow 10%。见 [TraceCaptureLimits](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/config.py#L29)、[SamplingRates](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/trace_capture_control.py#L242) 与[采集控制](/zh/reference/flows/trace-capture-flow)。
+
+官方指标 exporter 消费标准 `OTEL_EXPORTER_OTLP_*` 设置，本后端使用 `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE=CUMULATIVE`，每 60 秒导出，超时为五秒。可选本地观测 overlay 提供 Collector／Prometheus 拓扑、持久卷和记录规则。见 [NativeCoreMetrics](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics.py#L93)、[deploy/observability/collector.yml](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/deploy/observability/collector.yml) 与[本地配置](/zh/deploy/local-stack)。
+
 ## 源码依据
 
 已按[记录的源码版本](/zh/reference/source-revisions)核对。
 
-- [Settings 与校验](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/config.py)
-- [已提交本地示例](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/.env.example)
-- [数据库 provider 配置](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/providers/provider_configuration.py)
+- [Settings 与校验](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/config.py)
+- [已提交本地示例](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/.env.example)
+- [数据库 provider 配置](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/providers/provider_configuration.py)
 - [构建脚本](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/package.json)

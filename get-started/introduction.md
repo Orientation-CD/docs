@@ -35,4 +35,4 @@ Labels, cards and themes are client presentation. Server discovery, active templ
 
 The [source record](/reference/source-revisions) pins full commits. Examples describe this pair, not an arbitrary deployment or an unmerged feature branch. Exposed adapters are explained in the [compatibility reference](/reference/compatibility); new integrations follow the canonical Workflow contract.
 
-Source: [src/services/featureGroups.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/featureGroups.ts) · [app/core/models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/models.py)
+Source: [src/services/featureGroups.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/featureGroups.ts) · [app/core/models.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/models.py)

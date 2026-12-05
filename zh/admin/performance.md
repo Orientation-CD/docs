@@ -1,60 +1,46 @@
-# 性能排查
+# 调查慢接口或慢 Workflow
 
-`/admin/performance`是需管理员认证的运维界面，组合优先排查项、按outcome分离的历史耗时、当前运行压力和有界近期Job证据。它不是永久审计库，也不授予重试、重启worker或调整容量的权限。
+使用独立管理员账号打开 `/admin/performance`。页面展示实时压力、HTTP 或 Workflow 耗时趋势、持续变慢、阶段细节和私有证据控制。浏览器登录会替换该管理员此前的活动会话，观测压测时应使用与负载管理员不同的账号。
 
-## 先提出一个可测量问题
+## 先选择观测群组再展开细节
 
-选择历史family/measurement，再选完整UTC24小时或7天，与前一个等长窗口比较。当前不完整分钟/日是临时数据，可展示但不参与变化计算。判断变化前按route/workflow/configuration/build/execution/outcome过滤。
+选择 **HTTP 总耗时**或 **Workflow 端到端耗时**，可用窗口为 1h、6h、12h、24h 和 7d。HTTP 默认选择成功 `2xx`，Workflow 默认选择 `completed`；其他结果或全部结果需要显式选择。选择单个已注册接口或 Workflow 类型后查看细分阶段。见 [_dashboard_selection](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/performance.py#L101) 与 [app/templates/admin/performance.html](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/templates/admin/performance.html)。
 
-| 指标 | 回答什么 | 不表示什么 |
-| --- | --- | --- |
-| HTTP total/admission/handler | 用户可见HTTP时间积累在哪 | AI生成耗时或CPU占用 |
-| Job generation/total age | 某代执行耗时与生命周期 | 唯一完成Job数量 |
-| Operation execution/dependency/enqueue wait | 执行、等依赖、等投递的区别 | 三个可相加的百分位 |
-| 供应商相关耗时 | 从请求到观测结果，含网络/轮询延迟 | 纯推理或供应商已确认接受 |
-| 平台stage | 正确配对的具名边界start/end | 未配对start必已完成或必未执行 |
+趋势读取原生 Prometheus 记录规则。P50／P95 曲线是所选群组的直方图估算值。原生 `increase` 会外推累计计数器，因此 count 可能为小数。页面 UTC 截止时间和来源警告说明哪些完整窗口参与了计算。比较时保持结果、构建和覆盖匹配。见[测量含义](/zh/backend/observability)。
 
-在所选指标内按累计观测时间或p95/p99估计排序。累计时间不是可节省时长，不能把并行/重叠阶段和百分位相加。失败更快不证明成功响应变快。展开候选查看数量、均值、桶范围、前窗和同群组详情；HTTP阶段详情只在展开时加载。
-
-## 看改善箭头前先看覆盖
-
-| 提示 | 阅读规则 |
+| 页面区域 | 用法 |
 | --- | --- |
-| p95/p99 | 至少20/100样本，估计表示桶范围 |
-| 溢出桶 | 不能伪造有限上界 |
-| 缺失/未测量 | 不能填零 |
-| 不完整/重置/不兼容/达到容量限制 | 保留可用值，抑制改善方向 |
-| 部署成员总量未知 | 仅披露观测到的producer，不能保证全部副本 |
-| build标签 | `APP_VERSION`设置为发布版本/提交 |
+| 实时指标 | 比较传入需求、已处理吞吐、在途请求、错误与准入等待，调查瓶颈时展开队列年龄、事件循环延迟和 PostgreSQL 压力 |
+| 趋势与阴影区间 | 沿窗口观察变化，阴影表示有保守桶证据支撑的持续变慢 |
+| 已覆盖接口排名 | 从已观察 HTTP 接口排名进入，再查看该接口的时间区间和阶段细节 |
+| 根与阶段细节 | 分别读取根估算值及各阶段均值／次数，保留采样群组和构建 |
+| 追踪控制与导出 | 查看已记录覆盖，选择批准的范围，准备已留存的私有证据 |
 
-历史在Redis保留有界分钟桶48小时、日桶14天，后台批次可安全重放。Redis丢失影响近期运维历史，不改变SQL中的账务/业务事实。终态总量独立使用默认滚动24小时，按Job ID去重，删除后可用索引保留25小时。不完整总量只是最后记录结果，可能陈旧，不能证明失败率；完成和失败吞吐分开看。
+持续变慢检测要求五分钟桶至少有 20 个加权样本、十二个有效基线桶，以及连续三个合资格桶。它使用保守桶边界与基线比较，曲线展示估算值和检测证据在调查中各有用途。见 [detect_latency_anomalies](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_anomalies.py#L54)。
 
-## 用证据选择下一步边界
+## 阅读阶段树
 
-实时压力显示接收/处理RPS、in-flight/准入等待数、admission/poll队列深度和最老年龄、观测到的最大loop lag、PostgreSQL锁等待及最长事务。还应结合基础设施CPU/内存/重启、连接数和存储错误。
+选择单个接口或 Workflow 后，`native_stages` 读取原生阶段统计。均值来自各阶段自己的 sum／count 和策略群组。固定采样与临时范围采集可以产生不同群组。阶段缺失、reset、来源过期或阶段序列溢出都会保留在报告中。父子及并行阶段可能重叠，解读累计阶段耗时前，先沿源码解释真实执行顺序。见 [native_stages](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/native_performance.py#L96) 与 [app/core/native_stage_distribution.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_stage_distribution.py)。
 
-近期证据最多列出10个匹配的最老活跃/近期Job，它们是排查入口，不是某个直方图样本的精确代表。已删Job、缺失/截断诊断块应明确不可用。沿request/Job/workflow/operation/invocation/generation进入[跨进程追踪](/zh/reference/flows/runtime-debugging)。没有stage end是线索，不证明付费供应商请求没有执行。
+**临时提高接口采样率**控制作用于后续选定阶段。变更有版本，并传播到已观察进程。页面确认描述这些观察到的 producer，传播未确认和调用链不完整状态仍需保留。具体采集／导出过程见 [Trace 采集](/zh/reference/flows/trace-capture-flow)。
 
-## 刷新与实现地图
+## 刷新、健康与缺失数据
 
-详情60秒刷新，实时压力/活跃Job10秒刷新，隐藏标签页暂停，并保留筛选、展开状态和图表滚动。`/admin/performance/refresh`返回认证报表HTML，`/admin/performance/live`返回有界压力JSON。不支持的历史选择返回422 `PERFORMANCE_HISTORY_SELECTION_INVALID`。
+详情每 60 秒刷新，实时压力每 10 秒刷新；隐藏标签页暂停刷新，页面保留筛选、详情和图表位置。`/admin/performance/refresh` 返回认证后的 HTML，`/admin/performance/live` 返回认证后的压力 JSON。历史选择无效时返回 `422 PERFORMANCE_HISTORY_SELECTION_INVALID`。见 [app/static/admin.js](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/static/admin.js) 与 [app/admin/performance.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/performance.py)。
+
+Workflow 健康还展示 SQL 活动状态和最后记录的唯一终态总量。耗时指标权重、代次结果、唯一 Job 数各自回答不同问题。不完整终态总量保留不完整／可能陈旧的警告，不能据此可靠解读失败率。实时压力覆盖已观察到的进程，基础设施 CPU、内存、重启和存储监控提供其他证据。
+
+Prometheus、追踪协调或存储不可用时，应保留页面明确的 unavailable／partial 状态。空趋势不能证明没有流量。私有归档发布可能晚于业务执行。沿[运行排障](/zh/reference/flows/runtime-debugging)关联 request／Job／run／Operation／Submission／代次，重试前阅读恢复分类。
+
+## 实现与留存证据
 
 | 源码 | 职责 |
 | --- | --- |
-| `app/admin/performance.py::_performance_page_context` | 按选择缓存有界历史、健康和匹配证据 |
-| `app/core/performance_reports.py::build_history_performance_report` | 完整等长窗口及可比规则 |
-| `app/core/performance_history.py::PerformanceHistory` | 有界进程聚合与可重放Redis批次 |
-| `app/core/execution_performance.py::observe_on_commit` | 发布已提交的Operation/Job终态 |
-| `app/core/request_stages.py::request_stage` | 成对请求阶段观测与安全关联 |
+| [_performance_page_context](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/performance.py#L211) | 组织有界原生历史、健康及匹配 Job 证据 |
+| [app/core/native_performance_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_performance_reports.py) | 聚合原生窗口、展示估算值及覆盖 |
+| [NativeMetricsReader](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/native_metrics_reader.py#L26) | 控制 PromQL 查询及时间／字节边界 |
+| [native_stages](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/admin/native_performance.py#L96) | 阶段统计与匹配私有采集范围 |
+| [DiagnosticArchive](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/diagnostic_archive.py#L27) | 持久元数据及不可变私有证据 |
+| [app/core/performance_retention.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/core/performance_retention.py) | 原始观测时钟与诊断保留边界 |
 
-导出/解读前先读[观测语义](/zh/backend/observability)。任何付费恢复操作前先核对持久化重试分类。
-
-## 关联视频运行版本与客户端证据
-
-视频诊断在可取得时保留 `runtime_version`，配置开始后的失败路径也可带版本。结合后端 `APP_VERSION`、任务/代际、镜像摘要与私有供应商源码判断差异；缺失是未知。客户端导出有限请求/响应证据，移除凭据和签名 URL，并对受保护的项目读取额外移除客户字段。用户分享的诊断文件不能代替持久化账本或供应商接纳回执。
-
-源码：[runtime_version](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/conversion/video_jinqiu_adapter.py#L46) · [diagnosticPayload](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/diagnosticPayload.ts#L25) · [src/services/diagnosticExport.ts](https://github.com/Orientation-CD/wechat_mini_program/blob/7f1a3169338c10bd4139c24318f7a35caf86310c/src/services/diagnosticExport.ts)。
-
----
-
-源码依据 · backend `749e82df`: [app/admin/performance.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/admin/performance.py) · [app/core/performance_history.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/performance_history.py) · [app/core/performance_reports.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/core/performance_reports.py) · [app/templates/admin/performance.html](https://github.com/Orientation-CD/YuanZhu-AI/blob/f34b8a4d6307c83c6f7bbc905485a4f586d59a99/app/templates/admin/performance.html).
+视频调查保留报告的 `runtime_version`，同时记录后端构建、镜像摘要、任务与代次。缺少运行版本时保持未知。客户端诊断导出脱敏凭据／签名 URL 以及受保护客户字段，用于关联观测与构建。业务接受及钱包效果仍记录在正常服务端记录中。见 [app/conversion/video_jinqiu_adapter.py](https://github.com/Orientation-CD/YuanZhu-AI/blob/9f0b937649e0b6ad342680f9326e414e85204b48/app/conversion/video_jinqiu_adapter.py) 与[诊断阅读](/zh/reference/flows/runtime-debugging)。
